@@ -6,7 +6,26 @@
   <title>404: Page Not Found | StudyPunch</title>
   <meta name="description" content="This StudyPunch page could not be found. Return to your JEE & NEET 2027 workspace or open Question Reels." />
   <meta name="theme-color" content="#02040b" />
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("studypunch_web_theme");
+        if (t && /^(sunset|flora|night|obsidian|crimson|ocean|amethyst|solar|arctic)$/.test(t)) {
+          document.documentElement.setAttribute("data-theme", t);
+        }
+      } catch (e) {}
+    })();
+  </script>
   <style>
+    :root, [data-theme="sunset"] { --bg:#08040a; --g1:rgba(249,115,22,.24); --g2:rgba(225,29,72,.16); --card:rgba(24,12,20,.78); --bd:rgba(251,191,36,.30); --text:#fff7ed; --muted:#d6a38a; --accent:#fb923c; }
+    [data-theme="flora"] { --bg:#030a06; --g1:rgba(16,185,129,.24); --g2:rgba(163,230,53,.14); --card:rgba(8,24,16,.78); --bd:rgba(52,211,153,.30); --text:#ecfdf5; --muted:#7ab89e; --accent:#34d399; }
+    [data-theme="night"] { --bg:#02040c; --g1:rgba(165,180,252,.25); --g2:rgba(56,189,248,.16); --card:rgba(14,19,38,.78); --bd:rgba(165,180,252,.28); --text:#eef2ff; --muted:#93a3c8; --accent:#a5b4fc; }
+    [data-theme="obsidian"] { --bg:#040406; --g1:rgba(250,204,21,.22); --g2:rgba(249,115,22,.15); --card:rgba(16,14,12,.82); --bd:rgba(250,204,21,.34); --text:#fde68a; --muted:#c9a75c; --accent:#facc15; }
+    [data-theme="crimson"] { --bg:#090204; --g1:rgba(244,63,94,.24); --g2:rgba(251,146,60,.14); --card:rgba(26,9,15,.80); --bd:rgba(251,113,133,.30); --text:#fff1f2; --muted:#d18e99; --accent:#fb7185; }
+    [data-theme="ocean"] { --bg:#02080d; --g1:rgba(34,211,238,.22); --g2:rgba(59,130,246,.15); --card:rgba(8,24,34,.80); --bd:rgba(56,189,248,.30); --text:#ecfeff; --muted:#78b3c7; --accent:#22d3ee; }
+    [data-theme="amethyst"] { --bg:#07030f; --g1:rgba(192,132,252,.24); --g2:rgba(232,121,249,.15); --card:rgba(22,11,36,.80); --bd:rgba(216,180,254,.30); --text:#faf5ff; --muted:#b594cf; --accent:#c084fc; }
+    [data-theme="solar"] { --bg:#0a0401; --g1:rgba(251,146,60,.25); --g2:rgba(250,204,21,.16); --card:rgba(28,14,6,.80); --bd:rgba(251,146,60,.32); --text:#fefce8; --muted:#d4aa63; --accent:#fb923c; }
+    [data-theme="arctic"] { --bg:#070b12; --g1:rgba(226,232,240,.24); --g2:rgba(148,163,184,.16); --card:rgba(24,32,46,.80); --bd:rgba(226,232,240,.36); --text:#f8fafc; --muted:#94a3b8; --accent:#e2e8f0; }
     * { box-sizing: border-box; }
     body {
       margin: 0;
@@ -16,17 +35,17 @@
       justify-content: center;
       padding: 20px;
       background:
-        radial-gradient(circle at 75% 20%, rgba(165, 180, 252, 0.25), transparent 42%),
-        radial-gradient(circle at 20% 80%, rgba(249, 115, 22, 0.16), transparent 45%),
-        #02040b;
-      color: #f4f4f5;
+        radial-gradient(circle at 75% 20%, var(--g1), transparent 42%),
+        radial-gradient(circle at 20% 80%, var(--g2), transparent 45%),
+        var(--bg);
+      color: var(--text);
       font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
     .card {
       width: 100%;
       max-width: 460px;
-      background: rgba(14, 19, 38, 0.72);
-      border: 1px solid rgba(165, 180, 252, 0.28);
+      background: var(--card);
+      border: 1px solid var(--bd);
       backdrop-filter: blur(12px);
       border-radius: 26px;
       padding: 32px 26px;
@@ -38,12 +57,12 @@
       font-weight: 900;
       line-height: 1;
       margin: 0 0 10px;
-      background: linear-gradient(135deg, #fef3c7, #f59e0b 55%, #fb7185);
+      background: linear-gradient(135deg, var(--text), var(--accent));
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
-    h1 { font-size: 22px; margin: 0 0 10px; color: #fff; }
-    p { font-size: 14px; line-height: 1.55; color: #a1a1aa; margin: 0 0 24px; }
+    h1 { font-size: 22px; margin: 0 0 10px; color: var(--text); }
+    p { font-size: 14px; line-height: 1.55; color: var(--muted); margin: 0 0 24px; }
     .actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
     .btn {
       display: inline-flex;
@@ -59,13 +78,13 @@
     }
     .btn:active { transform: scale(0.97); }
     .btn-primary {
-      background: linear-gradient(135deg, #fef3c7, #f59e0b 58%, #fb7185);
-      color: #060406;
+      background: #10b981;
+      color: #04120c;
     }
     .btn-ghost {
       background: rgba(255, 255, 255, 0.08);
       border: 1px solid rgba(255, 255, 255, 0.16);
-      color: #fafafa;
+      color: var(--text);
     }
   </style>
 </head>
