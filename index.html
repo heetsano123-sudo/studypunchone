@@ -2,8 +2,14 @@
 <html lang="en" data-theme="sunset">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>StudyPunch — JEE &amp; NEET 2027 Performance Platform</title>
+  <meta name="description" content="StudyPunch helps JEE and NEET 2027 aspirants track deep focus sessions, spaced-repetition memory decay, 3D subject mastery, and 5,368 swipeable NEET Biology MCQ reels." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="StudyPunch — JEE &amp; NEET 2027 Performance Platform" />
+  <meta property="og:description" content="Focus timer, spaced-repetition tracker, 3D subject mastery observatory, 7-day study planner, and 5,368 NEET Biology Question Reels." />
+  <meta property="og:image" content="og-preview.png" />
+  <meta name="twitter:card" content="summary_large_image" />
   <meta name="theme-color" content="#09090b" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -572,7 +578,7 @@
         <div id="tourDotsRow" class="flex items-center gap-1.5"></div>
         <div class="flex items-center gap-2 ml-auto">
           <button id="tourPrevBtn" type="button" class="clicky px-4 py-2.5 rounded-xl bg-zinc-900 text-zinc-300 border border-zinc-800 text-xs font-bold">← Back</button>
-          <a id="tourReelsCta" href="reels.html" class="hidden clicky px-4 py-2.5 rounded-xl bg-gradient-to-r from-orange-500/25 to-pink-500/25 text-orange-100 border border-orange-400/40 text-xs font-bold">Open Reels 🧬</a>
+          <a id="tourReelsCta" href="reels.html" aria-label="Open Biology Question Reels" class="hidden clicky px-4 py-2.5 rounded-xl bg-gradient-to-r from-orange-500/25 to-pink-500/25 text-orange-100 border border-orange-400/40 text-xs font-bold">Open Reels 🧬</a>
           <button id="tourNextBtn" type="button" class="clicky py-2.5 px-5 rounded-xl theme-btn-primary text-xs font-extrabold uppercase tracking-wider">Next →</button>
         </div>
       </div>
@@ -713,7 +719,7 @@
   <!-- Sign-In / Registration Screen -->
   <div id="authScreen" class="relative z-10 flex-1 flex flex-col items-center justify-center p-3.5 sm:p-6">
     <div class="luxury-card w-full max-w-md p-5 sm:p-8">
-      <div class="flex items-center justify-between gap-2 mb-4">
+      <div class="flex flex-wrap items-center justify-between gap-2.5 mb-4">
         <div class="flex items-center gap-2.5 min-w-0">
           <div class="w-10 h-10 sm:w-12 sm:h-12 shrink-0 rounded-2xl bg-black border border-white/15 flex items-center justify-center p-1.5">
             <svg viewBox="0 0 100 100" class="w-full h-full">
@@ -726,17 +732,21 @@
             <p id="authTrackSubtitle" class="text-[10px] sm:text-[11px] text-zinc-400 tracking-wider uppercase whitespace-nowrap">NEET 2027 Workspace</p>
           </div>
         </div>
-        <div class="flex items-center gap-1.5 shrink-0">
+        <div class="flex flex-wrap items-center gap-1.5 shrink-0">
           <button type="button" onclick="maybeLaunchTour(true)" class="clicky px-2 sm:px-2.5 py-1 rounded-full text-[10px] font-bold bg-white/10 text-sky-200 border border-white/15 whitespace-nowrap">✨ Features</button>
           <button type="button" onclick="openAppInstallModal()" class="clicky px-2 sm:px-2.5 py-1 rounded-full text-[10px] font-bold bg-white/10 text-zinc-200 border border-white/15 whitespace-nowrap">📲 App</button>
-          <span id="cloudBadge" class="hidden sm:inline-flex px-2.5 py-1 rounded-full text-[10px] font-semibold bg-emerald-950/60 text-emerald-300 border border-emerald-500/30 whitespace-nowrap">Cloud Synced</span>
         </div>
       </div>
 
-      <div class="flex items-center justify-between bg-black/70 px-3.5 py-2 rounded-xl mb-4 border border-zinc-800">
+      <div class="flex items-center justify-between bg-black/70 px-3.5 py-2 rounded-xl mb-3 border border-zinc-800">
         <span id="authSetupSummary" class="text-[11px] font-bold text-zinc-200 truncate">🩺 NEET 2027 • Sunset • Aurora</span>
         <button type="button" onclick="openStartupSetup()" class="clicky text-[10px] font-extrabold uppercase tracking-wider theme-gradient-text shrink-0 ml-2">Customize ✎</button>
       </div>
+
+      <a href="reels.html" aria-label="Try NEET Biology Question Reels" class="clicky w-full flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl mb-4 bg-gradient-to-r from-orange-500/20 via-rose-500/15 to-pink-500/20 border border-orange-400/35 text-xs font-bold text-orange-100 hover:border-orange-300/60">
+        <span class="flex items-center gap-2 min-w-0"><span class="text-base leading-none">🧬</span><span class="truncate">Try Question Reels — 5,368 NEET MCQs</span></span>
+        <span class="shrink-0 text-[10px] uppercase tracking-wider font-extrabold text-amber-300">Open →</span>
+      </a>
 
       <button id="googleLoginBtn" type="button" class="clicky w-full flex items-center justify-center gap-3 bg-zinc-100 hover:bg-white text-zinc-950 font-bold py-3 px-4 rounded-xl mb-4 text-sm">
         <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" class="w-5 h-5" alt="G" />
@@ -756,7 +766,7 @@
 
       <div id="authAlert" class="hidden mb-4 p-3 rounded-xl text-xs font-semibold bg-rose-950/80 text-rose-300 border border-rose-500/30"></div>
 
-      <form id="signInForm" class="space-y-4">
+      <form id="signInForm" novalidate class="space-y-4">
         <div>
           <label class="block text-[10px] font-bold uppercase tracking-[0.18em] text-zinc-400 mb-1.5">Student ID</label>
           <input id="loginStudentId" type="text" required placeholder="e.g. heet16" class="sp-inp" />
@@ -768,7 +778,7 @@
         <button id="signInSubmitBtn" type="submit" class="clicky w-full theme-btn-primary font-extrabold py-3 rounded-xl text-xs uppercase tracking-[0.15em]">Sign In to Workspace →</button>
       </form>
 
-      <form id="createIdForm" class="hidden space-y-3.5">
+      <form id="createIdForm" novalidate class="hidden space-y-3.5">
         <div>
           <label class="block text-[10px] font-bold uppercase tracking-[0.18em] text-zinc-400 mb-1">Full Name</label>
           <input id="regFullName" type="text" required placeholder="e.g. Heet Soni" class="sp-inp" />
@@ -794,7 +804,14 @@
         <button id="createIdSubmitBtn" type="submit" class="clicky w-full theme-btn-primary font-extrabold py-3 rounded-xl text-xs uppercase tracking-[0.15em]">Create Student ID +</button>
       </form>
     </div>
-    <footer class="mt-6 text-center">
+    <footer class="mt-5 text-center space-y-2">
+      <div class="flex flex-wrap items-center justify-center gap-2 text-[11px] text-zinc-400">
+        <span id="cloudBadge" class="inline-flex px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-950/60 text-emerald-300 border border-emerald-500/30">Cloud Synced</span>
+        <span aria-hidden="true">·</span>
+        <a href="privacy.html" class="underline hover:text-white">Privacy Policy</a>
+        <span aria-hidden="true">·</span>
+        <a href="terms.html" class="underline hover:text-white">Terms of Service</a>
+      </div>
       <p id="authFooterText" class="text-xs text-zinc-500">StudyPunch JEE &amp; NEET 2027 Performance Platform • Crafted by <i class="font-serif-luxury italic font-bold theme-gradient-text tracking-widest text-base">heet</i></p>
     </footer>
   </div>
@@ -3026,9 +3043,10 @@ createIdForm.addEventListener("submit", async (e) => {
   const pinConfirm = byId("regPinConfirm").value.trim();
   const targetHours = parseFloat(byId("regTarget").value) || 6;
 
-  if (!/^[a-z0-9_-]{3,20}$/.test(id)) return showAlert("ID must be 3–20 chars.");
-  if (!/^\d{4}$/.test(pin)) return showAlert("PIN must be 4 digits.");
-  if (pin !== pinConfirm) return showAlert("PINs do not match.");
+  if (!name) { byId("regFullName").focus(); return showAlert("Please enter your full name."); }
+  if (!/^[a-z0-9_-]{3,20}$/.test(id)) { byId("regStudentId").focus(); return showAlert("Student ID must be 3–20 letters, numbers, _ or -."); }
+  if (!/^\d{4}$/.test(pin)) { byId("regPin").focus(); return showAlert("PIN must be exactly 4 digits."); }
+  if (pin !== pinConfirm) { byId("regPinConfirm").focus(); return showAlert("PINs do not match."); }
 
   const btn = byId("createIdSubmitBtn");
   const origText = btn.textContent;
@@ -3074,6 +3092,8 @@ signInForm.addEventListener("submit", async (e) => {
   clearAlert();
   const id = byId("loginStudentId").value.trim().toLowerCase();
   const pin = byId("loginPin").value.trim();
+  if (!id) { byId("loginStudentId").focus(); return showAlert("Please enter your Student ID."); }
+  if (!/^\d{4}$/.test(pin)) { byId("loginPin").focus(); return showAlert("Please enter your 4-digit PIN."); }
   const btn = byId("signInSubmitBtn");
   const origText = btn.textContent;
   btn.disabled = true;
