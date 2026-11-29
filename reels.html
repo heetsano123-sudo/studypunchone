@@ -1,0 +1,1816 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="sunset">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no">
+<title>StudyPunch Reels — Dopamine NEET Biology</title>
+<meta name="theme-color" content="#09090b">
+<style>
+  :root,
+  html[data-theme="sunset"] {
+    --bg: #09090b;
+    --surface: rgba(24, 24, 27, 0.86);
+    --surface-solid: #18181b;
+    --border: rgba(255, 255, 255, 0.11);
+    --text: #fafafa;
+    --muted: #a1a1aa;
+    --accent: #f97316;
+    --accent-alt: #ef4444;
+    --accent-soft: rgba(249, 115, 22, 0.16);
+    --glow-1: rgba(249, 115, 22, 0.24);
+    --glow-2: rgba(236, 72, 153, 0.16);
+    --good: #22c55e;
+    --good-bg: rgba(34, 197, 94, 0.16);
+    --bad: #f43f5e;
+    --bad-bg: rgba(244, 63, 94, 0.16);
+    --gold: #facc15;
+  }
+  html[data-theme="flora"] {
+    --bg: #07100c;
+    --surface: rgba(14, 30, 22, 0.88);
+    --surface-solid: #0e1e16;
+    --border: rgba(110, 231, 183, 0.16);
+    --accent: #10b981;
+    --accent-alt: #06b6d4;
+    --accent-soft: rgba(16, 185, 129, 0.16);
+    --glow-1: rgba(16, 185, 129, 0.24);
+    --glow-2: rgba(6, 182, 212, 0.15);
+  }
+  html[data-theme="night"] {
+    --bg: #030712;
+    --surface: rgba(15, 23, 42, 0.88);
+    --surface-solid: #0f172a;
+    --border: rgba(56, 189, 248, 0.16);
+    --accent: #38bdf8;
+    --accent-alt: #818cf8;
+    --accent-soft: rgba(56, 189, 248, 0.16);
+    --glow-1: rgba(56, 189, 248, 0.24);
+    --glow-2: rgba(99, 102, 241, 0.16);
+  }
+  html[data-theme="obsidian"] {
+    --bg: #000000;
+    --surface: rgba(18, 18, 22, 0.9);
+    --surface-solid: #121216;
+    --border: rgba(255, 255, 255, 0.12);
+    --accent: #eab308;
+    --accent-alt: #f59e0b;
+    --accent-soft: rgba(234, 179, 8, 0.16);
+    --glow-1: rgba(234, 179, 8, 0.2);
+    --glow-2: rgba(244, 63, 94, 0.14);
+  }
+  html[data-theme="crimson"] {
+    --bg: #120608;
+    --surface: rgba(31, 10, 14, 0.88);
+    --surface-solid: #1f0a0e;
+    --border: rgba(251, 113, 133, 0.18);
+    --accent: #f43f5e;
+    --accent-alt: #fb923c;
+    --accent-soft: rgba(244, 63, 94, 0.16);
+    --glow-1: rgba(244, 63, 94, 0.24);
+    --glow-2: rgba(251, 146, 60, 0.16);
+  }
+  html[data-theme="ocean"] {
+    --bg: #040d14;
+    --surface: rgba(11, 29, 44, 0.88);
+    --surface-solid: #0b1d2c;
+    --border: rgba(45, 212, 191, 0.18);
+    --accent: #2dd4bf;
+    --accent-alt: #38bdf8;
+    --accent-soft: rgba(45, 212, 191, 0.16);
+    --glow-1: rgba(45, 212, 191, 0.22);
+    --glow-2: rgba(56, 189, 248, 0.16);
+  }
+  html[data-theme="amethyst"] {
+    --bg: #0b0614;
+    --surface: rgba(23, 12, 41, 0.88);
+    --surface-solid: #170c29;
+    --border: rgba(192, 132, 252, 0.18);
+    --accent: #c084fc;
+    --accent-alt: #f472b6;
+    --accent-soft: rgba(192, 132, 252, 0.16);
+    --glow-1: rgba(192, 132, 252, 0.24);
+    --glow-2: rgba(244, 114, 182, 0.16);
+  }
+  html[data-theme="solar"] {
+    --bg: #110b03;
+    --surface: rgba(34, 21, 7, 0.88);
+    --surface-solid: #221507;
+    --border: rgba(250, 204, 21, 0.18);
+    --accent: #facc15;
+    --accent-alt: #f97316;
+    --accent-soft: rgba(250, 204, 21, 0.16);
+    --glow-1: rgba(250, 204, 21, 0.22);
+    --glow-2: rgba(249, 115, 22, 0.16);
+  }
+  html[data-theme="arctic"] {
+    --bg: #070d16;
+    --surface: rgba(14, 26, 44, 0.88);
+    --surface-solid: #0e1a2c;
+    --border: rgba(147, 197, 253, 0.18);
+    --accent: #60a5fa;
+    --accent-alt: #34d399;
+    --accent-soft: rgba(96, 165, 250, 0.16);
+    --glow-1: rgba(96, 165, 250, 0.22);
+    --glow-2: rgba(52, 211, 153, 0.14);
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: var(--bg);
+    color: var(--text);
+    font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+
+  /* Ambient dynamic aura (shifts hotter in Fever mode) */
+  .ambient-bg {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background:
+      radial-gradient(circle at 18% 15%, var(--glow-1), transparent 46%),
+      radial-gradient(circle at 82% 80%, var(--glow-2), transparent 50%),
+      var(--bg);
+    transition: filter 0.35s ease;
+  }
+  body.fever-mode .ambient-bg {
+    background:
+      radial-gradient(circle at 20% 20%, rgba(250, 204, 21, 0.24), transparent 45%),
+      radial-gradient(circle at 80% 75%, rgba(236, 72, 153, 0.24), transparent 48%),
+      radial-gradient(circle at 50% 50%, var(--glow-1), transparent 62%),
+      var(--bg);
+  }
+
+  #fxCanvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 60;
+  }
+
+  /* Floating Top HUD */
+  .top-hud {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 40;
+    padding: calc(10px + env(safe-area-inset-top)) 12px 10px;
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0.82) 0%, rgba(0, 0, 0, 0.42) 65%, transparent 100%);
+    pointer-events: none;
+  }
+  .top-hud-inner {
+    max-width: 720px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    pointer-events: auto;
+  }
+  .hud-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .hud-left, .hud-right {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+  }
+  .pill-btn {
+    appearance: none;
+    border: 1px solid var(--border);
+    background: rgba(20, 20, 26, 0.82);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    color: var(--text);
+    border-radius: 999px;
+    padding: 6px 11px;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.1;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    cursor: pointer;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: transform 0.12s ease, border-color 0.2s ease, background 0.2s ease;
+  }
+  .pill-btn:active { transform: scale(0.95); }
+  .pill-btn.active {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+    color: #fff;
+  }
+  .pill-btn.filter-pill {
+    max-width: 210px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .stat-cluster {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .stat-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 5px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 800;
+    background: rgba(18, 18, 24, 0.82);
+    border: 1px solid var(--border);
+    backdrop-filter: blur(10px);
+    white-space: nowrap;
+  }
+  .combo-chip {
+    border-color: rgba(250, 204, 21, 0.45);
+    color: var(--gold);
+    transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
+  }
+  .combo-chip.hot {
+    background: linear-gradient(135deg, rgba(249, 115, 22, 0.28), rgba(236, 72, 153, 0.28));
+    border-color: rgba(251, 146, 60, 0.75);
+    color: #fde047;
+    box-shadow: 0 0 18px rgba(249, 115, 22, 0.35);
+  }
+  .combo-chip.pop { transform: scale(1.18); }
+
+  /* Dopamine XP Progress Meter */
+  .xp-bar-wrap {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .lvl-badge {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, var(--accent), var(--accent-alt));
+    color: #fff;
+    white-space: nowrap;
+  }
+  .xp-track {
+    flex: 1;
+    height: 6px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.11);
+    overflow: hidden;
+    position: relative;
+  }
+  .xp-fill {
+    height: 100%;
+    width: 0%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--accent), var(--gold), #ec4899);
+    transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    box-shadow: 0 0 12px var(--accent);
+  }
+  .xp-meta {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--muted);
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Vertical Scroll-Snap Reels Viewport */
+  .reel-feed {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    height: 100dvh;
+    overflow-y: scroll;
+    scroll-snap-type: y mandatory;
+    overscroll-behavior-y: contain;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+  }
+  .reel-feed::-webkit-scrollbar { display: none; }
+
+  .reel-slide {
+    width: 100%;
+    height: 100dvh;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: calc(76px + env(safe-area-inset-top)) 12px calc(16px + env(safe-area-inset-bottom));
+    position: relative;
+    contain: layout style;
+  }
+
+  .reel-stage {
+    width: 100%;
+    max-width: 540px;
+    height: 100%;
+    display: flex;
+    align-items: stretch;
+    gap: 10px;
+    position: relative;
+  }
+
+  .reel-card {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-radius: 26px;
+    padding: 16px 16px 14px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 22px 60px rgba(0, 0, 0, 0.55);
+    transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.2s ease;
+  }
+  .reel-card.golden-drop {
+    border-color: rgba(250, 204, 21, 0.52);
+    box-shadow: 0 0 0 1px rgba(250, 204, 21, 0.25), 0 22px 60px rgba(0, 0, 0, 0.55);
+  }
+  body.fever-mode .reel-card {
+    border-color: rgba(249, 115, 22, 0.58);
+    box-shadow: 0 0 32px rgba(249, 115, 22, 0.18), 0 22px 60px rgba(0, 0, 0, 0.55);
+  }
+  .reel-card.shake {
+    animation: cardShake 0.36s cubic-bezier(0.36, 0.07, 0.19, 0.97);
+  }
+  @keyframes cardShake {
+    0%, 100% { transform: translateX(0); }
+    20% { transform: translateX(-7px); }
+    40% { transform: translateX(6px); }
+    60% { transform: translateX(-4px); }
+    80% { transform: translateX(3px); }
+  }
+
+  /* Card Header Tags */
+  .reel-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+    flex-shrink: 0;
+  }
+  .meta-badges {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 5px;
+    min-width: 0;
+  }
+  .tag {
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.06);
+    color: #e4e4e7;
+    white-space: nowrap;
+    max-width: 195px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .tag.subj-bot { background: rgba(16, 185, 129, 0.16); border-color: rgba(16, 185, 129, 0.35); color: #6ee7b7; }
+  .tag.subj-zoo { background: rgba(56, 189, 248, 0.16); border-color: rgba(56, 189, 248, 0.35); color: #7dd3fc; }
+  .tag.pyq { background: rgba(168, 85, 247, 0.18); border-color: rgba(168, 85, 247, 0.4); color: #d8b4fe; }
+  .tag.gold {
+    background: linear-gradient(135deg, rgba(250, 204, 21, 0.25), rgba(249, 115, 22, 0.25));
+    border-color: rgba(250, 204, 21, 0.6);
+    color: #fef08a;
+  }
+  .reel-num {
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  /* Scrollable inner body when a question has long text/diagrams */
+  .reel-body {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding-right: 2px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.18) transparent;
+  }
+  .topic-line {
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .q-text {
+    font-size: clamp(14.5px, 2.2vw, 17px);
+    line-height: 1.48;
+    font-weight: 600;
+    color: var(--text);
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+  .fig-box {
+    background: #ffffff;
+    border-radius: 14px;
+    padding: 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    cursor: zoom-in;
+    align-self: stretch;
+  }
+  .fig-box img {
+    max-width: 100%;
+    max-height: 220px;
+    object-fit: contain;
+    display: block;
+    border-radius: 8px;
+  }
+  .fig-box.full-q img {
+    max-height: 300px;
+  }
+  .fig-hint {
+    font-size: 10px;
+    font-weight: 700;
+    color: #52525b;
+  }
+
+  /* Tactile Option Cards */
+  .opts {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: auto;
+    padding-top: 6px;
+  }
+  .opts.grid-4 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 9px;
+  }
+  .opt-btn {
+    appearance: none;
+    width: 100%;
+    text-align: left;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--text);
+    border-radius: 15px;
+    padding: 11px 12px;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 13.5px;
+    line-height: 1.38;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.1s ease, background 0.18s ease, border-color 0.18s ease, box-shadow 0.2s ease;
+    position: relative;
+    overflow: hidden;
+  }
+  .opt-btn:hover:not(:disabled) {
+    border-color: var(--accent);
+    background: rgba(255, 255, 255, 0.09);
+  }
+  .opt-btn:active:not(:disabled) { transform: scale(0.98); }
+  .opt-btn:disabled { cursor: default; }
+
+  .opts.grid-4 .opt-btn {
+    justify-content: center;
+    align-items: center;
+    padding: 13px 10px;
+    font-size: 15px;
+    font-weight: 800;
+  }
+  .opt-key {
+    width: 24px;
+    height: 24px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.09);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11.5px;
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+  .opt-btn.correct {
+    background: var(--good-bg);
+    border-color: var(--good);
+    color: #dcfce7;
+    box-shadow: 0 0 18px rgba(34, 197, 94, 0.22);
+    animation: popCorrect 0.34s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .opt-btn.correct .opt-key {
+    background: var(--good);
+    border-color: var(--good);
+    color: #052e16;
+  }
+  .opt-btn.wrong {
+    background: var(--bad-bg);
+    border-color: var(--bad);
+    color: #ffe4e6;
+  }
+  .opt-btn.wrong .opt-key {
+    background: var(--bad);
+    border-color: var(--bad);
+    color: #fff;
+  }
+  .opt-btn.dimmed { opacity: 0.46; }
+  @keyframes popCorrect {
+    0% { transform: scale(0.96); }
+    55% { transform: scale(1.025); }
+    100% { transform: scale(1); }
+  }
+
+  /* Post-Answer Verdict & Auto-Next Strip */
+  .verdict-bar {
+    margin-top: 10px;
+    padding: 9px 12px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    flex-shrink: 0;
+    position: relative;
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--border);
+  }
+  .verdict-bar.ok { background: rgba(34, 197, 94, 0.14); border-color: rgba(34, 197, 94, 0.4); color: #bbf7d0; }
+  .verdict-bar.no { background: rgba(244, 63, 94, 0.14); border-color: rgba(244, 63, 94, 0.4); color: #fecdd3; }
+  .auto-progress {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    height: 3px;
+    width: 0%;
+    background: linear-gradient(90deg, var(--good), var(--gold));
+  }
+  .auto-progress.running {
+    animation: autoBar 0.95s linear forwards;
+  }
+  @keyframes autoBar {
+    from { width: 0%; }
+    to { width: 100%; }
+  }
+
+  .card-foot-hint {
+    margin-top: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 11px;
+    color: var(--muted);
+    flex-shrink: 0;
+  }
+
+  /* TikTok/Reels Action Rail (Side on Desktop/Tablet, Floating Bottom-Right or Compact Bar on Small Phones) */
+  .reel-rail {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 10px;
+    padding-bottom: 10px;
+    flex-shrink: 0;
+  }
+  .rail-btn {
+    appearance: none;
+    width: 46px;
+    height: 46px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: rgba(20, 20, 26, 0.85);
+    backdrop-filter: blur(12px);
+    color: var(--text);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 16px;
+    transition: transform 0.12s ease, border-color 0.2s ease, background 0.2s ease;
+    position: relative;
+  }
+  .rail-btn:active { transform: scale(0.92); }
+  .rail-btn.on {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+    color: #fff;
+  }
+  .rail-label {
+    font-size: 9.5px;
+    font-weight: 700;
+    color: var(--muted);
+    margin-top: 2px;
+    text-align: center;
+  }
+  .rail-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  @media (max-width: 520px) {
+    .reel-slide {
+      padding: calc(74px + env(safe-area-inset-top)) 8px calc(10px + env(safe-area-inset-bottom));
+    }
+    .reel-stage {
+      flex-direction: column;
+      gap: 6px;
+    }
+    .reel-card {
+      border-radius: 22px;
+      padding: 13px 12px 11px;
+    }
+    .reel-rail {
+      flex-direction: row;
+      justify-content: space-around;
+      padding: 4px 6px;
+      background: rgba(16, 16, 22, 0.86);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      backdrop-filter: blur(12px);
+    }
+    .rail-btn {
+      width: 38px;
+      height: 38px;
+      font-size: 15px;
+      border-color: transparent;
+      background: rgba(255, 255, 255, 0.05);
+    }
+    .rail-item {
+      flex-direction: column;
+    }
+    .pill-btn.filter-pill {
+      max-width: 148px;
+    }
+  }
+
+  /* Floating Dopamine Popups */
+  .float-pop {
+    position: fixed;
+    z-index: 70;
+    pointer-events: none;
+    font-weight: 900;
+    font-size: 17px;
+    text-shadow: 0 4px 16px rgba(0, 0, 0, 0.65);
+    animation: floatUp 0.95s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    white-space: nowrap;
+  }
+  @keyframes floatUp {
+    0% { opacity: 0; transform: translate(-50%, 6px) scale(0.7); }
+    18% { opacity: 1; transform: translate(-50%, -12px) scale(1.12); }
+    100% { opacity: 0; transform: translate(-50%, -74px) scale(0.95); }
+  }
+
+  /* Milestone / Fever Toast */
+  .toast-banner {
+    position: fixed;
+    top: calc(82px + env(safe-area-inset-top));
+    left: 50%;
+    transform: translate(-50%, -16px) scale(0.94);
+    opacity: 0;
+    pointer-events: none;
+    z-index: 65;
+    padding: 9px 16px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, rgba(249, 115, 22, 0.96), rgba(236, 72, 153, 0.96));
+    color: #fff;
+    font-size: 13px;
+    font-weight: 900;
+    letter-spacing: 0.02em;
+    box-shadow: 0 12px 35px rgba(249, 115, 22, 0.45);
+    transition: opacity 0.25s ease, transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    white-space: nowrap;
+  }
+  .toast-banner.show {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1);
+  }
+
+  /* Modals: Filter Drawer & Diagram Lightbox */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 80;
+    background: rgba(0, 0, 0, 0.72);
+    backdrop-filter: blur(8px);
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+    padding: 12px;
+  }
+  .modal-backdrop.open { display: flex; }
+  @media (min-width: 640px) {
+    .modal-backdrop { align-items: center; }
+  }
+  .sheet {
+    width: 100%;
+    max-width: 560px;
+    max-height: 86dvh;
+    background: var(--surface-solid);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    overflow: hidden;
+    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.7);
+  }
+  .sheet-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .sheet-title { font-size: 16px; font-weight: 800; }
+  .sheet-body {
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding-right: 4px;
+  }
+  .sec-label {
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+  .chip-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .f-chip {
+    appearance: none;
+    border: 1px solid var(--border);
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--text);
+    border-radius: 999px;
+    padding: 7px 12px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .f-chip.on {
+    background: linear-gradient(135deg, var(--accent), var(--accent-alt));
+    border-color: transparent;
+    color: #fff;
+  }
+  .chap-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+  @media (min-width: 500px) {
+    .chap-grid { grid-template-columns: 1fr 1fr; }
+  }
+  .chap-btn {
+    appearance: none;
+    text-align: left;
+    border: 1px solid var(--border);
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--text);
+    border-radius: 14px;
+    padding: 9px 11px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .chap-btn.on {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+  }
+  .chap-name { font-size: 12.5px; font-weight: 700; line-height: 1.3; }
+  .chap-sub { font-size: 10.5px; color: var(--muted); }
+
+  .lightbox-img {
+    max-width: 100%;
+    max-height: 75dvh;
+    object-fit: contain;
+    background: #fff;
+    border-radius: 14px;
+    padding: 8px;
+  }
+
+  .empty-state {
+    max-width: 420px;
+    text-align: center;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 28px 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    align-items: center;
+  }
+</style>
+</head>
+<body>
+  <div class="ambient-bg"></div>
+  <canvas id="fxCanvas"></canvas>
+
+  <!-- Floating Top HUD -->
+  <header class="top-hud">
+    <div class="top-hud-inner">
+      <div class="hud-row">
+        <div class="hud-left">
+          <a href="index.html" class="pill-btn" title="Back to StudyPunch">← StudyPunch</a>
+          <button type="button" id="openFilterBtn" class="pill-btn filter-pill">🧬 All Bio</button>
+        </div>
+        <div class="hud-right">
+          <div class="stat-cluster">
+            <div class="stat-chip combo-chip" id="comboChip" title="Active Dopamine Streak">🔥 <span id="comboVal">0</span> <span id="multBadge" style="opacity:.85">1x</span></div>
+            <div class="stat-chip" title="Session & Lifetime Score">⚡ <span id="scoreVal">0</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="xp-bar-wrap">
+        <span class="lvl-badge" id="lvlBadge">LVL 1 · INITIATE</span>
+        <div class="xp-track"><div class="xp-fill" id="xpFill"></div></div>
+        <span class="xp-meta"><span id="xpVal">0</span> XP · <span id="accVal">0%</span></span>
+      </div>
+    </div>
+  </header>
+
+  <div class="toast-banner" id="toastBanner">🔥 OVERDRIVE 5x UNLOCKED!</div>
+
+  <!-- Vertical Scroll-Snap Feed -->
+  <main class="reel-feed" id="reelFeed" aria-label="NEET Biology Question Reels"></main>
+
+  <!-- Filter & Queue Sheet -->
+  <div class="modal-backdrop" id="filterModal" role="dialog" aria-modal="true" aria-labelledby="filterModalTitle">
+    <div class="sheet">
+      <div class="sheet-head">
+        <div class="sheet-title" id="filterModalTitle">🎛️ Reel Deck &amp; Dopamine Filters</div>
+        <button type="button" class="pill-btn" id="closeFilterBtn">Done</button>
+      </div>
+      <div class="sheet-body">
+        <div>
+          <div class="sec-label">Subject Deck</div>
+          <div class="chip-row" id="subjChips">
+            <button type="button" class="f-chip" data-subj="all">🧬 All Biology (5,368)</button>
+            <button type="button" class="f-chip" data-subj="0">🌿 Botany (2,560)</button>
+            <button type="button" class="f-chip" data-subj="1">🦴 Zoology (2,808)</button>
+          </div>
+        </div>
+
+        <div>
+          <div class="sec-label">Feed Mode</div>
+          <div class="chip-row" id="modeChips">
+            <button type="button" class="f-chip" data-mode="shuffle">⚡ Dopamine Mix</button>
+            <button type="button" class="f-chip" data-mode="order">📖 Chapter Order</button>
+            <button type="button" class="f-chip" data-mode="pyq">🎯 PYQs Only</button>
+            <button type="button" class="f-chip" data-mode="wrong">🩹 Retry Wrong</button>
+            <button type="button" class="f-chip" data-mode="saved">🔖 Saved</button>
+          </div>
+        </div>
+
+        <div>
+          <div class="sec-label">Jump / Utility</div>
+          <div class="chip-row">
+            <button type="button" class="f-chip" id="reshuffleBtn">🎲 Reshuffle Mix</button>
+            <button type="button" class="f-chip" id="jumpNextUnsolvedBtn">⏭️ Next Unsolved</button>
+            <button type="button" class="f-chip" id="resetStatsBtn" style="color:#fda4af">↺ Reset Reels Progress</button>
+          </div>
+        </div>
+
+        <div>
+          <div class="sec-label" id="chapListLabel">Chapters</div>
+          <div class="chap-grid" id="chapGrid"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Diagram Lightbox -->
+  <div class="modal-backdrop" id="imgModal" role="dialog" aria-modal="true" aria-label="Diagram zoom">
+    <div class="sheet" style="max-width:680px;align-items:center">
+      <div class="sheet-head" style="width:100%">
+        <div class="sheet-title">🔬 Diagram Zoom</div>
+        <button type="button" class="pill-btn" id="closeImgBtn">Close</button>
+      </div>
+      <img id="lightboxImg" class="lightbox-img" alt="Zoomed NEET Biology Figure">
+    </div>
+  </div>
+
+  <script src="reels-data.js"></script>
+  <script>
+    (function () {
+      "use strict";
+
+      /* Sync visual theme with StudyPunch main app */
+      try {
+        const savedTheme = localStorage.getItem("studypunch_web_theme");
+        if (savedTheme) document.documentElement.setAttribute("data-theme", savedTheme);
+      } catch (e) {}
+
+      const STORAGE_KEY = "studypunch_reels_v1";
+      const feedEl = document.getElementById("reelFeed");
+      const fxCanvas = document.getElementById("fxCanvas");
+      const fxCtx = fxCanvas.getContext("2d");
+
+      /* Level ranks for the dopamine XP curve */
+      const RANKS = [
+        { min: 0, title: "INITIATE" },
+        { min: 150, title: "SPARK" },
+        { min: 450, title: "STRIKER" },
+        { min: 950, title: "BIO SURGE" },
+        { min: 1800, title: "TOP 1%" },
+        { min: 3200, title: "BIO BEAST" },
+        { min: 5500, title: "AIIMS LOCKED" },
+        { min: 9000, title: "NEET APEX" }
+      ];
+
+      /* Normalize unified bank from reels-data.js */
+      const RAW = window.REELS_BANK || { subjects: ["Botany", "Zoology"], chapters: [[], []], exercises: {}, botany: [], zoology: [] };
+      const ALL_ITEMS = [];
+      let uidCounter = 0;
+
+      function ingestBank(list, subjIdx) {
+        for (let i = 0; i < list.length; i++) {
+          const item = list[i];
+          /* Deterministic golden drop flag (~14% variable-ratio dopamine multiplier) */
+          const golden = ((uidCounter * 2654435761) >>> 0) % 7 === 0;
+          ALL_ITEMS.push({
+            uid: uidCounter++,
+            s: subjIdx,
+            c: item.c,
+            e: item.e,
+            n: item.n,
+            a: item.a,
+            t: item.t || "",
+            q: item.q,
+            o: item.o,
+            m: item.m || null,
+            i: item.i || null,
+            golden: golden
+          });
+        }
+      }
+      ingestBank(RAW.botany || [], 0);
+      ingestBank(RAW.zoology || [], 1);
+
+      /* Persistent user dopamine state */
+      let state = {
+        subj: "all",       /* "all" | "0" | "1" */
+        chap: "all",       /* "all" | chapterKey "<subj>:<chapIdx>" */
+        mode: "shuffle",   /* "shuffle" | "order" | "pyq" | "wrong" | "saved" */
+        sound: true,
+        autoNext: true,
+        xp: 0,
+        score: 0,
+        streak: 0,
+        bestStreak: 0,
+        rightCount: 0,
+        wrongCount: 0,
+        answered: {},      /* uid -> chosen option 1..4 */
+        saved: {},         /* uid -> true */
+        wrongMap: {},      /* uid -> true */
+        seed: Date.now() & 0xfffffff
+      };
+
+      try {
+        const rawSaved = localStorage.getItem(STORAGE_KEY);
+        if (rawSaved) {
+          const parsed = JSON.parse(rawSaved);
+          if (parsed && typeof parsed === "object") {
+            state = Object.assign(state, parsed);
+          }
+        }
+      } catch (e) {}
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {}
+      }
+
+      /* Web Audio Dopamine Synthesizer (zero external MP3 dependency) */
+      const ReelAudio = (function () {
+        let ctx = null;
+
+        function ensureCtx() {
+          if (!state.sound) return null;
+          if (!ctx) {
+            const AudioCtor = window.AudioContext || window.webkitAudioContext;
+            if (!AudioCtor) return null;
+            ctx = new AudioCtor();
+          }
+          if (ctx.state === "suspended") ctx.resume().catch(function () {});
+          return ctx;
+        }
+
+        function tone(freq, type, dur, vol, delay, endFreq) {
+          const ac = ensureCtx();
+          if (!ac) return;
+          const now = ac.currentTime + (delay || 0);
+          const osc = ac.createOscillator();
+          const gain = ac.createGain();
+          osc.type = type || "triangle";
+          osc.frequency.setValueAtTime(freq, now);
+          if (endFreq) {
+            osc.frequency.exponentialRampToValueAtTime(Math.max(40, endFreq), now + dur);
+          }
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.exponentialRampToValueAtTime(vol || 0.14, now + 0.012);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+          osc.connect(gain);
+          gain.connect(ac.destination);
+          osc.start(now);
+          osc.stop(now + dur + 0.02);
+        }
+
+        const SCALE = [523.25, 587.33, 659.25, 739.99, 783.99, 880.0, 987.77, 1046.5, 1174.66, 1318.51];
+
+        return {
+          unlock: ensureCtx,
+          playRight: function (streak, golden) {
+            const idx = Math.min(SCALE.length - 1, Math.max(0, streak - 1));
+            const base = SCALE[idx];
+            /* Sub punch + ascending crystal pop + harmonic shimmer */
+            tone(130, "sine", 0.14, 0.15, 0, 72);
+            tone(base, "triangle", 0.22, 0.18, 0, base * 1.03);
+            tone(base * 1.5, "sine", 0.28, 0.12, 0.055);
+            if (golden || streak >= 5) {
+              tone(base * 2, "sine", 0.34, 0.1, 0.1);
+            }
+          },
+          playMilestone: function () {
+            tone(523.25, "triangle", 0.18, 0.16, 0);
+            tone(659.25, "triangle", 0.18, 0.16, 0.07);
+            tone(783.99, "triangle", 0.22, 0.18, 0.14);
+            tone(1046.5, "sine", 0.42, 0.2, 0.21);
+          },
+          playWrong: function () {
+            tone(190, "sawtooth", 0.16, 0.09, 0, 115);
+            tone(135, "sine", 0.22, 0.12, 0.05, 85);
+          },
+          playTick: function () {
+            tone(420, "sine", 0.032, 0.035, 0, 260);
+          },
+          playBookmark: function () {
+            tone(740, "sine", 0.11, 0.09, 0, 988);
+          }
+        };
+      })();
+
+      /* Lightweight Auto-Sleeping Canvas Particle Engine */
+      const particles = [];
+      let fxRunning = false;
+
+      function resizeCanvas() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        fxCanvas.width = Math.floor(window.innerWidth * dpr);
+        fxCanvas.height = Math.floor(window.innerHeight * dpr);
+        fxCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      resizeCanvas();
+      window.addEventListener("resize", resizeCanvas);
+
+      function spawnBurst(x, y, count, palette) {
+        const colors = palette || ["#22c55e", "#facc15", "#f97316", "#ec4899", "#38bdf8"];
+        for (let i = 0; i < count; i++) {
+          const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.45;
+          const speed = 2.5 + Math.random() * 6.5;
+          particles.push({
+            x: x,
+            y: y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - 2.6,
+            size: 3 + Math.random() * 4.5,
+            color: colors[i % colors.length],
+            life: 1,
+            decay: 0.017 + Math.random() * 0.015,
+            rot: Math.random() * Math.PI * 2,
+            vr: (Math.random() - 0.5) * 0.24,
+            shape: i % 3
+          });
+        }
+        if (!fxRunning) {
+          fxRunning = true;
+          requestAnimationFrame(stepParticles);
+        }
+      }
+
+      function stepParticles() {
+        fxCtx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+        for (let i = particles.length - 1; i >= 0; i--) {
+          const p = particles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.22;
+          p.vx *= 0.985;
+          p.rot += p.vr;
+          p.life -= p.decay;
+          if (p.life <= 0) {
+            particles.splice(i, 1);
+            continue;
+          }
+          fxCtx.save();
+          fxCtx.globalAlpha = Math.max(0, p.life);
+          fxCtx.translate(p.x, p.y);
+          fxCtx.rotate(p.rot);
+          fxCtx.fillStyle = p.color;
+          if (p.shape === 0) {
+            fxCtx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.65);
+          } else {
+            fxCtx.beginPath();
+            fxCtx.arc(0, 0, p.size * 0.5, 0, Math.PI * 2);
+            fxCtx.fill();
+          }
+          fxCtx.restore();
+        }
+        if (particles.length > 0) {
+          requestAnimationFrame(stepParticles);
+        } else {
+          fxRunning = false;
+        }
+      }
+
+      function floatPopup(x, y, text, color) {
+        const el = document.createElement("div");
+        el.className = "float-pop";
+        el.textContent = text;
+        el.style.left = Math.min(window.innerWidth - 70, Math.max(70, x)) + "px";
+        el.style.top = Math.min(window.innerHeight - 60, Math.max(80, y)) + "px";
+        el.style.color = color || "#fde047";
+        document.body.appendChild(el);
+        setTimeout(function () { el.remove(); }, 980);
+      }
+
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = document.getElementById("toastBanner");
+        el.textContent = msg;
+        el.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          el.classList.remove("show");
+        }, 2200);
+      }
+
+      /* Deterministic seeded shuffle so mix stays stable until user reshuffles */
+      function seededShuffle(arr, seed) {
+        const out = arr.slice();
+        let s = seed || 1337;
+        for (let i = out.length - 1; i > 0; i--) {
+          s = (s * 1664525 + 1013904223) >>> 0;
+          const j = s % (i + 1);
+          const tmp = out[i];
+          out[i] = out[j];
+          out[j] = tmp;
+        }
+        return out;
+      }
+
+      let deck = [];
+      let activeIdx = 0;
+      let renderedLimit = 0;
+      const BATCH_SIZE = 28;
+      const HYDRATE_RADIUS = 3;
+      let slideNodes = [];
+      let autoNextTimer = null;
+      let lastSnapSoundIdx = -1;
+
+      function getMultiplier(streak) {
+        if (streak >= 10) return 5;
+        if (streak >= 5) return 3;
+        if (streak >= 3) return 2;
+        return 1;
+      }
+
+      function updateHud() {
+        const mult = getMultiplier(state.streak);
+        document.getElementById("comboVal").textContent = String(state.streak);
+        document.getElementById("multBadge").textContent = mult + "x";
+        document.getElementById("scoreVal").textContent = String(state.score);
+        document.getElementById("xpVal").textContent = String(state.xp);
+
+        const comboChip = document.getElementById("comboChip");
+        comboChip.classList.toggle("hot", state.streak >= 3);
+        document.body.classList.toggle("fever-mode", state.streak >= 5);
+
+        const totalAns = state.rightCount + state.wrongCount;
+        const acc = totalAns ? Math.round((state.rightCount * 100) / totalAns) : 0;
+        document.getElementById("accVal").textContent = acc + "%";
+
+        let rankIdx = 0;
+        for (let i = 0; i < RANKS.length; i++) {
+          if (state.xp >= RANKS[i].min) rankIdx = i;
+        }
+        const curr = RANKS[rankIdx];
+        const next = RANKS[rankIdx + 1];
+        document.getElementById("lvlBadge").textContent = "LVL " + (rankIdx + 1) + " · " + curr.title;
+        let pct = 100;
+        if (next) {
+          pct = Math.max(4, Math.min(100, Math.round(((state.xp - curr.min) * 100) / (next.min - curr.min))));
+        }
+        document.getElementById("xpFill").style.width = pct + "%";
+
+        /* Active Filter label */
+        let label = "🧬 All Bio";
+        if (state.chap !== "all") {
+          const parts = state.chap.split(":");
+          const cs = Number(parts[0]);
+          const cc = Number(parts[1]);
+          const cname = (RAW.chapters[cs] && RAW.chapters[cs][cc]) || "Chapter";
+          label = (cs === 0 ? "🌿 " : "🦴 ") + cname;
+        } else if (state.subj === "0") {
+          label = "🌿 Botany";
+        } else if (state.subj === "1") {
+          label = "🦴 Zoology";
+        }
+        if (state.mode === "pyq") label += " · PYQ";
+        else if (state.mode === "wrong") label += " · Retry";
+        else if (state.mode === "saved") label += " · Saved";
+        document.getElementById("openFilterBtn").textContent = label + " (" + deck.length + ")";
+      }
+
+      function buildDeck() {
+        clearTimeout(autoNextTimer);
+        let list = ALL_ITEMS.filter(function (q) {
+          if (state.subj !== "all" && String(q.s) !== state.subj) return false;
+          if (state.chap !== "all" && (q.s + ":" + q.c) !== state.chap) return false;
+          if (state.mode === "pyq" && q.e !== 2) return false;
+          if (state.mode === "wrong" && !state.wrongMap[q.uid]) return false;
+          if (state.mode === "saved" && !state.saved[q.uid]) return false;
+          return true;
+        });
+
+        if (state.mode === "shuffle") {
+          list = seededShuffle(list, state.seed);
+        }
+        deck = list;
+        activeIdx = 0;
+        lastSnapSoundIdx = 0;
+        renderInitialFeed();
+        updateHud();
+      }
+
+      function escHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function hydrateSlide(idx) {
+        const slide = slideNodes[idx];
+        if (!slide || slide.dataset.hydrated === "1") return;
+        const q = deck[idx];
+        if (!q) return;
+
+        slide.dataset.hydrated = "1";
+        const subjName = q.s === 0 ? "Botany" : "Zoology";
+        const subjCls = q.s === 0 ? "subj-bot" : "subj-zoo";
+        const chapName = (RAW.chapters[q.s] && RAW.chapters[q.s][q.c]) || "Biology";
+        const exShort = q.e === 2 ? "PYQ" : q.e === 3 ? "Mastery" : "Concept";
+        const chosen = state.answered[q.uid];
+        const isDone = chosen !== undefined;
+        const isRight = isDone && q.a.indexOf(chosen) !== -1;
+        const isSaved = !!state.saved[q.uid];
+
+        let mediaHtml = "";
+        if (q.q !== undefined) {
+          if (q.m && q.m.length) {
+            for (let m = 0; m < q.m.length; m++) {
+              mediaHtml += '<div class="fig-box" data-zoom-src="' + q.m[m] + '"><img loading="lazy" alt="Diagram" src="' + q.m[m] + '"><span class="fig-hint">Tap diagram to zoom</span></div>';
+            }
+          }
+        } else if (q.i) {
+          mediaHtml = '<div class="fig-box full-q" data-zoom-src="' + q.i + '"><img loading="lazy" alt="Question figure" src="' + q.i + '"><span class="fig-hint">Tap figure to zoom</span></div>';
+        }
+
+        let optsHtml = "";
+        if (q.q !== undefined && Array.isArray(q.o)) {
+          optsHtml = '<div class="opts">' + q.o.map(function (optText, k) {
+            const num = k + 1;
+            let cls = "opt-btn";
+            if (isDone) {
+              if (q.a.indexOf(num) !== -1) cls += " correct";
+              else if (chosen === num) cls += " wrong";
+              else cls += " dimmed";
+            }
+            return '<button type="button" class="' + cls + '" data-opt="' + num + '"' + (isDone ? " disabled" : "") + '>' +
+              '<span class="opt-key">' + num + '</span><span>' + escHtml(optText) + '</span></button>';
+          }).join("") + "</div>";
+        } else {
+          optsHtml = '<div class="opts grid-4">' + [1, 2, 3, 4].map(function (num) {
+            let cls = "opt-btn";
+            if (isDone) {
+              if (q.a.indexOf(num) !== -1) cls += " correct";
+              else if (chosen === num) cls += " wrong";
+              else cls += " dimmed";
+            }
+            return '<button type="button" class="' + cls + '" data-opt="' + num + '"' + (isDone ? " disabled" : "") + '>' +
+              '<span class="opt-key">' + num + '</span><span>Option ' + num + '</span></button>';
+          }).join("") + "</div>";
+        }
+
+        let verdictHtml = "";
+        if (isDone) {
+          const mult = getMultiplier(state.streak);
+          verdictHtml = '<div class="verdict-bar ' + (isRight ? "ok" : "no") + '">' +
+            '<span>' + (isRight ? "✓ Nailed it! +4 Marks" : "✕ Correct is Option " + q.a.join(" or ") + " (−1)") + '</span>' +
+            '<button type="button" class="pill-btn" data-next-reel="1" style="padding:4px 10px;font-size:11px">Next Reel ↓</button>' +
+            '<div class="auto-progress" data-autobar="1"></div></div>';
+        }
+
+        slide.innerHTML =
+          '<div class="reel-stage">' +
+            '<article class="reel-card' + (q.golden ? " golden-drop" : "") + '">' +
+              '<div class="reel-meta">' +
+                '<div class="meta-badges">' +
+                  '<span class="tag ' + subjCls + '">' + (q.s === 0 ? "🌿 " : "🦴 ") + escHtml(subjName) + '</span>' +
+                  '<span class="tag" title="' + escHtml(chapName) + '">' + escHtml(chapName) + '</span>' +
+                  '<span class="tag' + (q.e === 2 ? " pyq" : "") + '">' + exShort + '</span>' +
+                  (q.golden ? '<span class="tag gold">⚡ 2x DOPAMINE</span>' : '') +
+                '</div>' +
+                '<span class="reel-num">#' + (idx + 1) + ' / ' + deck.length + '</span>' +
+              '</div>' +
+              '<div class="reel-body">' +
+                (q.t ? '<div class="topic-line">' + escHtml(q.t) + '</div>' : '') +
+                (q.q !== undefined ? '<div class="q-text">' + escHtml(q.q) + '</div>' : '') +
+                mediaHtml +
+                optsHtml +
+                verdictHtml +
+              '</div>' +
+              '<div class="card-foot-hint">' +
+                '<span>Keys 1–4 Answer · ↑↓ Swipe Reels</span>' +
+                '<span>Q' + q.n + ' · ' + (q.a.length > 1 ? "Multi-Ans OK" : "+4 / −1") + '</span>' +
+              '</div>' +
+            '</article>' +
+            '<aside class="reel-rail" aria-label="Reel Actions">' +
+              '<div class="rail-item"><button type="button" class="rail-btn' + (isSaved ? " on" : "") + '" data-save-reel="1" title="Save Reel">' + (isSaved ? "🔖" : "📑") + '</button><span class="rail-label">' + (isSaved ? "Saved" : "Save") + '</span></div>' +
+              '<div class="rail-item"><button type="button" class="rail-btn' + (state.sound ? " on" : "") + '" data-toggle-sound="1" title="Toggle SFX">' + (state.sound ? "🔊" : "🔇") + '</button><span class="rail-label">' + (state.sound ? "SFX On" : "Muted") + '</span></div>' +
+              '<div class="rail-item"><button type="button" class="rail-btn' + (state.autoNext ? " on" : "") + '" data-toggle-auto="1" title="Auto-Scroll on Right Answer">⚡</button><span class="rail-label">Auto</span></div>' +
+              '<div class="rail-item"><button type="button" class="rail-btn" data-prev-reel="1" title="Previous Reel">↑</button><span class="rail-label">Prev</span></div>' +
+              '<div class="rail-item"><button type="button" class="rail-btn" data-next-reel="1" title="Next Reel">↓</button><span class="rail-label">Next</span></div>' +
+            '</aside>' +
+          '</div>';
+      }
+
+      function dehydrateSlide(idx) {
+        const slide = slideNodes[idx];
+        if (!slide || slide.dataset.hydrated !== "1") return;
+        slide.dataset.hydrated = "0";
+        slide.innerHTML = "";
+      }
+
+      function syncWindow() {
+        /* Grow feed ahead seamlessly so scrolling feels infinite */
+        while (renderedLimit < deck.length && renderedLimit < activeIdx + BATCH_SIZE) {
+          const idx = renderedLimit++;
+          const div = document.createElement("section");
+          div.className = "reel-slide";
+          div.dataset.idx = String(idx);
+          div.dataset.hydrated = "0";
+          feedEl.appendChild(div);
+          slideNodes.push(div);
+        }
+        const lo = Math.max(0, activeIdx - HYDRATE_RADIUS);
+        const hi = Math.min(slideNodes.length - 1, activeIdx + HYDRATE_RADIUS);
+        for (let i = 0; i < slideNodes.length; i++) {
+          if (i >= lo && i <= hi) hydrateSlide(i);
+          else dehydrateSlide(i);
+        }
+      }
+
+      function renderInitialFeed() {
+        feedEl.innerHTML = "";
+        slideNodes = [];
+        renderedLimit = 0;
+
+        if (!deck.length) {
+          feedEl.innerHTML =
+            '<section class="reel-slide"><div class="empty-state">' +
+              '<div style="font-size:36px">🧬</div>' +
+              '<div style="font-size:17px;font-weight:800">No questions match this filter yet</div>' +
+              '<div style="font-size:13px;color:var(--muted)">Try switching back to Dopamine Mix or bookmark/miss some questions first.</div>' +
+              '<button type="button" class="f-chip on" id="resetEmptyFilterBtn">Reset to All Biology</button>' +
+            '</div></section>';
+          const resetBtn = document.getElementById("resetEmptyFilterBtn");
+          if (resetBtn) {
+            resetBtn.onclick = function () {
+              state.subj = "all";
+              state.chap = "all";
+              state.mode = "shuffle";
+              saveState();
+              buildDeck();
+            };
+          }
+          return;
+        }
+        syncWindow();
+        feedEl.scrollTop = 0;
+      }
+
+      function scrollToReel(targetIdx) {
+        if (!deck.length) return;
+        const clamped = Math.max(0, Math.min(deck.length - 1, targetIdx));
+        activeIdx = clamped;
+        syncWindow();
+        const target = slideNodes[clamped];
+        if (target) {
+          target.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      }
+
+      function refreshHydratedRailControls() {
+        for (let i = 0; i < slideNodes.length; i++) {
+          const slide = slideNodes[i];
+          if (!slide || slide.dataset.hydrated !== "1") continue;
+          const sBtn = slide.querySelector("[data-toggle-sound]");
+          if (sBtn) {
+            sBtn.classList.toggle("on", state.sound);
+            sBtn.textContent = state.sound ? "🔊" : "🔇";
+            if (sBtn.nextElementSibling) sBtn.nextElementSibling.textContent = state.sound ? "SFX On" : "Muted";
+          }
+          const aBtn = slide.querySelector("[data-toggle-auto]");
+          if (aBtn) aBtn.classList.toggle("on", state.autoNext);
+        }
+      }
+
+      function handleAnswer(idx, optNum, btnEl) {
+        const q = deck[idx];
+        if (!q || state.answered[q.uid] !== undefined) return;
+        ReelAudio.unlock();
+
+        clearTimeout(autoNextTimer);
+        state.answered[q.uid] = optNum;
+        const isRight = q.a.indexOf(optNum) !== -1;
+
+        const rect = btnEl
+          ? btnEl.getBoundingClientRect()
+          : { left: window.innerWidth / 2, top: window.innerHeight * 0.55, width: 0, height: 0 };
+        const burstX = rect.left + rect.width / 2;
+        const burstY = rect.top + rect.height / 2;
+
+        if (isRight) {
+          delete state.wrongMap[q.uid];
+          state.rightCount += 1;
+          state.streak += 1;
+          if (state.streak > state.bestStreak) state.bestStreak = state.streak;
+
+          const mult = getMultiplier(state.streak);
+          const xpGain = 10 * mult * (q.golden ? 2 : 1);
+          state.xp += xpGain;
+          state.score += 4;
+
+          /* Visual & Audio Dopamine Celebration */
+          const burstSize = q.golden ? 44 : state.streak >= 5 ? 36 : 22;
+          spawnBurst(burstX, burstY, burstSize);
+          floatPopup(burstX, burstY - 12, "+4 · +" + xpGain + " XP" + (q.golden ? " ⚡2x" : ""), q.golden ? "#fde047" : "#4ade80");
+
+          if (state.streak === 3) {
+            ReelAudio.playMilestone();
+            showToast("🔥 2x FLOW STATE UNLOCKED!");
+          } else if (state.streak === 5) {
+            ReelAudio.playMilestone();
+            showToast("⚡ 3x DOPAMINE SURGE!");
+          } else if (state.streak === 10) {
+            ReelAudio.playMilestone();
+            showToast("👑 5x OVERDRIVE FEVER MODE!");
+          } else if (state.streak > 10 && state.streak % 10 === 0) {
+            ReelAudio.playMilestone();
+            showToast("💎 " + state.streak + " IN A ROW! UNSTOPPABLE");
+          } else {
+            ReelAudio.playRight(state.streak, q.golden);
+          }
+
+          if (navigator.vibrate) navigator.vibrate(state.streak >= 5 ? [14, 24, 18] : 14);
+        } else {
+          state.wrongMap[q.uid] = true;
+          state.wrongCount += 1;
+          state.streak = 0;
+          state.score -= 1;
+          ReelAudio.playWrong();
+          floatPopup(burstX, burstY - 10, "−1 · Reset", "#fda4af");
+          if (navigator.vibrate) navigator.vibrate([22, 30, 22]);
+        }
+
+        saveState();
+        updateHud();
+
+        /* Re-render just this slide cleanly to show verdict & reveal answer */
+        const slide = slideNodes[idx];
+        if (slide) {
+          const scrollKeep = slide.querySelector(".reel-body") ? slide.querySelector(".reel-body").scrollTop : 0;
+          slide.dataset.hydrated = "0";
+          hydrateSlide(idx);
+          const bodyAfter = slide.querySelector(".reel-body");
+          if (bodyAfter) bodyAfter.scrollTop = scrollKeep;
+
+          if (!isRight) {
+            const card = slide.querySelector(".reel-card");
+            if (card) card.classList.add("shake");
+          } else {
+            const chip = document.getElementById("comboChip");
+            chip.classList.remove("pop");
+            void chip.offsetWidth;
+            chip.classList.add("pop");
+            setTimeout(function () { chip.classList.remove("pop"); }, 240);
+
+            if (state.autoNext && idx + 1 < deck.length) {
+              const bar = slide.querySelector("[data-autobar]");
+              if (bar) bar.classList.add("running");
+              autoNextTimer = setTimeout(function () {
+                if (activeIdx === idx) scrollToReel(idx + 1);
+              }, 950);
+            }
+          }
+        }
+      }
+
+      /* Event Delegation on Feed */
+      feedEl.addEventListener("click", function (ev) {
+        const target = ev.target;
+        const slide = target.closest(".reel-slide");
+        if (!slide) return;
+        const idx = Number(slide.dataset.idx);
+
+        const optBtn = target.closest(".opt-btn[data-opt]");
+        if (optBtn && !optBtn.disabled) {
+          handleAnswer(idx, Number(optBtn.dataset.opt), optBtn);
+          return;
+        }
+
+        const zoomBox = target.closest("[data-zoom-src]");
+        if (zoomBox) {
+          document.getElementById("lightboxImg").src = zoomBox.dataset.zoomSrc;
+          document.getElementById("imgModal").classList.add("open");
+          return;
+        }
+
+        if (target.closest("[data-save-reel]")) {
+          const q = deck[idx];
+          if (!q) return;
+          if (state.saved[q.uid]) delete state.saved[q.uid];
+          else state.saved[q.uid] = true;
+          ReelAudio.playBookmark();
+          saveState();
+          slide.dataset.hydrated = "0";
+          hydrateSlide(idx);
+          return;
+        }
+
+        if (target.closest("[data-toggle-sound]")) {
+          state.sound = !state.sound;
+          if (state.sound) ReelAudio.playTick();
+          saveState();
+          refreshHydratedRailControls();
+          return;
+        }
+
+        if (target.closest("[data-toggle-auto]")) {
+          state.autoNext = !state.autoNext;
+          saveState();
+          refreshHydratedRailControls();
+          showToast(state.autoNext ? "⚡ Auto-Next ON" : "⏸ Manual Swipe Mode");
+          return;
+        }
+
+        if (target.closest("[data-next-reel]")) {
+          scrollToReel(idx + 1);
+          return;
+        }
+
+        if (target.closest("[data-prev-reel]")) {
+          scrollToReel(idx - 1);
+          return;
+        }
+      });
+
+      /* Track vertical scroll-snap position */
+      let scrollRaf = null;
+      feedEl.addEventListener("scroll", function () {
+        if (scrollRaf) return;
+        scrollRaf = requestAnimationFrame(function () {
+          scrollRaf = null;
+          const h = feedEl.clientHeight || window.innerHeight || 1;
+          const nextIdx = Math.max(0, Math.min(deck.length - 1, Math.round(feedEl.scrollTop / h)));
+          if (nextIdx !== activeIdx) {
+            clearTimeout(autoNextTimer);
+            activeIdx = nextIdx;
+            if (Math.abs(nextIdx - lastSnapSoundIdx) >= 1) {
+              lastSnapSoundIdx = nextIdx;
+              ReelAudio.playTick();
+            }
+            syncWindow();
+          }
+        });
+      }, { passive: true });
+
+      /* Keyboard Shortcuts: 1-4 Answer, ArrowDown/Up or J/K Scroll */
+      window.addEventListener("keydown", function (ev) {
+        if (document.getElementById("filterModal").classList.contains("open") ||
+            document.getElementById("imgModal").classList.contains("open")) {
+          if (ev.key === "Escape") {
+            document.getElementById("filterModal").classList.remove("open");
+            document.getElementById("imgModal").classList.remove("open");
+          }
+          return;
+        }
+        if (ev.key >= "1" && ev.key <= "4") {
+          const slide = slideNodes[activeIdx];
+          if (slide) {
+            const btn = slide.querySelector('.opt-btn[data-opt="' + ev.key + '"]');
+            if (btn && !btn.disabled) handleAnswer(activeIdx, Number(ev.key), btn);
+          }
+        } else if (ev.key === "ArrowDown" || ev.key === "j" || ev.key === "J") {
+          ev.preventDefault();
+          scrollToReel(activeIdx + 1);
+        } else if (ev.key === "ArrowUp" || ev.key === "k" || ev.key === "K") {
+          ev.preventDefault();
+          scrollToReel(activeIdx - 1);
+        } else if (ev.key === " ") {
+          const slide = slideNodes[activeIdx];
+          const q = deck[activeIdx];
+          if (slide && q && state.answered[q.uid] !== undefined) {
+            ev.preventDefault();
+            scrollToReel(activeIdx + 1);
+          }
+        }
+      });
+
+      /* Filter Drawer Rendering & Interactions */
+      function renderFilterSheet() {
+        document.querySelectorAll("#subjChips .f-chip").forEach(function (el) {
+          el.classList.toggle("on", el.dataset.subj === state.subj);
+        });
+        document.querySelectorAll("#modeChips .f-chip").forEach(function (el) {
+          el.classList.toggle("on", el.dataset.mode === state.mode);
+        });
+
+        /* Build chapter count map */
+        const chapCounts = {};
+        const chapSolved = {};
+        for (let i = 0; i < ALL_ITEMS.length; i++) {
+          const q = ALL_ITEMS[i];
+          const k = q.s + ":" + q.c;
+          chapCounts[k] = (chapCounts[k] || 0) + 1;
+          if (state.answered[q.uid] !== undefined) chapSolved[k] = (chapSolved[k] || 0) + 1;
+        }
+
+        const grid = document.getElementById("chapGrid");
+        let html = '<button type="button" class="chap-btn' + (state.chap === "all" ? " on" : "") + '" data-chap="all">' +
+          '<span class="chap-name">All Chapters</span>' +
+          '<span class="chap-sub">' + (state.subj === "0" ? "13 Botany chapters" : state.subj === "1" ? "17 Zoology chapters" : "30 Biology chapters") + '</span></button>';
+
+        const subjList = state.subj === "0" ? [0] : state.subj === "1" ? [1] : [0, 1];
+        for (let si = 0; si < subjList.length; si++) {
+          const s = subjList[si];
+          const chaps = RAW.chapters[s] || [];
+          for (let c = 0; c < chaps.length; c++) {
+            const k = s + ":" + c;
+            const total = chapCounts[k] || 0;
+            const done = chapSolved[k] || 0;
+            html += '<button type="button" class="chap-btn' + (state.chap === k ? " on" : "") + '" data-chap="' + k + '">' +
+              '<span class="chap-name">' + (s === 0 ? "🌿 " : "🦴 ") + escHtml(chaps[c]) + '</span>' +
+              '<span class="chap-sub">' + done + '/' + total + ' solved</span></button>';
+          }
+        }
+        grid.innerHTML = html;
+      }
+
+      document.getElementById("openFilterBtn").addEventListener("click", function () {
+        renderFilterSheet();
+        document.getElementById("filterModal").classList.add("open");
+      });
+      document.getElementById("closeFilterBtn").addEventListener("click", function () {
+        document.getElementById("filterModal").classList.remove("open");
+      });
+      document.getElementById("filterModal").addEventListener("click", function (ev) {
+        if (ev.target === this) this.classList.remove("open");
+      });
+      document.getElementById("closeImgBtn").addEventListener("click", function () {
+        document.getElementById("imgModal").classList.remove("open");
+      });
+      document.getElementById("imgModal").addEventListener("click", function (ev) {
+        if (ev.target === this) this.classList.remove("open");
+      });
+
+      document.getElementById("subjChips").addEventListener("click", function (ev) {
+        const btn = ev.target.closest("[data-subj]");
+        if (!btn) return;
+        state.subj = btn.dataset.subj;
+        state.chap = "all";
+        saveState();
+        renderFilterSheet();
+        buildDeck();
+      });
+
+      document.getElementById("modeChips").addEventListener("click", function (ev) {
+        const btn = ev.target.closest("[data-mode]");
+        if (!btn) return;
+        state.mode = btn.dataset.mode;
+        saveState();
+        renderFilterSheet();
+        buildDeck();
+      });
+
+      document.getElementById("chapGrid").addEventListener("click", function (ev) {
+        const btn = ev.target.closest("[data-chap]");
+        if (!btn) return;
+        state.chap = btn.dataset.chap;
+        if (state.chap !== "all") {
+          state.subj = state.chap.split(":")[0];
+        }
+        saveState();
+        renderFilterSheet();
+        buildDeck();
+        document.getElementById("filterModal").classList.remove("open");
+      });
+
+      document.getElementById("reshuffleBtn").addEventListener("click", function () {
+        state.mode = "shuffle";
+        state.seed = Date.now() & 0xfffffff;
+        saveState();
+        renderFilterSheet();
+        buildDeck();
+        document.getElementById("filterModal").classList.remove("open");
+        showToast("🎲 Fresh Dopamine Mix Ready!");
+      });
+
+      document.getElementById("jumpNextUnsolvedBtn").addEventListener("click", function () {
+        document.getElementById("filterModal").classList.remove("open");
+        for (let i = activeIdx + 1; i < deck.length; i++) {
+          if (state.answered[deck[i].uid] === undefined) {
+            scrollToReel(i);
+            return;
+          }
+        }
+        for (let i = 0; i < deck.length; i++) {
+          if (state.answered[deck[i].uid] === undefined) {
+            scrollToReel(i);
+            return;
+          }
+        }
+        showToast("🏆 Every question in this deck is solved!");
+      });
+
+      document.getElementById("resetStatsBtn").addEventListener("click", function () {
+        if (!confirm("Reset all Reels answers, XP, and streaks?")) return;
+        state.xp = 0;
+        state.score = 0;
+        state.streak = 0;
+        state.bestStreak = 0;
+        state.rightCount = 0;
+        state.wrongCount = 0;
+        state.answered = {};
+        state.wrongMap = {};
+        saveState();
+        renderFilterSheet();
+        buildDeck();
+        document.getElementById("filterModal").classList.remove("open");
+      });
+
+      /* Boot feed */
+      buildDeck();
+    })();
+  </script>
+</body>
+</html>
