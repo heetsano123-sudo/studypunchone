@@ -6,32 +6,51 @@
   <title>Terms of Service | StudyPunch</title>
   <meta name="description" content="Terms of Service for StudyPunch · JEE & NEET 2027 study workspace and Biology Question Reels." />
   <meta name="theme-color" content="#02040b" />
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("studypunch_web_theme");
+        if (t && /^(sunset|flora|night|obsidian|crimson|ocean|amethyst|solar|arctic)$/.test(t)) {
+          document.documentElement.setAttribute("data-theme", t);
+        }
+      } catch (e) {}
+    })();
+  </script>
   <style>
+    :root, [data-theme="sunset"] { --bg:#08040a; --g1:rgba(249,115,22,.20); --card:rgba(24,12,20,.80); --bd:rgba(251,191,36,.28); --text:#fff7ed; --soft:#fed7aa; --muted:#d6a38a; --accent:#fbbf24; }
+    [data-theme="flora"] { --bg:#030a06; --g1:rgba(16,185,129,.20); --card:rgba(8,24,16,.80); --bd:rgba(52,211,153,.28); --text:#ecfdf5; --soft:#a7f3d0; --muted:#7ab89e; --accent:#34d399; }
+    [data-theme="night"] { --bg:#02040c; --g1:rgba(165,180,252,.18); --card:rgba(14,19,38,.78); --bd:rgba(165,180,252,.24); --text:#eef2ff; --soft:#c7d2fe; --muted:#93a3c8; --accent:#a5b4fc; }
+    [data-theme="obsidian"] { --bg:#040406; --g1:rgba(250,204,21,.18); --card:rgba(16,14,12,.84); --bd:rgba(250,204,21,.32); --text:#fde68a; --soft:#fef3c7; --muted:#c9a75c; --accent:#facc15; }
+    [data-theme="crimson"] { --bg:#090204; --g1:rgba(244,63,94,.20); --card:rgba(26,9,15,.80); --bd:rgba(251,113,133,.28); --text:#fff1f2; --soft:#fecdd3; --muted:#d18e99; --accent:#fb7185; }
+    [data-theme="ocean"] { --bg:#02080d; --g1:rgba(34,211,238,.18); --card:rgba(8,24,34,.80); --bd:rgba(56,189,248,.28); --text:#ecfeff; --soft:#a5f3fc; --muted:#78b3c7; --accent:#22d3ee; }
+    [data-theme="amethyst"] { --bg:#07030f; --g1:rgba(192,132,252,.20); --card:rgba(22,11,36,.80); --bd:rgba(216,180,254,.28); --text:#faf5ff; --soft:#e9d5ff; --muted:#b594cf; --accent:#c084fc; }
+    [data-theme="solar"] { --bg:#0a0401; --g1:rgba(251,146,60,.20); --card:rgba(28,14,6,.80); --bd:rgba(251,146,60,.30); --text:#fefce8; --soft:#fef08a; --muted:#d4aa63; --accent:#fb923c; }
+    [data-theme="arctic"] { --bg:#070b12; --g1:rgba(226,232,240,.20); --card:rgba(24,32,46,.80); --bd:rgba(226,232,240,.34); --text:#f8fafc; --soft:#cbd5e1; --muted:#94a3b8; --accent:#e2e8f0; }
     * { box-sizing: border-box; }
     body {
       margin: 0;
       min-height: 100dvh;
       padding: 28px 16px 48px;
-      background: radial-gradient(circle at 75% 12%, rgba(165, 180, 252, 0.18), transparent 45%), #02040b;
-      color: #e4e4e7;
+      background: radial-gradient(circle at 75% 12%, var(--g1), transparent 45%), var(--bg);
+      color: var(--soft);
       font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       line-height: 1.65;
     }
     .wrap {
       max-width: 720px;
       margin: 0 auto;
-      background: rgba(14, 19, 38, 0.78);
-      border: 1px solid rgba(165, 180, 252, 0.24);
+      background: var(--card);
+      border: 1px solid var(--bd);
       border-radius: 24px;
       padding: 28px 24px;
     }
     .top { display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center; margin-bottom: 18px; }
-    .back { color: #fef3c7; text-decoration: none; font-weight: 700; font-size: 13px; padding: 7px 14px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.16); background: rgba(255,255,255,0.06); }
-    h1 { margin: 0 0 6px; font-size: 26px; color: #fff; }
-    h2 { margin: 22px 0 8px; font-size: 16px; color: #fde68a; }
-    p, li { font-size: 14px; color: #d4d4d8; }
+    .back { color: var(--text); text-decoration: none; font-weight: 700; font-size: 13px; padding: 7px 14px; border-radius: 999px; border: 1px solid var(--bd); background: rgba(255,255,255,0.06); }
+    h1 { margin: 0 0 6px; font-size: 26px; color: var(--text); }
+    h2 { margin: 22px 0 8px; font-size: 16px; color: var(--accent); }
+    p, li { font-size: 14px; color: var(--soft); }
     ul { padding-left: 20px; }
-    .muted { font-size: 12px; color: #a1a1aa; }
+    .muted { font-size: 12px; color: var(--muted); }
   </style>
 </head>
 <body>
