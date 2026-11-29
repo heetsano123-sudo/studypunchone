@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>StudyPunch — JEE &amp; NEET 2027 Performance Platform</title>
-  <meta name="description" content="StudyPunch helps JEE and NEET 2027 aspirants track deep focus sessions, spaced-repetition memory decay, 3D subject mastery, and 5,368 swipeable NEET Biology MCQ reels." />
+  <title>StudyPunch · JEE &amp; NEET 2027 Study Workspace</title>
+  <meta name="description" content="StudyPunch helps JEE and NEET 2027 students track daily study sessions, spaced repetition, 3D subject mastery, and 5,368 NEET Biology MCQ reels." />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="StudyPunch — JEE &amp; NEET 2027 Performance Platform" />
-  <meta property="og:description" content="Focus timer, spaced-repetition tracker, 3D subject mastery observatory, 7-day study planner, and 5,368 NEET Biology Question Reels." />
+  <meta property="og:title" content="StudyPunch · JEE &amp; NEET 2027 Study Workspace" />
+  <meta property="og:description" content="Focus timer, spaced-repetition tracker, 3D subject mastery chart, 7-day study planner, and 5,368 NEET Biology Question Reels." />
   <meta property="og:image" content="og-preview.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="theme-color" content="#09090b" />
@@ -41,10 +41,6 @@
       --spider-dot: #fbbf24;
       --ease: cubic-bezier(0.22, 1, 0.36, 1);
       --scene-bg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 900' preserveAspectRatio='xMidYMid slice'%3E%3Cdefs%3E%3ClinearGradient id='ssky' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%2316071b'/%3E%3Cstop offset='48%25' stop-color='%234c112b' stop-opacity='.65'/%3E%3Cstop offset='100%25' stop-color='%2308040a' stop-opacity='0'/%3E%3C/linearGradient%3E%3CradialGradient id='sun' cx='64%25' cy='32%25' r='34%25'%3E%3Cstop offset='0%25' stop-color='%23fef9c3' stop-opacity='.96'/%3E%3Cstop offset='28%25' stop-color='%23fb923c' stop-opacity='.68'/%3E%3Cstop offset='65%25' stop-color='%23e11d48' stop-opacity='.24'/%3E%3Cstop offset='100%25' stop-color='%2308040a' stop-opacity='0'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='1440' height='900' fill='url(%23ssky)'/%3E%3Crect width='1440' height='900' fill='url(%23sun)'/%3E%3Ccircle cx='920' cy='285' r='92' fill='%23fde68a' opacity='.95'/%3E%3Ccircle cx='920' cy='285' r='138' fill='%23fb923c' opacity='.24'/%3E%3Cellipse cx='380' cy='235' rx='180' ry='14' fill='%23fb7185' opacity='.18'/%3E%3Cellipse cx='1160' cy='180' rx='150' ry='12' fill='%23fdba74' opacity='.16'/%3E%3Cpath d='M0 900V555L175 405 375 545 585 360 805 535 1030 340 1255 510 1440 400V900Z' fill='%231b0b16' opacity='.9'/%3E%3Cpath d='M0 900V680L265 525 520 675 765 495 1045 675 1300 535 1440 645V900Z' fill='%2309030a' opacity='.96'/%3E%3Cg fill='%23040205'%3E%3Cpath d='M140 615l15-54 15 54zM176 630l12-42 12 42zM1290 610l16-58 16 58z'/%3E%3C/g%3E%3Cg stroke='%232e0c18' stroke-width='2.6' fill='none' opacity='.85'%3E%3Cpath d='M420 185q10-8 18 0q8-8 18 0'/%3E%3Cpath d='M472 212q8-6 14 0q6-6 14 0'/%3E%3C/g%3E%3C/svg%3E");
-    }
-    [data-theme="sunset"] .theme-btn-primary {
-      color: #050507;
-      font-weight: 900;
     }
 
     [data-theme="flora"] {
@@ -255,11 +251,16 @@
       -webkit-text-fill-color: transparent;
     }
     .theme-btn-primary {
-      background: linear-gradient(135deg, var(--accent-soft), var(--accent-main) 58%, var(--accent-alt));
-      color: var(--btn-text);
+      background: #10b981;
+      color: #04120c;
       font-weight: 800;
-      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.22);
-      box-shadow: 0 8px 22px -8px var(--glow-1), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+      border: 1px solid rgba(110, 231, 183, 0.38);
+      box-shadow: 0 4px 14px -4px rgba(16, 185, 129, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      transition: background-color 0.18s ease, box-shadow 0.18s ease, transform 0.12s ease;
+    }
+    .theme-btn-primary:hover {
+      background: #34d399;
+      box-shadow: 0 6px 18px -4px rgba(52, 211, 153, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.28);
     }
 
     .luxury-card {
@@ -480,21 +481,21 @@
       <div class="px-4 sm:px-6 py-3.5 sm:py-4 border-b border-white/10 text-center bg-black/50">
         <span class="px-3 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-[0.22em] bg-white/10 text-zinc-200 border border-white/15">Initial Configuration</span>
         <h2 class="font-serif-luxury text-xl sm:text-2xl font-bold theme-gradient-text mt-1.5 sm:mt-2">Select Track, Scenic Theme &amp; Backdrop</h2>
-        <p class="text-[11px] text-zinc-400 mt-0.5">Choose your starting setup — customize anytime later in ⚙️ Settings.</p>
+        <p class="text-[11px] text-zinc-400 mt-0.5">Choose your starting setup. Customize anytime in Settings.</p>
       </div>
       <div class="p-4 sm:p-6 flex-1 min-h-0 overflow-y-auto space-y-4">
         <div>
           <label class="block text-[10px] font-extrabold uppercase tracking-[0.2em] theme-gradient-text mb-2">1. Select Examination Track</label>
           <div class="grid grid-cols-2 gap-2.5">
-            <button type="button" onclick="setExamTrack('jee', true)" data-track-btn="jee" class="track-switch-btn clicky p-3 rounded-2xl border text-left flex flex-col gap-0.5">
-              <span class="text-lg">⚙️</span>
+            <button type="button" onclick="setExamTrack('jee', true)" data-track-btn="jee" class="track-switch-btn clicky p-3 rounded-2xl border text-left flex flex-col gap-1">
+              <span class="text-sky-300"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg></span>
               <span class="text-sm font-extrabold text-white">JEE 2027</span>
-              <span class="text-[10px] text-sky-300">Physics • Chem • Maths</span>
+              <span class="text-[10px] text-sky-300">Physics · Chem · Maths</span>
             </button>
-            <button type="button" onclick="setExamTrack('neet', true)" data-track-btn="neet" class="track-switch-btn clicky p-3 rounded-2xl border text-left flex flex-col gap-0.5">
-              <span class="text-lg">🩺</span>
+            <button type="button" onclick="setExamTrack('neet', true)" data-track-btn="neet" class="track-switch-btn clicky p-3 rounded-2xl border text-left flex flex-col gap-1">
+              <span class="text-emerald-300"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3"/><path d="M8 15v1a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6v-4"/><circle cx="20" cy="10" r="2"/></svg></span>
               <span class="text-sm font-extrabold text-white">NEET 2027</span>
-              <span class="text-[10px] text-emerald-300">Physics • Chem • Biology</span>
+              <span class="text-[10px] text-emerald-300">Physics · Chem · Biology</span>
             </button>
           </div>
         </div>
@@ -521,17 +522,37 @@
         <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-[0.2em] bg-white/10 text-zinc-200 border border-white/15">Progressive Web App</span>
         <button type="button" id="closeAppInstallBtn" class="clicky w-7 h-7 rounded-lg bg-zinc-900 text-zinc-400 hover:text-white text-xs font-bold">✕</button>
       </div>
-      <h3 class="font-serif-luxury text-xl font-bold text-white">📲 Install StudyPunch App</h3>
+      <h3 class="font-serif-luxury text-xl font-bold text-white flex items-center gap-2"><svg class="w-5 h-5 shrink-0 text-zinc-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg> Install StudyPunch App</h3>
       <p class="text-xs text-zinc-400 mt-1 mb-4">Run StudyPunch without browser bars as an installed desktop/mobile app or instant fullscreen window.</p>
       <div class="space-y-2.5">
-        <button type="button" id="nativeInstallBtn" class="clicky w-full py-3 px-4 rounded-xl theme-btn-primary font-extrabold text-xs uppercase tracking-wider">📲 Install App to Home Screen / Desktop</button>
-        <button type="button" id="toggleFullscreenAppBtn" class="clicky w-full py-2.5 px-4 rounded-xl bg-zinc-900 text-white border border-white/15 font-bold text-xs">⛶ Toggle Fullscreen App Window</button>
+        <button type="button" id="nativeInstallBtn" class="clicky w-full py-3 px-4 rounded-xl theme-btn-primary font-extrabold text-xs uppercase tracking-wider inline-flex items-center justify-center gap-2"><svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> <span>Install App to Home Screen / Desktop</span></button>
+        <button type="button" id="toggleFullscreenAppBtn" class="clicky w-full py-2.5 px-4 rounded-xl bg-zinc-900 text-white border border-white/15 font-bold text-xs inline-flex items-center justify-center gap-2"><svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg> <span>Toggle Fullscreen App Window</span></button>
       </div>
       <p id="installHintMsg" class="hidden mt-3 p-2.5 rounded-xl bg-amber-500/10 border border-amber-400/30 text-[11px] text-amber-200"></p>
       <div class="mt-4 pt-3 border-t border-white/10 space-y-2 text-[11px] text-zinc-300">
         <div class="bg-black/70 p-2.5 rounded-xl border border-zinc-800"><b class="text-white">Android (Chrome / Samsung):</b> Tap menu <b>⋮</b> → <b>Add to Home screen</b> → <b>Install</b>.</div>
         <div class="bg-black/70 p-2.5 rounded-xl border border-zinc-800"><b class="text-white">Windows / Mac (Chrome / Edge):</b> Address bar <b>⊕ Install</b> or menu <b>⋮ → Cast, save, and share → Install page as app</b>.</div>
         <div class="bg-black/70 p-2.5 rounded-xl border border-zinc-800"><b class="text-white">iPhone / iPad (Safari):</b> Tap <b>Share ↑</b> → <b>Add to Home Screen</b>.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- One-Time Post-Clock-Out App Install Notification -->
+  <div id="installNudgeBanner" role="status" aria-live="polite" class="hidden fixed top-4 left-3 right-3 sm:left-auto sm:right-5 sm:w-[360px] z-[125] rounded-2xl bg-zinc-950/95 backdrop-blur-md border border-emerald-500/35 p-4 shadow-[0_18px_48px_rgba(0,0,0,0.75)]">
+    <div class="flex items-start gap-3">
+      <span class="w-9 h-9 rounded-xl bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 flex items-center justify-center shrink-0">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+      </span>
+      <div class="min-w-0 flex-1">
+        <div class="flex items-start justify-between gap-2">
+          <p class="text-xs font-extrabold text-white">Install StudyPunch as an App</p>
+          <button type="button" id="dismissInstallNudgeBtn" aria-label="Dismiss notification" class="text-zinc-400 hover:text-white text-xs leading-none px-1 py-0.5">✕</button>
+        </div>
+        <p class="text-[11px] text-zinc-300 leading-relaxed mt-1">Session saved. Add StudyPunch to your home screen or desktop for faster launch.</p>
+        <div class="flex items-center gap-2 mt-3">
+          <button type="button" id="installNudgeActionBtn" class="clicky px-3 py-1.5 rounded-xl text-[11px] font-extrabold theme-btn-primary inline-flex items-center gap-1.5">Make It an App</button>
+          <button type="button" id="installNudgeLaterBtn" class="clicky px-2.5 py-1.5 rounded-xl text-[11px] font-semibold bg-white/5 text-zinc-300 border border-white/10 hover:text-white">Not now</button>
+        </div>
       </div>
     </div>
   </div>
@@ -546,11 +567,11 @@
       <h3 class="font-serif-luxury text-xl font-bold text-white">Why did you revise this topic?</h3>
       <p id="revModalTopicLabel" class="text-xs text-zinc-400 mt-1 mb-4">Tagging your mark-leak reason calibrates DOT AI.</p>
       <div class="grid gap-2">
-        <button type="button" onclick="confirmRevisionWithReason('📖 Forgot NCERT Line')" class="clicky p-3 rounded-xl bg-black/80 border border-amber-500/30 text-left flex justify-between"><span class="text-xs font-bold text-amber-200">📖 Forgot NCERT Line / Fact</span><span class="text-[10px] text-amber-400 font-semibold">4d/12d/18d</span></button>
-        <button type="button" onclick="confirmRevisionWithReason('🧠 Concept Gap')" class="clicky p-3 rounded-xl bg-black/80 border border-indigo-500/30 text-left flex justify-between"><span class="text-xs font-bold text-indigo-200">🧠 Concept Gap</span><span class="text-[10px] text-zinc-400">7d/17d/27d</span></button>
-        <button type="button" onclick="confirmRevisionWithReason('🔢 Calculation Error')" class="clicky p-3 rounded-xl bg-black/80 border border-rose-500/30 text-left flex justify-between"><span class="text-xs font-bold text-rose-200">🔢 Calculation Error</span><span class="text-[10px] text-zinc-400">Logs leak</span></button>
-        <button type="button" onclick="confirmRevisionWithReason('⚡ Formula Slip')" class="clicky p-3 rounded-xl bg-black/80 border border-emerald-500/30 text-left flex justify-between"><span class="text-xs font-bold text-emerald-200">⚡ Formula / Reagent Slip</span><span class="text-[10px] text-zinc-400">Logs slip</span></button>
-        <button type="button" onclick="confirmRevisionWithReason('✓ Routine Refresh')" class="clicky p-2.5 rounded-xl bg-zinc-900 border border-zinc-800 text-center text-xs font-semibold text-zinc-300">✓ Routine Scheduled Refresh</button>
+        <button type="button" onclick="confirmRevisionWithReason('Forgot NCERT Line')" class="clicky p-3 rounded-xl bg-black/80 border border-amber-500/30 text-left flex justify-between"><span class="text-xs font-bold text-amber-200">Forgot NCERT Line / Fact</span><span class="text-[10px] text-amber-400 font-semibold">4d/12d/18d</span></button>
+        <button type="button" onclick="confirmRevisionWithReason('Concept Gap')" class="clicky p-3 rounded-xl bg-black/80 border border-indigo-500/30 text-left flex justify-between"><span class="text-xs font-bold text-indigo-200">Concept Gap</span><span class="text-[10px] text-zinc-400">7d/17d/27d</span></button>
+        <button type="button" onclick="confirmRevisionWithReason('Calculation Error')" class="clicky p-3 rounded-xl bg-black/80 border border-rose-500/30 text-left flex justify-between"><span class="text-xs font-bold text-rose-200">Calculation Error</span><span class="text-[10px] text-zinc-400">Logs leak</span></button>
+        <button type="button" onclick="confirmRevisionWithReason('Formula Slip')" class="clicky p-3 rounded-xl bg-black/80 border border-emerald-500/30 text-left flex justify-between"><span class="text-xs font-bold text-emerald-200">Formula / Reagent Slip</span><span class="text-[10px] text-zinc-400">Logs slip</span></button>
+        <button type="button" onclick="confirmRevisionWithReason('Routine Refresh')" class="clicky p-2.5 rounded-xl bg-zinc-900 border border-zinc-800 text-center text-xs font-semibold text-zinc-300">Routine Scheduled Refresh</button>
       </div>
     </div>
   </div>
@@ -571,7 +592,7 @@
         <div id="tourVisualStage" class="rounded-2xl bg-black/85 border border-white/15 p-4 sm:p-5 relative overflow-hidden"></div>
 
         <div class="flex items-start gap-3.5">
-          <div id="tourSlideIcon" class="w-12 h-12 shrink-0 rounded-2xl bg-black/85 border border-white/15 flex items-center justify-center text-2xl">⏱️</div>
+          <div id="tourSlideIcon" class="w-12 h-12 shrink-0 rounded-2xl bg-black/85 border border-white/15 flex items-center justify-center text-zinc-200"></div>
           <div class="min-w-0 flex-1">
             <span id="tourSlideKicker" class="text-[10px] font-extrabold uppercase tracking-[0.2em] theme-gradient-text block">Feature Spotlight</span>
             <h2 id="tourSlideTitle" class="font-serif-luxury text-xl sm:text-2xl font-bold text-white mt-0.5">Welcome to StudyPunch</h2>
@@ -586,7 +607,7 @@
         <div id="tourDotsRow" class="flex items-center gap-1.5"></div>
         <div class="flex items-center gap-2 ml-auto">
           <button id="tourPrevBtn" type="button" class="clicky px-4 py-2.5 rounded-xl bg-zinc-900 text-zinc-300 border border-zinc-800 text-xs font-bold">← Back</button>
-          <a id="tourReelsCta" href="reels.html" aria-label="Open Biology Question Reels" class="hidden clicky px-4 py-2.5 rounded-xl bg-gradient-to-r from-orange-500/25 to-pink-500/25 text-orange-100 border border-orange-400/40 text-xs font-bold">Open Reels 🧬</a>
+          <a id="tourReelsCta" href="reels.html" aria-label="Open Biology Question Reels" class="hidden clicky px-4 py-2.5 rounded-xl bg-gradient-to-r from-orange-500/25 to-pink-500/25 text-orange-100 border border-orange-400/40 text-xs font-bold inline-flex items-center gap-1.5"><svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><polygon points="10 8 16 12 10 16 10 8"/></svg> Open Reels</a>
           <button id="tourNextBtn" type="button" class="clicky py-2.5 px-5 rounded-xl theme-btn-primary text-xs font-extrabold uppercase tracking-wider">Next →</button>
         </div>
       </div>
@@ -598,7 +619,7 @@
     <div class="luxury-card oneui-sheet w-full max-w-xl max-h-[92dvh] flex flex-col overflow-hidden border border-white/15">
       <div class="px-4 sm:px-6 py-3.5 sm:py-4 border-b border-white/10 flex items-center justify-between bg-black/40">
         <div class="flex items-center gap-2.5">
-          <span class="text-lg">⚙️</span>
+          <span class="w-8 h-8 rounded-xl bg-white/10 border border-white/15 flex items-center justify-center text-zinc-200 shrink-0"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span>
           <div>
             <h2 class="font-serif-luxury text-base sm:text-lg font-bold text-white">Preferences &amp; Customization</h2>
             <p class="text-[10px] sm:text-[11px] text-zinc-400">9 themes (Classic / Scenic), 11 live backdrops, focus audio &amp; timestamps</p>
@@ -610,8 +631,8 @@
         <div>
           <label class="block text-[10px] font-extrabold uppercase tracking-[0.2em] theme-gradient-text mb-2">0. Examination Track (JEE / NEET)</label>
           <div class="grid grid-cols-2 gap-2">
-            <button type="button" onclick="setExamTrack('jee')" data-track-btn="jee" class="track-switch-btn clicky py-2.5 px-3 rounded-xl border text-xs font-extrabold">⚙️ JEE 2027 (PCM)</button>
-            <button type="button" onclick="setExamTrack('neet')" data-track-btn="neet" class="track-switch-btn clicky py-2.5 px-3 rounded-xl border text-xs font-extrabold">🩺 NEET 2027 (PCB)</button>
+            <button type="button" onclick="setExamTrack('jee')" data-track-btn="jee" class="track-switch-btn clicky py-2.5 px-3 rounded-xl border text-xs font-extrabold inline-flex items-center justify-center gap-1.5"><svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg> JEE 2027 (PCM)</button>
+            <button type="button" onclick="setExamTrack('neet')" data-track-btn="neet" class="track-switch-btn clicky py-2.5 px-3 rounded-xl border text-xs font-extrabold inline-flex items-center justify-center gap-1.5"><svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3"/><path d="M8 15v1a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6v-4"/><circle cx="20" cy="10" r="2"/></svg> NEET 2027 (PCB)</button>
           </div>
         </div>
         <div>
@@ -624,7 +645,7 @@
           <label class="block text-[10px] font-extrabold uppercase tracking-[0.2em] theme-gradient-text mb-2">3. Live Backdrop Motion (11 Overlays • Home &amp; Focus)</label>
           <div id="settingsWpGrid" class="wp-grid-sync grid grid-cols-2 sm:grid-cols-4 gap-2"></div>
           <div class="mt-3 bg-black/60 px-3.5 py-3 rounded-xl border border-zinc-800 space-y-2.5">
-            <p class="text-xs font-bold text-white">🎛️ Dual-Track Focus Audio Mixer</p>
+            <p class="text-xs font-bold text-white">Dual-Track Focus Audio Mixer</p>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               <div class="space-y-1">
                 <label class="text-[10px] text-zinc-400 font-bold uppercase">Layer A (Base)</label>
@@ -640,7 +661,7 @@
           </div>
           <div class="mt-2.5 flex flex-wrap items-center justify-between gap-2 bg-black/60 px-3.5 py-2.5 rounded-xl border border-zinc-800">
             <div>
-              <p class="text-xs font-bold text-white">🕒 Clock-In Timestamp Format (9 Types)</p>
+              <p class="text-xs font-bold text-white">Clock-In Timestamp Format (9 Types)</p>
               <p class="text-[10px] text-zinc-400">Shown on Clock-In &amp; saved in ledger</p>
             </div>
             <select id="settingsStampTypeSelect" onchange="setStampFormat(this.value)" class="stamp-type-select px-2.5 py-1.5 rounded-lg bg-zinc-950 border border-white/15 text-[11px] font-bold text-white"></select>
@@ -650,29 +671,29 @@
           <label class="block text-[10px] font-extrabold uppercase tracking-[0.2em] theme-gradient-text">3. Dashboard Modules &amp; Streak Target</label>
           <div class="flex items-center justify-between bg-black/60 px-3.5 py-2.5 rounded-xl border border-zinc-800">
             <div>
-              <p class="text-xs font-bold text-white">⏳ <span id="settingsDoomsdayTitle">Exam</span> Countdown Banner</p>
+              <p class="text-xs font-bold text-white"><span id="settingsDoomsdayTitle">Exam</span> Countdown Banner</p>
               <p class="text-[10px] text-zinc-400">Show or hide live exam countdown on Overview</p>
             </div>
             <button type="button" id="toggleDoomsdayBtn" class="clicky px-3 py-1.5 rounded-full text-[11px] font-bold bg-rose-950/80 text-rose-200 border border-rose-500/30"><span id="toggleDoomsdayLabel">Visible</span></button>
           </div>
           <div class="flex items-center justify-between bg-black/60 px-3.5 py-2.5 rounded-xl border border-zinc-800">
             <div>
-              <p class="text-xs font-bold text-white">✨ Question Timer Visual Effects</p>
+              <p class="text-xs font-bold text-white">Question Timer Visual Effects</p>
               <p class="text-[10px] text-zinc-400">Disable for a clean, minimal timer ring</p>
             </div>
             <button type="button" id="toggleQDrillFxBtn" class="clicky px-3.5 py-1.5 rounded-full text-[11px] font-bold">ON</button>
           </div>
           <div class="flex items-center justify-between bg-black/60 px-3.5 py-2.5 rounded-xl border border-zinc-800">
             <div>
-              <p class="text-xs font-bold text-white">🔊 Question Timer Audio Cues</p>
+              <p class="text-xs font-bold text-white">Question Timer Audio Cues</p>
               <p class="text-[10px] text-zinc-400">Mute or enable interval completion sounds</p>
             </div>
             <button type="button" id="toggleQDrillSfxBtn" class="clicky px-3.5 py-1.5 rounded-full text-[11px] font-bold">ON</button>
           </div>
           <div class="flex items-center justify-between bg-black/60 px-3.5 py-2.5 rounded-xl border border-zinc-800">
             <div>
-              <p class="text-xs font-bold text-white">🎯 Daily Study Goal (Hours)</p>
-              <p class="text-[10px] text-zinc-400">Hit ≥80% daily for 🔥 Streak</p>
+              <p class="text-xs font-bold text-white">Daily Study Goal (Hours)</p>
+              <p class="text-[10px] text-zinc-400">Hit ≥80% daily for a Streak</p>
             </div>
             <div class="flex items-center gap-1.5">
               <input id="settingsTargetInput" type="number" min="1" max="18" step="0.5" value="6" class="w-16 px-2 py-1.5 rounded-lg bg-zinc-950 border border-zinc-700 text-white text-xs mono-nums text-center" />
@@ -681,10 +702,10 @@
           </div>
         </div>
         <div class="pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-2">
-          <button type="button" id="replayTourBtn" class="clicky px-3.5 py-2 rounded-xl text-xs font-semibold bg-zinc-900 text-zinc-200 border border-zinc-800">📖 Feature Tour</button>
-          <button type="button" id="installPwaBtn" onclick="openAppInstallModal()" class="clicky px-3.5 py-2 rounded-xl text-xs font-bold theme-btn-primary">📲 Install App</button>
-          <button type="button" id="settingsExportCsvBtn" class="clicky px-3.5 py-2 rounded-xl text-xs font-semibold bg-zinc-900 text-zinc-200 border border-zinc-800">⬇ Export CSV</button>
-          <span id="settingsSavedToast" class="text-[11px] font-bold text-emerald-400 opacity-0 transition-opacity">✓ Saved</span>
+          <button type="button" id="replayTourBtn" class="clicky px-3.5 py-2 rounded-xl text-xs font-semibold bg-zinc-900 text-zinc-200 border border-zinc-800 inline-flex items-center gap-1.5"><svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg> Feature Tour</button>
+          <button type="button" id="installPwaBtn" onclick="openAppInstallModal()" class="clicky px-3.5 py-2 rounded-xl text-xs font-bold theme-btn-primary inline-flex items-center gap-1.5"><svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Install App</button>
+          <button type="button" id="settingsExportCsvBtn" class="clicky px-3.5 py-2 rounded-xl text-xs font-semibold bg-zinc-900 text-zinc-200 border border-zinc-800 inline-flex items-center gap-1.5"><svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Export CSV</button>
+          <span id="settingsSavedToast" class="text-[11px] font-bold text-emerald-400 opacity-0 transition-opacity">Saved</span>
         </div>
       </div>
     </div>
@@ -719,8 +740,8 @@
       </div>
     </div>
     <div class="relative z-[108] flex items-center justify-center gap-3 pb-2">
-      <button id="zdZenToggleBtn" type="button" class="clicky px-4 py-2.5 sm:py-3 rounded-2xl bg-black text-zinc-300 text-xs font-bold border border-white/15">👁️ Hide</button>
-      <button id="zdClockOutBtn" type="button" class="clicky px-6 sm:px-8 py-2.5 sm:py-3 rounded-2xl bg-gradient-to-r from-rose-700 to-rose-600 text-white font-extrabold text-xs tracking-[0.16em] uppercase border border-rose-400/30">⏹ End Session</button>
+      <button id="zdZenToggleBtn" type="button" class="clicky px-4 py-2.5 sm:py-3 rounded-2xl bg-black text-zinc-300 text-xs font-bold border border-white/15 inline-flex items-center gap-1.5"><svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg> <span>Hide</span></button>
+      <button id="zdClockOutBtn" type="button" class="clicky px-6 sm:px-8 py-2.5 sm:py-3 rounded-2xl bg-gradient-to-r from-rose-700 to-rose-600 text-white font-extrabold text-xs tracking-[0.16em] uppercase border border-rose-400/30 inline-flex items-center gap-1.5"><svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/></svg> End Session</button>
     </div>
   </div>
 
@@ -741,18 +762,18 @@
           </div>
         </div>
         <div class="flex flex-wrap items-center gap-1.5 shrink-0">
-          <button type="button" onclick="maybeLaunchTour(true)" class="clicky px-2 sm:px-2.5 py-1 rounded-full text-[10px] font-bold bg-white/10 text-sky-200 border border-white/15 whitespace-nowrap">✨ Features</button>
-          <button type="button" onclick="openAppInstallModal()" class="clicky px-2 sm:px-2.5 py-1 rounded-full text-[10px] font-bold bg-white/10 text-zinc-200 border border-white/15 whitespace-nowrap">📲 App</button>
+          <button type="button" onclick="maybeLaunchTour(true)" class="clicky px-2.5 py-1 rounded-full text-[10px] font-bold bg-white/10 text-sky-200 border border-white/15 whitespace-nowrap inline-flex items-center gap-1"><svg class="w-3 h-3 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg> Features</button>
+          <button type="button" onclick="openAppInstallModal()" class="clicky px-2.5 py-1 rounded-full text-[10px] font-bold bg-white/10 text-zinc-200 border border-white/15 whitespace-nowrap inline-flex items-center gap-1"><svg class="w-3 h-3 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg> App</button>
         </div>
       </div>
 
       <div class="flex items-center justify-between bg-black/70 px-3.5 py-2 rounded-xl mb-3 border border-zinc-800">
-        <span id="authSetupSummary" class="text-[11px] font-bold text-zinc-200 truncate">🩺 NEET 2027 • Sunset • Aurora</span>
-        <button type="button" onclick="openStartupSetup()" class="clicky text-[10px] font-extrabold uppercase tracking-wider theme-gradient-text shrink-0 ml-2">Customize ✎</button>
+        <span id="authSetupSummary" class="text-[11px] font-bold text-zinc-200 truncate">NEET 2027 · Sunset · Aurora</span>
+        <button type="button" onclick="openStartupSetup()" class="clicky text-[10px] font-extrabold uppercase tracking-wider theme-gradient-text shrink-0 ml-2">Customize</button>
       </div>
 
       <a href="reels.html" aria-label="Try NEET Biology Question Reels" class="clicky w-full flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl mb-4 bg-gradient-to-r from-orange-500/20 via-rose-500/15 to-pink-500/20 border border-orange-400/35 text-xs font-bold text-orange-100 hover:border-orange-300/60">
-        <span class="flex items-center gap-2 min-w-0"><span class="text-base leading-none">🧬</span><span class="truncate">Try Question Reels — 5,368 NEET MCQs</span></span>
+        <span class="flex items-center gap-2 min-w-0"><svg class="w-4 h-4 shrink-0 text-amber-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><polygon points="10 8 16 12 10 16 10 8"/></svg><span class="truncate">Try Question Reels · 5,368 NEET MCQs</span></span>
         <span class="shrink-0 text-[10px] uppercase tracking-wider font-extrabold text-amber-300">Open →</span>
       </a>
 
@@ -820,7 +841,7 @@
         <span aria-hidden="true">·</span>
         <a href="terms.html" class="underline hover:text-white">Terms of Service</a>
       </div>
-      <p id="authFooterText" class="text-xs text-zinc-500">StudyPunch JEE &amp; NEET 2027 Performance Platform • Crafted by <i class="font-serif-luxury italic font-bold theme-gradient-text tracking-widest text-base">heet</i></p>
+      <p id="authFooterText" class="text-xs text-zinc-500">NEET &amp; JEE 2027 Study Workspace · Crafted by <i class="font-serif-luxury italic font-bold theme-gradient-text tracking-widest text-base">heet</i></p>
     </footer>
   </div>
 
@@ -859,10 +880,10 @@
         </div>
 
         <div class="flex items-center gap-1 sm:gap-1.5 shrink-0">
-          <a href="reels.html" class="clicky px-2 sm:px-2.5 py-1.5 sm:py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-orange-500/20 to-pink-500/20 text-orange-200 border border-orange-400/30 flex items-center gap-1" title="Open Biology Question Reels">🧬 <span class="hidden md:inline">Reels</span></a>
-          <button type="button" onclick="maybeLaunchTour(true)" class="clicky px-2 sm:px-2.5 py-1.5 sm:py-2 rounded-xl text-xs font-bold bg-zinc-900 text-sky-200 border border-white/15" title="Interactive Feature Presentation">✨ <span class="hidden lg:inline">Tour</span></button>
-          <button type="button" onclick="openAppInstallModal()" class="clicky px-2 sm:px-2.5 py-1.5 sm:py-2 rounded-xl text-xs font-bold bg-zinc-900 text-amber-200 border border-white/15">📲 <span class="hidden lg:inline">App</span></button>
-          <button type="button" id="openSettingsBtn" class="clicky px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-xl text-xs font-bold bg-zinc-900 text-white border border-white/15 flex items-center gap-1"><span>⚙️</span><span class="hidden sm:inline">Settings</span></button>
+          <a href="reels.html" class="clicky px-2.5 py-1.5 sm:py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-orange-500/20 to-pink-500/20 text-orange-200 border border-orange-400/30 inline-flex items-center gap-1.5" title="Open Biology Question Reels"><svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><polygon points="10 8 16 12 10 16 10 8"/></svg><span class="hidden md:inline">Reels</span></a>
+          <button type="button" onclick="maybeLaunchTour(true)" class="clicky px-2.5 py-1.5 sm:py-2 rounded-xl text-xs font-bold bg-zinc-900 text-sky-200 border border-white/15 inline-flex items-center gap-1.5" title="Interactive Feature Presentation"><svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg><span class="hidden lg:inline">Tour</span></button>
+          <button type="button" onclick="openAppInstallModal()" class="clicky px-2.5 py-1.5 sm:py-2 rounded-xl text-xs font-bold bg-zinc-900 text-amber-200 border border-white/15 inline-flex items-center gap-1.5" title="Install StudyPunch App"><svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg><span class="hidden lg:inline">App</span></button>
+          <button type="button" id="openSettingsBtn" class="clicky px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-xl text-xs font-bold bg-zinc-900 text-white border border-white/15 inline-flex items-center gap-1.5"><svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span class="hidden sm:inline">Settings</span></button>
           <button id="logoutBtn" type="button" class="clicky px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-xl text-xs font-semibold bg-zinc-950 text-zinc-400 border border-zinc-800 hover:text-rose-300">Exit</button>
         </div>
       </div>
@@ -882,7 +903,7 @@
                 <span class="w-2.5 h-2.5 sm:w-3 sm:h-3 shrink-0 rounded-full bg-rose-600 doomsday-beacon"></span>
                 <div class="min-w-0">
                   <span class="text-[9px] sm:text-[10px] font-extrabold uppercase tracking-[0.22em] text-rose-400">EXAMINATION COUNTDOWN</span>
-                  <h2 id="ddExamTitle" class="font-serif-luxury text-base sm:text-xl lg:text-2xl font-bold text-white truncate">NEET 2027 Examination — 02 May 2027</h2>
+                  <h2 id="ddExamTitle" class="font-serif-luxury text-base sm:text-xl lg:text-2xl font-bold text-white truncate">NEET 2027 Examination · 02 May 2027</h2>
                 </div>
               </div>
               <div class="text-left sm:text-right flex flex-col items-start sm:items-end gap-1.5">
@@ -910,7 +931,7 @@
           <!-- Clock In Card -->
           <div class="max-w-2xl mx-auto luxury-card p-5 sm:p-7 lg:p-8 text-center">
             <div class="flex items-center justify-between gap-2 mb-3">
-              <span class="text-[10px] font-extrabold uppercase tracking-[0.16em] theme-gradient-text text-left">⚡ Deep Focus Chronometer</span>
+              <span class="text-[10px] font-extrabold uppercase tracking-[0.16em] theme-gradient-text text-left inline-flex items-center gap-1.5"><svg class="w-3.5 h-3.5 shrink-0 text-amber-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg> Study Timer</span>
               <span id="punchStatusTag" class="px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full text-[10px] sm:text-[11px] font-semibold bg-black/80 text-zinc-300 border border-white/10 shrink-0">Standby</span>
             </div>
             <div id="liveTimerDisplay" class="mono-nums text-4xl sm:text-6xl lg:text-7xl font-black text-white my-3 sm:my-4">00:00:00</div>
@@ -951,8 +972,8 @@
             <div class="luxury-card p-3.5 sm:p-5">
               <p class="text-[9px] sm:text-[10px] font-bold uppercase tracking-[0.16em] text-zinc-400">Streak &amp; Shield</p>
               <div class="flex flex-wrap items-center gap-1.5 sm:gap-2 mt-1">
-                <p id="statStreakFlame" class="mono-nums text-xl sm:text-2xl font-black text-amber-400">🔥 0d</p>
-                <span id="statShieldPill" class="px-2 py-0.5 rounded-full text-[9px] sm:text-[10px] font-bold bg-sky-950/90 text-sky-300 border border-sky-500/30">🛡️ 1/1</span>
+                <p id="statStreakFlame" class="mono-nums text-xl sm:text-2xl font-black text-amber-400 inline-flex items-center gap-1"><svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg> <span id="statStreakCount">0d</span></p>
+                <span id="statShieldPill" class="px-2 py-0.5 rounded-full text-[9px] sm:text-[10px] font-bold bg-sky-950/90 text-sky-300 border border-sky-500/30 inline-flex items-center gap-1"><svg class="w-3 h-3 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg> <span id="statShieldCount">1/1</span></span>
               </div>
               <p class="text-[10px] sm:text-[11px] text-zinc-500 mt-2">≥80% daily • 1 Shield/wk</p>
             </div>
@@ -972,7 +993,7 @@
           <div class="luxury-card p-4 sm:p-6">
             <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
               <div>
-                <span class="text-[10px] font-extrabold uppercase tracking-[0.2em] theme-gradient-text">🟩 365-Day Activity Grid</span>
+                <span class="text-[10px] font-extrabold uppercase tracking-[0.2em] theme-gradient-text">365-Day Activity Grid</span>
                 <h3 class="font-serif-luxury text-base sm:text-lg font-bold text-white">Annual Consistency Heatmap</h3>
               </div>
               <div class="flex items-center gap-1.5 text-[10px] text-zinc-400">
@@ -994,8 +1015,8 @@
           <!-- Chart.js Telemetry Panels -->
           <div class="luxury-card p-4 sm:p-6 space-y-4 sm:space-y-6">
             <div class="border-b border-white/10 pb-3 sm:pb-4">
-              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-[0.2em] bg-white/10 text-zinc-200 border border-white/15">Performance Telemetry</span>
-              <h3 class="font-serif-luxury text-lg sm:text-xl font-bold text-white mt-1">Study Analytics &amp; Subject Balance</h3>
+              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-[0.2em] bg-white/10 text-zinc-200 border border-white/15">Study Analytics</span>
+              <h3 class="font-serif-luxury text-lg sm:text-xl font-bold text-white mt-1">Hours &amp; Subject Balance</h3>
             </div>
             <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 sm:gap-6">
               <div class="bg-black/70 rounded-2xl p-4 sm:p-5 border border-zinc-800"><h4 class="text-sm font-bold text-white mb-3">1. Last 7 Days Output</h4><div class="h-48 sm:h-56 w-full"><canvas id="studyChartCanvas"></canvas></div></div>
@@ -1008,16 +1029,16 @@
           <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-6">
             <div class="luxury-card p-4 sm:p-6 flex flex-col justify-between">
               <div>
-                <h3 class="font-serif-luxury text-base sm:text-lg font-bold text-white mb-3">✍️ Log Offline Session</h3>
+                <h3 class="font-serif-luxury text-base sm:text-lg font-bold text-white mb-3">Log Offline Session</h3>
                 <form id="manualEntryForm" class="space-y-3">
                   <input id="manualDate" type="date" required class="sp-inp text-xs" />
                   <input id="manualSubject" type="text" required placeholder="Subject / NCERT Chapter" class="sp-inp text-xs" />
                   <select id="manualReasonSelect" class="sp-inp text-xs">
-                    <option value="">🎯 Standard Study Session</option>
-                    <option value="📖 Forgot NCERT Line">📖 Forgot NCERT Line</option>
-                    <option value="🧠 Concept Gap">🧠 Concept Gap</option>
-                    <option value="🔢 Calculation Error">🔢 Calculation Error</option>
-                    <option value="⚡ Formula Slip">⚡ Formula Slip</option>
+                    <option value="">Standard Study Session</option>
+                    <option value="Forgot NCERT Line">Forgot NCERT Line</option>
+                    <option value="Concept Gap">Concept Gap</option>
+                    <option value="Calculation Error">Calculation Error</option>
+                    <option value="Formula Slip">Formula Slip</option>
                   </select>
                   <div class="grid grid-cols-2 gap-3">
                     <input id="manualHours" type="number" min="0" max="18" value="1" required class="sp-inp text-xs mono-nums" />
@@ -1033,7 +1054,7 @@
             </div>
 
             <div class="lg:col-span-2 luxury-card p-4 sm:p-6">
-              <h3 class="font-serif-luxury text-base sm:text-lg font-bold text-white mb-3 sm:mb-4">🕒 Session History Log</h3>
+              <h3 class="font-serif-luxury text-base sm:text-lg font-bold text-white mb-3 sm:mb-4">Session History Log</h3>
               <div class="overflow-x-auto max-h-80">
                 <table class="w-full text-left">
                   <thead>
@@ -1052,7 +1073,7 @@
           </div>
 
           <div class="pt-3 text-center">
-            <p class="text-xs text-zinc-500"><span class="exam-footer-brand">StudyPunch Executive NEET 2027 Atelier</span> • Crafted by <i class="font-serif-luxury italic font-bold theme-gradient-text tracking-widest text-base">heet</i></p>
+            <p class="text-xs text-zinc-500"><span class="exam-footer-brand">StudyPunch NEET 2027 Study Workspace</span> · Crafted by <i class="font-serif-luxury italic font-bold theme-gradient-text tracking-widest text-base">heet</i></p>
           </div>
         </div>
       </main>
@@ -1062,11 +1083,11 @@
         <div class="max-w-7xl mx-auto space-y-4 sm:space-y-6">
           <div class="luxury-card p-3.5 sm:p-5 sticky top-0 z-20 backdrop-blur-md">
             <div class="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-2.5 sm:gap-3">
-              <input id="syllabusSearchInput" type="text" placeholder="🔍 Search Mechanics, Organic, Inorganic, Botany, Zoology..." class="sp-inp flex-1" />
+              <input id="syllabusSearchInput" type="text" placeholder="Search Mechanics, Organic, Inorganic, Botany, Zoology..." class="sp-inp flex-1" />
               <div class="flex flex-wrap items-center gap-2">
-                <button id="expandAllFoldersBtn" type="button" class="clicky flex-1 md:flex-none px-3.5 py-2.5 rounded-xl text-xs font-bold theme-btn-primary">🕸️ Expand All</button>
+                <button id="expandAllFoldersBtn" type="button" class="clicky flex-1 md:flex-none px-3.5 py-2.5 rounded-xl text-xs font-bold theme-btn-primary">Expand All</button>
                 <button id="collapseAllFoldersBtn" type="button" class="clicky px-3.5 py-2.5 rounded-xl text-xs font-semibold bg-black/80 text-zinc-300 border border-zinc-800">Collapse</button>
-                <button type="button" onclick="slideToScreen(2)" class="clicky px-3.5 py-2.5 rounded-xl text-xs font-bold bg-white/10 text-white border border-white/20">🌐 Mastery 3D →</button>
+                <button type="button" onclick="slideToScreen(2)" class="clicky px-3.5 py-2.5 rounded-xl text-xs font-bold bg-white/10 text-white border border-white/20">Mastery 3D →</button>
               </div>
             </div>
           </div>
@@ -1074,7 +1095,7 @@
             <div class="flex flex-wrap items-center justify-between gap-3 sm:gap-4 mb-4">
               <div>
                 <h2 id="syllabusHeaderTitle" class="font-serif-luxury text-xl sm:text-2xl font-bold text-white">NCERT Syllabus &amp; Memory Retention Tracker</h2>
-                <p class="text-[11px] sm:text-xs text-zinc-400 mt-1">🔥 High-Yield • 🟢 Fresh (0–6d) • 🟡 Medium (7–16d) • 🟠 Urgent (17–26d) • 🔴 Red Alert (27+d)</p>
+                <p class="text-[11px] sm:text-xs text-zinc-400 mt-1 flex flex-wrap items-center gap-x-2.5 gap-y-1"><span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-amber-400"></span> High-Yield</span><span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-emerald-400"></span> Fresh (0–6d)</span><span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-amber-300"></span> Medium (7–16d)</span><span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-orange-400"></span> Urgent (17–26d)</span><span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-rose-400"></span> Red Alert (27+d)</span></p>
               </div>
               <div class="text-left sm:text-right">
                 <span id="overallSyllabusBigPct" class="mono-nums text-3xl sm:text-4xl font-black theme-gradient-text">0%</span>
@@ -1086,7 +1107,7 @@
           </div>
           <div id="syllabusTreeContainer" class="space-y-4 sm:space-y-5"></div>
           <div class="pt-3 text-center">
-            <p class="text-xs text-zinc-500"><span class="exam-footer-brand">StudyPunch Executive NEET 2027 Atelier</span> • Crafted by <i class="font-serif-luxury italic font-bold theme-gradient-text tracking-widest text-base">heet</i></p>
+            <p class="text-xs text-zinc-500"><span class="exam-footer-brand">StudyPunch NEET 2027 Study Workspace</span> · Crafted by <i class="font-serif-luxury italic font-bold theme-gradient-text tracking-widest text-base">heet</i></p>
           </div>
         </div>
       </section>
@@ -1098,23 +1119,23 @@
             <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-4 sm:mb-5 border-b border-white/10">
               <div>
                 <div class="flex flex-wrap items-center gap-2">
-                  <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-[0.2em] bg-white/10 text-zinc-200 border border-white/15">9-Domain Interactive Model</span>
-                  <span id="spider3dRankBadge" class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase bg-amber-500/20 text-amber-200 border border-amber-400/30">Rank: Initiate ⚡</span>
+                  <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-[0.2em] bg-white/10 text-zinc-200 border border-white/15">9-Section Overview</span>
+                  <span id="spider3dRankBadge" class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase bg-amber-500/20 text-amber-200 border border-amber-400/30">Rank: Initiate</span>
                 </div>
-                <h2 class="font-serif-luxury text-xl sm:text-2xl lg:text-3xl font-bold text-white mt-1.5">🌐 3D Subject Mastery Observatory</h2>
+                <h2 class="font-serif-luxury text-xl sm:text-2xl lg:text-3xl font-bold text-white mt-1.5">3D Subject Mastery</h2>
               </div>
               <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
-                <button type="button" id="toggle3dFullscreenBtn" class="clicky px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-xl text-[11px] sm:text-xs font-extrabold bg-white/15 text-white border border-white/30">⛶ Full Screen</button>
-                <button type="button" id="toggleHighYieldGlowBtn" class="clicky px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-xl text-[11px] sm:text-xs font-bold bg-amber-500/20 text-amber-200 border border-amber-400/40">🔥 High-Yield Halo: ON</button>
-                <button type="button" id="toggle3dAutoRotateBtn" class="clicky px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-xl text-[11px] sm:text-xs font-bold theme-btn-primary">🔄 Auto-Orbit: ON</button>
-                <button type="button" id="reset3dCameraBtn" class="clicky px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-xl text-[11px] sm:text-xs font-semibold bg-black/80 text-zinc-200 border border-white/15">🎯 Reset</button>
+                <button type="button" id="toggle3dFullscreenBtn" class="clicky px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-xl text-[11px] sm:text-xs font-extrabold bg-white/15 text-white border border-white/30 inline-flex items-center gap-1.5"><svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg> Full Screen</button>
+                <button type="button" id="toggleHighYieldGlowBtn" class="clicky px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-xl text-[11px] sm:text-xs font-bold bg-amber-500/20 text-amber-200 border border-amber-400/40">High-Yield Halo: ON</button>
+                <button type="button" id="toggle3dAutoRotateBtn" class="clicky px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-xl text-[11px] sm:text-xs font-bold theme-btn-primary">Auto-Orbit: ON</button>
+                <button type="button" id="reset3dCameraBtn" class="clicky px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-xl text-[11px] sm:text-xs font-semibold bg-black/80 text-zinc-200 border border-white/15">Reset</button>
               </div>
             </div>
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-6 items-stretch">
               <div id="spider3dStageBox" class="lg:col-span-2 bg-[#020308] rounded-3xl border border-white/15 relative overflow-hidden min-h-[340px] sm:min-h-[440px] lg:min-h-[500px] flex items-center justify-center">
                 <canvas id="spider3dCanvas" class="w-full h-full block cursor-grab active:cursor-grabbing" style="touch-action:none"></canvas>
                 <div class="absolute top-3 left-3 px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-2xl bg-black/80 border border-white/15 pointer-events-none max-w-[155px] sm:max-w-[235px]">
-                  <p class="text-[8px] sm:text-[9px] font-extrabold uppercase tracking-[0.16em] text-zinc-400">9-Branch Constellation</p>
+                  <p class="text-[8px] sm:text-[9px] font-extrabold uppercase tracking-[0.16em] text-zinc-400">9-Section Breakdown</p>
                   <p id="spider3dFocusTitle" class="text-[11px] sm:text-xs font-bold text-white mt-0.5 truncate">NEET 9 Branches</p>
                   <p id="spider3dFocusSub" class="text-[9px] sm:text-[10px] text-amber-300 mt-0.5 truncate">Tap/Hover branch vertex</p>
                 </div>
@@ -1123,22 +1144,22 @@
                   <button type="button" id="exit3dFullscreenBtn" class="hidden clicky px-3 py-1.5 rounded-xl bg-rose-600 text-white font-extrabold text-xs">✕ Exit</button>
                 </div>
                 <div class="absolute bottom-3 left-3 right-3 flex flex-wrap items-center justify-between gap-2 pointer-events-none">
-                  <div class="px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-xl bg-black/80 border border-white/10 text-[9px] sm:text-[10px] text-zinc-300">🖱️ Drag 360° • Satellites</div>
+                  <div class="px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-xl bg-black/80 border border-white/10 text-[9px] sm:text-[10px] text-zinc-300">Drag 360° · Satellites</div>
                   <div class="pointer-events-auto flex items-center gap-1.5">
                     <button type="button" onclick="nudge3dZoom(0.22)" class="clicky w-7 h-7 rounded-lg bg-black/85 border border-white/20 text-white text-xs font-black">+</button>
                     <button type="button" onclick="nudge3dZoom(-0.22)" class="clicky w-7 h-7 rounded-lg bg-black/85 border border-white/20 text-white text-xs font-black">−</button>
                   </div>
                   <div id="fsFloatingControls" class="hidden pointer-events-auto flex items-center gap-1.5 bg-black p-1.5 rounded-2xl border border-white/15">
-                    <button type="button" onclick="document.getElementById('toggleHighYieldGlowBtn').click()" class="clicky px-3 py-1.5 rounded-xl text-[11px] font-bold bg-amber-500/20 text-amber-200">🔥 Halo</button>
-                    <button type="button" onclick="document.getElementById('toggle3dAutoRotateBtn').click()" class="clicky px-3 py-1.5 rounded-xl text-[11px] font-bold theme-btn-primary">🔄 Orbit</button>
-                    <button type="button" onclick="document.getElementById('reset3dCameraBtn').click()" class="clicky px-3 py-1.5 rounded-xl text-[11px] font-semibold bg-zinc-900 text-white">🎯 Reset</button>
+                    <button type="button" onclick="document.getElementById('toggleHighYieldGlowBtn').click()" class="clicky px-3 py-1.5 rounded-xl text-[11px] font-bold bg-amber-500/20 text-amber-200">Halo</button>
+                    <button type="button" onclick="document.getElementById('toggle3dAutoRotateBtn').click()" class="clicky px-3 py-1.5 rounded-xl text-[11px] font-bold theme-btn-primary">Orbit</button>
+                    <button type="button" onclick="document.getElementById('reset3dCameraBtn').click()" class="clicky px-3 py-1.5 rounded-xl text-[11px] font-semibold bg-zinc-900 text-white">Reset</button>
                   </div>
                 </div>
               </div>
               <div class="space-y-4 flex flex-col justify-between">
                 <div class="bg-black/75 rounded-2xl p-4 border border-zinc-800">
                   <div class="flex items-center justify-between mb-2">
-                    <h3 class="text-xs font-extrabold uppercase tracking-[0.18em] theme-gradient-text">🔥 High-Yield Radar</h3>
+                    <h3 class="text-xs font-extrabold uppercase tracking-[0.18em] theme-gradient-text">High-Yield Radar</h3>
                     <span id="highYieldOverallBadge" class="mono-nums text-xs font-extrabold text-amber-300">0%</span>
                   </div>
                   <p id="highYieldSubtext" class="text-[11px] text-zinc-400 mb-3">0 / 0 high-weightage nodes</p>
@@ -1149,14 +1170,14 @@
                   <div id="spider3dAxisList" class="space-y-2.5"></div>
                 </div>
                 <div class="bg-black/75 rounded-2xl p-4 border border-zinc-800">
-                  <p class="text-[10px] font-bold uppercase tracking-[0.18em] text-zinc-400 mb-2">📊 Subject Completion</p>
+                  <p class="text-[10px] font-bold uppercase tracking-[0.18em] text-zinc-400 mb-2">Subject Completion</p>
                   <div class="h-28 w-full"><canvas id="syllabusSubjectBarCanvas"></canvas></div>
                 </div>
               </div>
             </div>
           </div>
           <div class="pt-3 text-center">
-            <p class="text-xs text-zinc-500"><span class="exam-footer-brand">StudyPunch Executive NEET 2027 Atelier</span> • Crafted by <i class="font-serif-luxury italic font-bold theme-gradient-text tracking-widest text-base">heet</i></p>
+            <p class="text-xs text-zinc-500"><span class="exam-footer-brand">StudyPunch NEET 2027 Study Workspace</span> · Crafted by <i class="font-serif-luxury italic font-bold theme-gradient-text tracking-widest text-base">heet</i></p>
           </div>
         </div>
       </section>
@@ -1171,11 +1192,11 @@
                   <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-[0.2em] bg-white/10 text-zinc-200 border border-white/15">7-Day Schedule</span>
                   <span id="sprintProgressBadge" class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-950/80 text-emerald-300 border border-emerald-500/30 mono-nums">0 / 0 Done</span>
                 </div>
-                <h2 class="font-serif-luxury text-xl sm:text-2xl lg:text-3xl font-bold text-white mt-1.5">📅 7-Day Study &amp; Revision Planner</h2>
+                <h2 class="font-serif-luxury text-xl sm:text-2xl lg:text-3xl font-bold text-white mt-1.5">7-Day Study &amp; Revision Planner</h2>
               </div>
               <div class="flex flex-wrap items-center gap-2">
-                <button type="button" id="autoFillSprintBtn" class="clicky px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-xl text-xs font-extrabold theme-btn-primary">⚡ Auto-Populate Weak Topics</button>
-                <button type="button" id="clearDoneSprintBtn" class="clicky px-3 sm:px-3.5 py-2 sm:py-2.5 rounded-xl text-xs font-semibold bg-black/80 text-zinc-300 border border-zinc-800">🧹 Clear Done</button>
+                <button type="button" id="autoFillSprintBtn" class="clicky px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-xl text-xs font-extrabold theme-btn-primary inline-flex items-center gap-1.5"><svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg> Auto-Populate Weak Topics</button>
+                <button type="button" id="clearDoneSprintBtn" class="clicky px-3 sm:px-3.5 py-2 sm:py-2.5 rounded-xl text-xs font-semibold bg-black/80 text-zinc-300 border border-zinc-800">Clear Done</button>
               </div>
             </div>
             <form id="addSprintTaskForm" class="grid grid-cols-1 sm:grid-cols-4 gap-2.5 mb-5 sm:mb-6 bg-black/60 p-3 sm:p-3.5 rounded-2xl border border-zinc-800">
@@ -1194,7 +1215,7 @@
             <div id="weeklySprintGrid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3 sm:gap-4"></div>
           </div>
           <div class="pt-3 text-center">
-            <p class="text-xs text-zinc-500"><span class="exam-footer-brand">StudyPunch Executive NEET 2027 Atelier</span> • Crafted by <i class="font-serif-luxury italic font-bold theme-gradient-text tracking-widest text-base">heet</i></p>
+            <p class="text-xs text-zinc-500"><span class="exam-footer-brand">StudyPunch NEET 2027 Study Workspace</span> · Crafted by <i class="font-serif-luxury italic font-bold theme-gradient-text tracking-widest text-base">heet</i></p>
           </div>
         </div>
       </section>
@@ -1206,13 +1227,13 @@
             <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-4 sm:mb-5 border-b border-white/10">
               <div>
                 <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-[0.2em] bg-white/10 text-zinc-200 border border-white/15">Auto-Loop MCQ Pacer</span>
-                <h2 class="font-serif-luxury text-xl sm:text-2xl lg:text-3xl font-bold text-white mt-1.5">🎯 Timed Question Practice</h2>
+                <h2 class="font-serif-luxury text-xl sm:text-2xl lg:text-3xl font-bold text-white mt-1.5">Timed Question Practice</h2>
                 <p class="text-xs text-zinc-400 mt-0.5">Auto-restarts each interval, logs question count &amp; triggers visual/audio cues.</p>
               </div>
               <div class="flex flex-wrap items-center gap-2">
                 <span id="qdMuteStatusPill" class="hidden px-2.5 py-1 rounded-lg text-[10px] font-bold bg-zinc-900 text-zinc-400 border border-zinc-700"></span>
-                <a href="reels.html" class="clicky px-3 py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-orange-500/25 to-pink-500/25 text-orange-100 border border-orange-400/35">🧬 Question Reels</a>
-                <button type="button" id="qdTestEffectBtn" class="clicky px-3.5 py-2 rounded-xl text-xs font-bold bg-white/10 text-white border border-white/20">✨ Test Effect</button>
+                <a href="reels.html" class="clicky px-3 py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-orange-500/25 to-pink-500/25 text-orange-100 border border-orange-400/35 inline-flex items-center gap-1.5"><svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><polygon points="10 8 16 12 10 16 10 8"/></svg> Question Reels</a>
+                <button type="button" id="qdTestEffectBtn" class="clicky px-3.5 py-2 rounded-xl text-xs font-bold bg-white/10 text-white border border-white/20 inline-flex items-center gap-1.5"><svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg> Test Effect</button>
               </div>
             </div>
 
@@ -1234,14 +1255,14 @@
               <div class="bg-black/60 p-3.5 rounded-2xl border border-zinc-800 space-y-2">
                 <label class="text-[10px] font-extrabold uppercase tracking-[0.18em] theme-gradient-text">2. Timer Finish / Loop Effect (8 Modes)</label>
                 <select id="qdEffectSelect" onchange="setQDrillEffect(this.value)" class="w-full px-3 py-2 rounded-xl bg-zinc-950 border border-white/15 text-xs font-bold text-white focus:outline-none">
-                  <option value="zoro">1. ⚔️ Zoro 3-Sword Style Cut (Santoryu)</option>
-                  <option value="uprise">2. 🎵 Uprise Beat Drop</option>
-                  <option value="cat">3. 🐱 Endless Orbiting Cat (Circular Path)</option>
-                  <option value="thunder">4. ⚡ Thunder Flash Strike</option>
-                  <option value="astral">5. 🌀 Astral Mandala Pulse</option>
-                  <option value="supernova">6. 🔥 Supernova Ignition</option>
-                  <option value="helix">7. 🧬 Bio Helix Surge</option>
-                  <option value="impact">8. 💥 Anime Impact Punch</option>
+                  <option value="zoro">1. Zoro 3-Sword Style Cut (Santoryu)</option>
+                  <option value="uprise">2. Uprise Beat Drop</option>
+                  <option value="cat">3. Endless Orbiting Cat (Circular Path)</option>
+                  <option value="thunder">4. Thunder Flash Strike</option>
+                  <option value="astral">5. Astral Mandala Pulse</option>
+                  <option value="supernova">6. Supernova Ignition</option>
+                  <option value="helix">7. Bio Helix Surge</option>
+                  <option value="impact">8. Anime Impact Punch</option>
                 </select>
               </div>
             </div>
@@ -1273,7 +1294,7 @@
             </div>
           </div>
           <div class="pt-3 text-center">
-            <p class="text-xs text-zinc-500"><span class="exam-footer-brand">StudyPunch Executive NEET 2027 Atelier</span> • Crafted by <i class="font-serif-luxury italic font-bold theme-gradient-text tracking-widest text-base">heet</i></p>
+            <p class="text-xs text-zinc-500"><span class="exam-footer-brand">StudyPunch NEET 2027 Study Workspace</span> · Crafted by <i class="font-serif-luxury italic font-bold theme-gradient-text tracking-widest text-base">heet</i></p>
           </div>
         </div>
       </section>
@@ -1282,11 +1303,11 @@
     <!-- Bottom Floating Pill Dock -->
     <nav class="pointer-events-none fixed bottom-3 left-0 right-0 px-3 z-40" style="padding-bottom:env(safe-area-inset-bottom)">
       <div class="pointer-events-auto oneui-nav-dock max-w-md md:max-w-lg mx-auto p-1.5 grid grid-cols-5 gap-1">
-        <button id="navDashboardBtn" type="button" class="oneui-nav-btn is-active clicky flex flex-col items-center justify-center py-2 px-1 font-bold text-[10px] sm:text-[11px]"><span class="nav-ico text-base leading-none mb-0.5">⏱️</span><span>Overview</span></button>
-        <button id="navSyllabusBtn" type="button" class="oneui-nav-btn clicky flex flex-col items-center justify-center py-2 px-1 text-zinc-400 hover:text-white font-semibold text-[10px] sm:text-[11px]"><span class="nav-ico text-base leading-none mb-0.5">📋</span><span id="navSyllabusLabel">Syllabus</span></button>
-        <button id="navSpider3dBtn" type="button" class="oneui-nav-btn clicky flex flex-col items-center justify-center py-2 px-1 text-zinc-400 hover:text-white font-semibold text-[10px] sm:text-[11px]"><span class="nav-ico text-base leading-none mb-0.5">🌐</span><span>Mastery 3D</span></button>
-        <button id="navSprintBtn" type="button" class="oneui-nav-btn clicky flex flex-col items-center justify-center py-2 px-1 text-zinc-400 hover:text-white font-semibold text-[10px] sm:text-[11px]"><span class="nav-ico text-base leading-none mb-0.5">📅</span><span>Planner</span></button>
-        <button id="navQDrillBtn" type="button" class="oneui-nav-btn clicky flex flex-col items-center justify-center py-2 px-1 text-zinc-400 hover:text-white font-semibold text-[10px] sm:text-[11px]"><span class="nav-ico text-base leading-none mb-0.5">🎯</span><span>Q-Timer</span></button>
+        <button id="navDashboardBtn" type="button" class="oneui-nav-btn is-active clicky flex flex-col items-center justify-center py-2 px-1 font-bold text-[10px] sm:text-[11px]"><span class="nav-ico mb-0.5"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2"/><path d="M9 2h6"/></svg></span><span>Overview</span></button>
+        <button id="navSyllabusBtn" type="button" class="oneui-nav-btn clicky flex flex-col items-center justify-center py-2 px-1 text-zinc-400 hover:text-white font-semibold text-[10px] sm:text-[11px]"><span class="nav-ico mb-0.5"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg></span><span id="navSyllabusLabel">Syllabus</span></button>
+        <button id="navSpider3dBtn" type="button" class="oneui-nav-btn clicky flex flex-col items-center justify-center py-2 px-1 text-zinc-400 hover:text-white font-semibold text-[10px] sm:text-[11px]"><span class="nav-ico mb-0.5"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8"/><path d="M3.6 15h16.8"/><path d="M12 3a13.5 13.5 0 0 0 0 18"/><path d="M12 3a13.5 13.5 0 0 1 0 18"/></svg></span><span>Mastery 3D</span></button>
+        <button id="navSprintBtn" type="button" class="oneui-nav-btn clicky flex flex-col items-center justify-center py-2 px-1 text-zinc-400 hover:text-white font-semibold text-[10px] sm:text-[11px]"><span class="nav-ico mb-0.5"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span><span>Planner</span></button>
+        <button id="navQDrillBtn" type="button" class="oneui-nav-btn clicky flex flex-col items-center justify-center py-2 px-1 text-zinc-400 hover:text-white font-semibold text-[10px] sm:text-[11px]"><span class="nav-ico mb-0.5"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><line x1="12" y1="2" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="22"/></svg></span><span>Q-Timer</span></button>
       </div>
     </nav>
   </div>
@@ -1305,50 +1326,84 @@ let fbGetRedirectResult = null;
 
 const byId = (id) => document.getElementById(id);
 const listen = (id, eventName, handler) => byId(id)?.addEventListener(eventName, handler);
+const escHtml = (s) => String(s || "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
 // --- Palettes, Wallpapers, Audio Tracks & Clock-In Stamps ---
+function svgIco(name, cls = "w-3.5 h-3.5 shrink-0") {
+  const paths = {
+    scenic: '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>',
+    classic: '<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M9 9h6v6H9z"/>',
+    black: '<circle cx="12" cy="12" r="9"/>',
+    aurora: '<path d="M3 16c3-6 6-2 9-7s6-1 9-5"/><path d="M3 20c3-5 6-1 9-6s6-1 9-4" opacity=".6"/>',
+    snow: '<path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9 4.9 19.1"/>',
+    rain: '<path d="M12 3s6 7.5 6 11.5a6 6 0 1 1-12 0C6 10.5 12 3 12 3z"/>',
+    meteor: '<path d="M21 3 10 14"/><circle cx="7.5" cy="16.5" r="3.5"/><path d="M14 4l-3 3M20 10l-3 3"/>',
+    embers: '<path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>',
+    fireflies: '<path d="m12 3-1.9 5.8-5.8 1.9 5.8 1.9L12 18.4l1.9-5.8 5.8-1.9-5.8-1.9Z"/>',
+    matrix: '<rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/>',
+    ocean: '<path d="M2 12c2-3 5-3 7 0s5 3 7 0 4-3 6 0"/><path d="M2 17c2-3 5-3 7 0s5 3 7 0 4-3 6 0"/>',
+    sakura: '<circle cx="12" cy="12" r="2.5"/><path d="M12 3a3 3 0 0 1 3 3c0 1.7-3 3.5-3 3.5S9 7.7 9 6a3 3 0 0 1 3-3ZM21 12a3 3 0 0 1-3 3c-1.7 0-3.5-3-3.5-3s1.8-3 3.5-3a3 3 0 0 1 3 3ZM12 21a3 3 0 0 1-3-3c0-1.7 3-3.5 3-3.5s3 1.8 3 3.5a3 3 0 0 1-3 3ZM3 12a3 3 0 0 1 3-3c1.7 0 3.5 3 3.5 3S7.7 15 6 15a3 3 0 0 1-3-3Z"/>',
+    autumn: '<path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>',
+    clock: '<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2"/><path d="M9 2h6"/>',
+    brain: '<path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z"/><path d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z"/>',
+    globe: '<circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a13.5 13.5 0 0 0 0 18M12 3a13.5 13.5 0 0 1 0 18"/>',
+    target: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/>',
+    reels: '<rect x="3" y="3" width="18" height="18" rx="3"/><polygon points="10 8 16 12 10 16 10 8"/>',
+    moon: '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>',
+    phys: '<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>',
+    chem: '<path d="M9 3h6M10 3v5l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3"/>',
+    bio: '<path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3"/><path d="M8 15v1a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6v-4"/><circle cx="20" cy="10" r="2"/>',
+    math: '<polygon points="3 20 20 20 3 4 3 20"/><path d="M7 16h5"/>',
+    folderOpen: '<path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"/>',
+    folderClosed: '<path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2Z"/>',
+    eye: '<path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/>',
+    eyeOff: '<path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><line x1="2" y1="2" x2="22" y2="22"/>'
+  };
+  return `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths[name] || paths.target}</svg>`;
+}
+
 const THEME_OPTIONS = [
-  ["sunset", "🌅", "Sunset Ridge", "Alpine Sun & Dusk"],
-  ["flora", "🌿", "Flora & Fauna", "Forest, Shrubs & Herbs"],
-  ["night", "🌕", "Lunar Night Sky", "Full Moon & Stars"],
-  ["obsidian", "🌋", "Obsidian Gold", "Volcano Lava & Gold Mine"],
-  ["crimson", "🌑", "Crimson Eclipse", "Corona & Caldera"],
-  ["ocean", "🌊", "Deep Ocean", "Reef, Kelp & Rays"],
-  ["amethyst", "🪐", "Nebula Horizon", "Ringed Planet & Stars"],
-  ["solar", "☀️", "Solar Corona", "Solar System & Corona"],
-  ["arctic", "❄️", "Arctic Aurora", "Silver Aurora & Antarctica"]
+  ["sunset", "#f59e0b,#fb7185", "Sunset Ridge", "Alpine Sun & Dusk"],
+  ["flora", "#10b981,#bef264", "Flora & Fauna", "Forest, Shrubs & Herbs"],
+  ["night", "#a5b4fc,#38bdf8", "Lunar Night Sky", "Full Moon & Stars"],
+  ["obsidian", "#facc15,#f97316", "Obsidian Gold", "Volcano Lava & Gold Mine"],
+  ["crimson", "#f43f5e,#fb923c", "Crimson Eclipse", "Corona & Caldera"],
+  ["ocean", "#22d3ee,#3b82f6", "Deep Ocean", "Reef, Kelp & Rays"],
+  ["amethyst", "#c084fc,#e879f9", "Nebula Horizon", "Ringed Planet & Stars"],
+  ["solar", "#fb923c,#fde047", "Solar Corona", "Solar System & Corona"],
+  ["arctic", "#f1f5f9,#94a3b8", "Arctic Aurora", "Silver Aurora & Antarctica"]
 ];
 
 const WALLPAPER_OPTIONS = [
-  ["black", "🌑", "Pitch Black", "Black"],
-  ["aurora", "🌌", "Real Aurora", "Aurora"],
-  ["snow", "❄️", "Snowfall", "Snow"],
-  ["rain", "💧", "Lens Rain", "Rain"],
-  ["meteor", "☄️", "Meteors", "Meteors"],
-  ["embers", "🔥", "Embers", "Embers"],
-  ["fireflies", "✨", "Fireflies", "Fireflies"],
-  ["matrix", "💠", "Matrix", "Matrix"],
-  ["ocean", "🫧", "Big Bubbles", "Ocean"],
-  ["sakura", "🌸", "Sakura", "Sakura"],
-  ["autumn", "🍂", "Autumn Leaves", "Autumn"]
+  ["black", "black", "Pitch Black", "Black"],
+  ["aurora", "aurora", "Real Aurora", "Aurora"],
+  ["snow", "snow", "Snowfall", "Snow"],
+  ["rain", "rain", "Lens Rain", "Rain"],
+  ["meteor", "meteor", "Meteors", "Meteors"],
+  ["embers", "embers", "Embers", "Embers"],
+  ["fireflies", "fireflies", "Fireflies", "Fireflies"],
+  ["matrix", "matrix", "Matrix", "Matrix"],
+  ["ocean", "ocean", "Big Bubbles", "Ocean"],
+  ["sakura", "sakura", "Sakura", "Sakura"],
+  ["autumn", "autumn", "Autumn Leaves", "Autumn"]
 ];
 
 const THEME_STYLE_OPTIONS = [
-  ["scenic", "🏞️", "New Scenic Themes", "Moon, Flora, Sky Structures"],
-  ["classic", "🖤", "Old Classic Themes", "Clean Dark Minimalist"]
+  ["scenic", "scenic", "New Scenic Themes", "Moon, Flora, Sky Structures"],
+  ["classic", "classic", "Old Classic Themes", "Clean Dark Minimalist"]
 ];
 
 const FOCUS_TRACKS = [
-  ["off", "🔇 Off"],
-  ["pink_rain", "🌧️ Pink Noise Rain"],
-  ["brown_focus", "🌊 Brown Noise"],
-  ["gamma_40", "🧠 40Hz Gamma"],
-  ["beta_16", "⚡ 16Hz Beta"],
-  ["alpha_10", "🍃 10Hz Alpha"],
-  ["hz_432", "🎵 432Hz Resonance"],
-  ["bpm_60", "💓 60 BPM Pulse"],
-  ["cave_drops", "💧 Water Droplets"],
-  ["forest_chimes", "🌲 Forest Chimes"]
+  ["off", "Off"],
+  ["pink_rain", "Pink Noise Rain"],
+  ["brown_focus", "Brown Noise"],
+  ["gamma_40", "40Hz Gamma"],
+  ["beta_16", "16Hz Beta"],
+  ["alpha_10", "10Hz Alpha"],
+  ["hz_432", "432Hz Resonance"],
+  ["bpm_60", "60 BPM Pulse"],
+  ["cave_drops", "Water Droplets"],
+  ["forest_chimes", "Forest Chimes"]
 ];
 
 const STAMP_FORMATS = [
@@ -1366,34 +1421,37 @@ const STAMP_FORMATS = [
 // Hydrate repeated pickers across startup, settings, and zero-distraction HUD
 document.querySelectorAll(".theme-style-sync").forEach((container) => {
   container.innerHTML = THEME_STYLE_OPTIONS.map(([id, icon, name, sub]) => `
-    <button type="button" onclick="setThemeStyle('${id}')" data-theme-style-opt="${id}" class="theme-style-pill clicky p-2 rounded-xl border text-left flex flex-col gap-0.5">
-      <span class="text-xs font-extrabold">${icon} ${name}</span>
+    <button type="button" onclick="setThemeStyle('${id}')" data-theme-style-opt="${id}" class="theme-style-pill clicky p-2.5 rounded-xl border text-left flex flex-col gap-0.5">
+      <span class="text-xs font-extrabold inline-flex items-center gap-1.5">${svgIco(icon, "w-3.5 h-3.5 shrink-0")} ${name}</span>
       <span class="text-[9px] text-zinc-400">${sub}</span>
     </button>
   `).join("");
 });
 
 document.querySelectorAll(".theme-grid-sync").forEach((container) => {
-  container.innerHTML = THEME_OPTIONS.map(([id, icon, name, sub]) => `
-    <button type="button" onclick="setWebTheme('${id}')" data-theme-opt="${id}" class="theme-pill clicky p-2 rounded-2xl border text-left flex flex-col gap-0.5">
-      <span class="text-sm">${icon}</span>
-      <span class="text-[11px] font-bold">${name}</span>
-      <span class="text-[9px] text-zinc-400">${sub}</span>
-    </button>
-  `).join("");
+  container.innerHTML = THEME_OPTIONS.map(([id, colors, name, sub]) => {
+    const [c1, c2] = colors.split(",");
+    return `
+      <button type="button" onclick="setWebTheme('${id}')" data-theme-opt="${id}" class="theme-pill clicky p-2 rounded-2xl border text-left flex flex-col gap-1">
+        <span class="w-4 h-4 rounded-full border border-white/25 inline-block" style="background:linear-gradient(135deg,${c1},${c2})"></span>
+        <span class="text-[11px] font-bold">${name}</span>
+        <span class="text-[9px] text-zinc-400">${sub}</span>
+      </button>
+    `;
+  }).join("");
 });
 
 document.querySelectorAll(".wp-grid-sync").forEach((container) => {
   container.innerHTML = WALLPAPER_OPTIONS.map(([id, icon, name]) => `
-    <button type="button" onclick="setFocusWallpaper('${id}')" data-wp="${id}" class="wp-pill wp-card clicky p-2 rounded-xl border text-center">
-      <div class="text-sm mb-0.5">${icon}</div>
+    <button type="button" onclick="setFocusWallpaper('${id}')" data-wp="${id}" class="wp-pill wp-card clicky p-2 rounded-xl border text-center flex flex-col items-center gap-1">
+      <span class="text-zinc-300">${svgIco(icon, "w-4 h-4")}</span>
       <div class="text-[10px] font-bold">${name}</div>
     </button>
   `).join("");
 });
 
 byId("zdWpBar").innerHTML = WALLPAPER_OPTIONS.map(([id, icon, , shortName]) => `
-  <button type="button" onclick="setFocusWallpaper('${id}')" data-wp="${id}" class="wp-pill clicky px-2 py-1 rounded-lg text-[10px] font-semibold text-zinc-400 hover:text-white">${icon} ${shortName}</button>
+  <button type="button" onclick="setFocusWallpaper('${id}')" data-wp="${id}" class="wp-pill clicky px-2 py-1 rounded-lg text-[10px] font-semibold text-zinc-400 hover:text-white inline-flex items-center gap-1">${svgIco(icon, "w-3 h-3 shrink-0")} ${shortName}</button>
 `).join("");
 
 document.querySelectorAll(".mixer-select-a").forEach((sel) => {
@@ -1447,14 +1505,14 @@ const EXAM_CONFIG = {
   neet: {
     label: "NEET 2027",
     short: "NEET",
-    icon: "🩺",
-    examName: "NEET 2027 Examination — 02 May 2027",
-    bell: "Exam Bell: 02 May 2027 • 14:00 IST",
+    icon: "",
+    examName: "NEET 2027 Examination · 02 May 2027",
+    bell: "Exam Bell: 02 May 2027 · 14:00 IST",
     ts: new Date("2027-05-02T14:00:00+05:30").getTime(),
     subjects: ["Physics", "Chemistry", "Biology"],
-    chartLabels: ["⚡ Phys", "🧪 Chem", "🧬 Bio", "🎯 Mock"],
+    chartLabels: ["Phys", "Chem", "Bio", "Mock"],
     placeholder: "Specify NCERT topic (e.g. Aldol)",
-    searchPh: "🔍 Search Mechanics, Organic, Inorganic, Botany, Zoology...",
+    searchPh: "Search Mechanics, Organic, Inorganic, Botany, Zoology...",
     branchTitle: "NCERT Syllabus & Memory Retention Tracker",
     zdDefault: "NEET 2027 Deep Focus",
     navTab: "Syllabus"
@@ -1462,14 +1520,14 @@ const EXAM_CONFIG = {
   jee: {
     label: "JEE 2027",
     short: "JEE",
-    icon: "⚙️",
-    examName: "JEE Main 2027 Session 1 — 22 Jan 2027",
-    bell: "Exam Bell: 22 Jan 2027 • 09:00 IST",
+    icon: "",
+    examName: "JEE Main 2027 Session 1 · 22 Jan 2027",
+    bell: "Exam Bell: 22 Jan 2027 · 09:00 IST",
     ts: new Date("2027-01-22T09:00:00+05:30").getTime(),
     subjects: ["Physics", "Chemistry", "Mathematics"],
-    chartLabels: ["⚡ Phys", "🧪 Chem", "📐 Math", "🎯 Mock"],
+    chartLabels: ["Phys", "Chem", "Math", "Mock"],
     placeholder: "Specify JEE topic (e.g. Definite Integrals)",
-    searchPh: "🔍 Search Mechanics, EM, Organic, Calculus, Matrices, Vectors...",
+    searchPh: "Search Mechanics, EM, Organic, Calculus, Matrices, Vectors...",
     branchTitle: "JEE Syllabus & Memory Retention Tracker",
     zdDefault: "JEE 2027 Deep Focus",
     navTab: "Syllabus"
@@ -1704,7 +1762,7 @@ const NEET_2027_SYLLABUS = [
   {
     id: "phys",
     subject: "Physics",
-    icon: "⚡",
+    icon: "phys",
     units: [
       {
         id: "phys_mech",
@@ -1767,7 +1825,7 @@ const NEET_2027_SYLLABUS = [
   {
     id: "chem",
     subject: "Chemistry",
-    icon: "🧪",
+    icon: "chem",
     units: [
       {
         id: "chem_phys",
@@ -1815,7 +1873,7 @@ const NEET_2027_SYLLABUS = [
   {
     id: "bio",
     subject: "Biology",
-    icon: "🧬",
+    icon: "bio",
     units: [
       {
         id: "bio_bot",
@@ -1950,9 +2008,9 @@ const MATH_UNITS_JEE = [
 const SYLLABI = {
   neet: NEET_2027_SYLLABUS,
   jee: [
-    { id: "phys", subject: "Physics", icon: "⚡", units: PHYS_UNITS_JEE },
-    { id: "chem", subject: "Chemistry", icon: "🧪", units: NEET_2027_SYLLABUS[1].units },
-    { id: "math", subject: "Mathematics", icon: "📐", units: MATH_UNITS_JEE }
+    { id: "phys", subject: "Physics", icon: "phys", units: PHYS_UNITS_JEE },
+    { id: "chem", subject: "Chemistry", icon: "chem", units: NEET_2027_SYLLABUS[1].units },
+    { id: "math", subject: "Mathematics", icon: "math", units: MATH_UNITS_JEE }
   ]
 };
 
@@ -1976,7 +2034,7 @@ function syncAuthSetupSummary() {
   const cfg = EXAM_CONFIG[activeExamTrack] || EXAM_CONFIG.neet;
   const themeName = THEME_OPTIONS.find((item) => item[0] === activeWebTheme)?.[2] || activeWebTheme;
   const wpName = WALLPAPER_OPTIONS.find((item) => item[0] === currentFocusWallpaper)?.[2] || currentFocusWallpaper;
-  summaryEl.textContent = `${cfg.icon} ${cfg.label} • ${themeName} • ${wpName}`;
+  summaryEl.textContent = `${cfg.label} · ${themeName} · ${wpName}`;
 }
 
 function applyExamTrackLabels() {
@@ -1984,7 +2042,7 @@ function applyExamTrackLabels() {
   TOTAL_SYLLABUS_TOPICS = countSyllabusTopics();
 
   if (byId("authTrackSubtitle")) byId("authTrackSubtitle").textContent = `${cfg.label} Workspace`;
-  document.title = `StudyPunch — ${cfg.label} Workspace`;
+  document.title = `StudyPunch · ${cfg.label} Workspace`;
   if (byId("headerTrackBadge")) byId("headerTrackBadge").textContent = cfg.short;
   if (byId("ddExamTitle")) byId("ddExamTitle").textContent = cfg.examName;
   if (byId("ddExamBell")) byId("ddExamBell").textContent = cfg.bell;
@@ -1996,7 +2054,7 @@ function applyExamTrackLabels() {
   if (byId("spider3dFocusTitle")) byId("spider3dFocusTitle").textContent = `${cfg.short} 9 Domains`;
 
   document.querySelectorAll(".exam-footer-brand").forEach((el) => {
-    el.textContent = `StudyPunch ${cfg.label} Performance Suite`;
+    el.textContent = `StudyPunch ${cfg.label} Study Workspace`;
   });
 
   if (byId("zdSubjectDisplay") && !currentUser?.activeSubject) {
@@ -2012,8 +2070,8 @@ function applyExamTrackLabels() {
         : "track-switch-btn clicky p-3 rounded-2xl border border-zinc-800 bg-black/70 text-left flex flex-col gap-0.5 opacity-75 hover:opacity-100";
     } else {
       btn.className = selected
-        ? "track-switch-btn clicky py-2 px-3 rounded-xl border border-white/45 bg-white/15 text-white text-xs font-extrabold"
-        : "track-switch-btn clicky py-2 px-3 rounded-xl border border-zinc-800 bg-black/70 text-zinc-400 hover:text-white text-xs font-bold";
+        ? "track-switch-btn clicky py-2 px-3 rounded-xl border border-white/45 bg-white/15 text-white text-xs font-extrabold inline-flex items-center justify-center gap-1.5"
+        : "track-switch-btn clicky py-2 px-3 rounded-xl border border-zinc-800 bg-black/70 text-zinc-400 hover:text-white text-xs font-bold inline-flex items-center justify-center gap-1.5";
     }
   });
 
@@ -2336,7 +2394,7 @@ listen("saveTargetBtn", "click", async () => {
     document.head.appendChild(appleLink);
 
     const manifest = {
-      name: "StudyPunch — JEE & NEET Atelier",
+      name: "StudyPunch · JEE & NEET Study Workspace",
       short_name: "StudyPunch",
       start_url: location.href.split("#")[0],
       display: "standalone",
@@ -2371,8 +2429,8 @@ appInstallModal?.addEventListener("click", (e) => {
 window.addEventListener("beforeinstallprompt", (e) => {
   e.preventDefault();
   deferredInstallPrompt = e;
-  const btn = byId("nativeInstallBtn");
-  if (btn) btn.textContent = "📲 Install App Now (1-Tap)";
+  const label = byId("nativeInstallBtn")?.querySelector("span");
+  if (label) label.textContent = "Install App Now (1-Tap)";
 });
 
 listen("nativeInstallBtn", "click", async () => {
@@ -2385,9 +2443,41 @@ listen("nativeInstallBtn", "click", async () => {
   }
   const hint = byId("installHintMsg");
   if (hint) {
-    hint.textContent = "Your browser blocks auto-prompt here — tap the 2-step menu option right below (e.g. ⋮ → Add to Home screen / Install page as app) or use Fullscreen App Mode above!";
+    hint.textContent = "Your browser blocks auto-prompt here: tap the 2-step menu option right below (⋮ → Add to Home screen / Install page as app) or use Fullscreen App Mode above.";
     hint.classList.remove("hidden");
   }
+});
+
+window.addEventListener("appinstalled", () => {
+  localStorage.setItem("studypunch_install_nudge_seen", "1");
+  if (currentUser) currentUser.installNudgeShown = true;
+  byId("installNudgeBanner")?.classList.add("hidden");
+});
+
+const INSTALL_NUDGE_KEY = "studypunch_install_nudge_seen";
+const installNudgeBanner = byId("installNudgeBanner");
+
+function isStandaloneAppMode() {
+  return Boolean(window.matchMedia?.("(display-mode: standalone)")?.matches || window.navigator.standalone === true);
+}
+
+function maybeShowFirstClockOutInstallNudge() {
+  if (!installNudgeBanner || isStandaloneAppMode()) return false;
+  if (localStorage.getItem(INSTALL_NUDGE_KEY) === "1" || currentUser?.installNudgeShown) return false;
+  localStorage.setItem(INSTALL_NUDGE_KEY, "1");
+  if (currentUser) currentUser.installNudgeShown = true;
+  installNudgeBanner.classList.remove("hidden");
+  return true;
+}
+
+function hideInstallNudge() {
+  installNudgeBanner?.classList.add("hidden");
+}
+listen("dismissInstallNudgeBtn", "click", hideInstallNudge);
+listen("installNudgeLaterBtn", "click", hideInstallNudge);
+listen("installNudgeActionBtn", "click", () => {
+  hideInstallNudge();
+  window.openAppInstallModal();
 });
 
 listen("toggleFullscreenAppBtn", "click", async () => {
@@ -2782,7 +2872,7 @@ listen("zdZenToggleBtn", "click", () => {
   isZdHudHidden = !isZdHudHidden;
   byId("zdTopControlsBar").classList.toggle("opacity-0", isZdHudHidden);
   byId("zdTopControlsBar").classList.toggle("pointer-events-none", isZdHudHidden);
-  byId("zdZenToggleBtn").textContent = isZdHudHidden ? "👁️ Show" : "👁️ Hide";
+  byId("zdZenToggleBtn").innerHTML = `${svgIco(isZdHudHidden ? "eye" : "eyeOff")} <span>${isZdHudHidden ? "Show" : "Hide"}</span>`;
 });
 
 window.setWebTheme(activeWebTheme, true);
@@ -2793,15 +2883,15 @@ window.setStampFormat(currentStampFormat, true);
 // --- Interactive 6-Slide Feature Presentation ---
 const TOUR_SLIDES = [
   {
-    icon: "⏱️",
+    icon: "clock",
     shortTab: "Focus",
-    kicker: "01 • Deep Focus & Audio Mixer",
+    kicker: "01 · Deep Focus & Audio Mixer",
     title: "Distraction-Free Study Sessions",
     desc: "Launch a full-screen black focus timer with ambient motion overlays, dual-track focus audio (40Hz Gamma + Pink Noise), and automatic study history logging.",
     bullets: [
-      ["🎧 Dual-Layer Mixer", "Blend 9 ambient sounds"],
-      ["🕒 9 Timestamps", "IST, Unix, T-Minus & ISO"],
-      ["🛡️ Daily Streak + Shield", "Hit ≥80% daily goal"]
+      ["Dual-Layer Mixer", "Blend 9 ambient sounds"],
+      ["9 Timestamps", "IST, Unix, T-Minus & ISO"],
+      ["Daily Streak + Shield", "Hit ≥80% daily goal"]
     ],
     visualHtml: `
       <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
@@ -2812,8 +2902,8 @@ const TOUR_SLIDES = [
           </div>
           <div class="text-left space-y-1">
             <p class="text-xs font-extrabold text-white">Deep Focus Mode</p>
-            <p class="text-[11px] text-zinc-400">Layer A: 🌧️ Pink Noise (70%)</p>
-            <p class="text-[11px] text-emerald-300">Layer B: 🧠 40Hz Gamma (40%)</p>
+            <p class="text-[11px] text-zinc-400">Layer A: Pink Noise (70%)</p>
+            <p class="text-[11px] text-emerald-300">Layer B: 40Hz Gamma (40%)</p>
           </div>
         </div>
         <div class="flex gap-1.5 items-end h-12 px-3 py-2 rounded-xl bg-white/5 border border-white/10">
@@ -2826,34 +2916,34 @@ const TOUR_SLIDES = [
       </div>`
   },
   {
-    icon: "🧠",
+    icon: "brain",
     shortTab: "Retention",
-    kicker: "02 • Spaced Repetition & Syllabus Map",
+    kicker: "02 · Spaced Repetition & Syllabus Map",
     title: "Smart Decay Tracking (JEE & NEET)",
     desc: "Switch seamlessly between JEE (PCM) and NEET (PCB). Every revised chapter tracks memory age automatically and surfaces priority revisions before marks slip.",
     bullets: [
-      ["🟢 Fresh (0–6d)", "Memory recently locked"],
-      ["🟡 Review (7–16d)", "Recommended refresh window"],
-      ["🔴 Overdue (27+d)", "Critical priority alert"]
+      ["Fresh (0–6d)", "Memory recently locked"],
+      ["Review (7–16d)", "Recommended refresh window"],
+      ["Overdue (27+d)", "Critical priority alert"]
     ],
     visualHtml: `
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-left">
-        <div class="p-2.5 rounded-xl bg-emerald-950/60 border border-emerald-500/30"><p class="text-[10px] font-bold text-emerald-300">🟢 Fresh</p><p class="text-[11px] font-extrabold text-white mt-0.5">0–6 Days</p></div>
-        <div class="p-2.5 rounded-xl bg-amber-950/60 border border-amber-500/30"><p class="text-[10px] font-bold text-amber-300">🟡 Review</p><p class="text-[11px] font-extrabold text-white mt-0.5">7–16 Days</p></div>
-        <div class="p-2.5 rounded-xl bg-orange-950/60 border border-orange-500/30"><p class="text-[10px] font-bold text-orange-300">🟠 Priority</p><p class="text-[11px] font-extrabold text-white mt-0.5">17–26 Days</p></div>
-        <div class="p-2.5 rounded-xl bg-rose-950/70 border border-rose-500/40"><p class="text-[10px] font-bold text-rose-300">🔴 Overdue</p><p class="text-[11px] font-extrabold text-white mt-0.5">27+ Days</p></div>
+        <div class="p-2.5 rounded-xl bg-emerald-950/60 border border-emerald-500/30"><p class="text-[10px] font-bold text-emerald-300 flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>Fresh</p><p class="text-[11px] font-extrabold text-white mt-0.5">0–6 Days</p></div>
+        <div class="p-2.5 rounded-xl bg-amber-950/60 border border-amber-500/30"><p class="text-[10px] font-bold text-amber-300 flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>Review</p><p class="text-[11px] font-extrabold text-white mt-0.5">7–16 Days</p></div>
+        <div class="p-2.5 rounded-xl bg-orange-950/60 border border-orange-500/30"><p class="text-[10px] font-bold text-orange-300 flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-orange-400"></span>Priority</p><p class="text-[11px] font-extrabold text-white mt-0.5">17–26 Days</p></div>
+        <div class="p-2.5 rounded-xl bg-rose-950/70 border border-rose-500/40"><p class="text-[10px] font-bold text-rose-300 flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-rose-400"></span>Overdue</p><p class="text-[11px] font-extrabold text-white mt-0.5">27+ Days</p></div>
       </div>`
   },
   {
-    icon: "🌐",
+    icon: "globe",
     shortTab: "Analytics",
-    kicker: "03 • 3D Observatory & Telemetry",
-    title: "Visual Mastery Across All 9 Domains",
-    desc: "Rotate an interactive 3D subject constellation in Full-Screen mode alongside a 365-day annual heatmap, 14-day velocity charts, and CSV archive export.",
+    kicker: "03 · 3D Mastery & Analytics",
+    title: "Track Coverage Across All 9 Sections",
+    desc: "Rotate an interactive 3D subject chart in Full-Screen mode alongside a 365-day activity grid, 14-day study charts, and CSV export.",
     bullets: [
-      ["🌐 360° 3D Graph", "Zoom, orbit & inspect domains"],
-      ["🔥 High-Yield Filter", "Spot high-weightage gaps"],
-      ["📊 3-Chart Telemetry", "Hours, balance & velocity"]
+      ["360° 3D Graph", "Zoom, orbit & inspect topics"],
+      ["High-Yield Filter", "Spot high-weightage gaps"],
+      ["3-Chart Analytics", "Hours, balance & daily trend"]
     ],
     visualHtml: `
       <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
@@ -2875,15 +2965,15 @@ const TOUR_SLIDES = [
       </div>`
   },
   {
-    icon: "🎯",
+    icon: "target",
     shortTab: "Practice",
-    kicker: "04 • 7-Day Planner & Question Pacer",
+    kicker: "04 · 7-Day Planner & Question Pacer",
     title: "Structured Weekly Targets & Speed Drills",
     desc: "Auto-populate weak chapters into a Monday–Sunday board, then train exam speed with the auto-restarting Question Timer featuring 8 visual and audio cues.",
     bullets: [
-      ["📅 Auto-Populate", "Fill decaying topics in 1 click"],
-      ["⏱️ Auto-Loop Pacer", "30s to 2m per question"],
-      ["✨ 8 FX & Audio Cues", "Santoryu, Helix, Thunder & more"]
+      ["Auto-Populate", "Fill decaying topics in 1 click"],
+      ["Auto-Loop Pacer", "30s to 2m per question"],
+      ["8 FX & Audio Cues", "Santoryu, Helix, Thunder & more"]
     ],
     visualHtml: `
       <div class="grid grid-cols-3 gap-2 text-center">
@@ -2893,48 +2983,48 @@ const TOUR_SLIDES = [
       </div>`
   },
   {
-    icon: "🧬",
+    icon: "reels",
     shortTab: "Reels",
-    kicker: "05 • Vertical Question Reels (5,368 MCQs)",
+    kicker: "05 · Vertical Question Reels (5,368 MCQs)",
     title: "Swipeable NEET Biology Practice Feed",
     desc: "Open Question Reels from the top bar or Q-Timer for full-screen vertical MCQ swiping across 2,560 Botany and 2,808 Zoology questions with live combos and XP.",
     bullets: [
-      ["🔥 2x–5x Combo", "Instant +4 / −1 & confetti FX"],
-      ["🔬 Diagram Zoom", "Includes full figure & PYQ sets"],
-      ["⚡ Auto-Advance", "Flow hands-free with SFX cues"]
+      ["2x–5x Combo", "Instant +4 / −1 & confetti FX"],
+      ["Diagram Zoom", "Includes full figure & PYQ sets"],
+      ["Auto-Advance", "Flow hands-free with SFX cues"]
     ],
     visualHtml: `
       <div class="flex items-center justify-between gap-3 bg-gradient-to-r from-orange-500/15 via-rose-500/10 to-sky-500/15 p-3 rounded-xl border border-orange-400/30">
         <div class="text-left space-y-1">
           <div class="flex items-center gap-1.5">
-            <span class="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-[10px] font-bold">🌿 Botany 2,560</span>
-            <span class="px-2 py-0.5 rounded-full bg-sky-500/20 text-sky-300 text-[10px] font-bold">🦴 Zoology 2,808</span>
+            <span class="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-[10px] font-bold">Botany 2,560</span>
+            <span class="px-2 py-0.5 rounded-full bg-sky-500/20 text-sky-300 text-[10px] font-bold">Zoology 2,808</span>
           </div>
-          <p class="text-xs font-extrabold text-white">Swipe ↑↓ • Tap 1–4 • Build 5x Overdrive Streak</p>
+          <p class="text-xs font-extrabold text-white">Swipe ↑↓ · Tap 1–4 · Build 5x Overdrive Streak</p>
         </div>
         <div class="px-3 py-2 rounded-xl bg-black/80 border border-amber-400/40 text-center shrink-0">
           <p class="text-[10px] text-amber-300 font-bold">COMBO</p>
-          <p class="mono-nums text-sm font-black text-white">🔥 5x</p>
+          <p class="mono-nums text-sm font-black text-white">5x</p>
         </div>
       </div>`
   },
   {
-    icon: "🌕",
+    icon: "moon",
     shortTab: "Themes & App",
-    kicker: "06 • Celestial Themes & App Installation",
+    kicker: "06 · Celestial Themes & App Installation",
     title: "Personalized Scenic Sky & Native App Mode",
-    desc: "Choose from 9 celestial backdrops—including Lunar Night Sky with Moon & starlight, Arctic Aurora, and Crimson Eclipse—synced across Workspace and Reels.",
+    desc: "Choose from 9 scenic backdrops, including Lunar Night Sky with Moon & starlight, Silver Arctic Aurora, and Volcano Obsidian Gold, synced across Workspace and Reels.",
     bullets: [
-      ["🌕 9 Scenic Themes", "Moon sky, Eclipse, Nebula & more"],
-      ["📲 Install as App", "Android, iOS & Desktop PWA"],
-      ["☁️ Cloud + Local ID", "Sync progress across sessions"]
+      ["9 Scenic Themes", "Moon sky, Eclipse, Nebula & more"],
+      ["Install as App", "Android, iOS & Desktop PWA"],
+      ["Cloud + Local ID", "Sync progress across sessions"]
     ],
     visualHtml: `
       <div class="flex flex-wrap items-center justify-between gap-2">
-        <span class="px-2.5 py-1.5 rounded-xl bg-amber-500/15 border border-amber-400/30 text-[11px] font-bold text-amber-200">🌅 Sunset Ridge</span>
-        <span class="px-2.5 py-1.5 rounded-xl bg-indigo-500/20 border border-indigo-400/40 text-[11px] font-bold text-indigo-200">🌕 Lunar Night Sky</span>
-        <span class="px-2.5 py-1.5 rounded-xl bg-rose-500/15 border border-rose-400/30 text-[11px] font-bold text-rose-200">🌑 Crimson Eclipse</span>
-        <span class="px-2.5 py-1.5 rounded-xl bg-sky-500/15 border border-sky-400/30 text-[11px] font-bold text-sky-200">❄️ Arctic Aurora</span>
+        <span class="px-2.5 py-1.5 rounded-xl bg-amber-500/15 border border-amber-400/30 text-[11px] font-bold text-amber-200">Sunset Ridge</span>
+        <span class="px-2.5 py-1.5 rounded-xl bg-indigo-500/20 border border-indigo-400/40 text-[11px] font-bold text-indigo-200">Lunar Night Sky</span>
+        <span class="px-2.5 py-1.5 rounded-xl bg-rose-500/15 border border-rose-400/30 text-[11px] font-bold text-rose-200">Crimson Eclipse</span>
+        <span class="px-2.5 py-1.5 rounded-xl bg-slate-400/15 border border-slate-300/35 text-[11px] font-bold text-slate-200">Arctic Aurora</span>
       </div>`
   }
 ];
@@ -2950,7 +3040,7 @@ window.goTourSlide = (idx) => {
 function renderTourSlide() {
   const slide = TOUR_SLIDES[tourIndex];
   byId("tourStepCounter").textContent = `${tourIndex + 1} / ${TOUR_SLIDES.length}`;
-  byId("tourSlideIcon").textContent = slide.icon;
+  byId("tourSlideIcon").innerHTML = svgIco(slide.icon, "w-6 h-6");
   if (byId("tourSlideKicker")) byId("tourSlideKicker").textContent = slide.kicker;
   byId("tourSlideTitle").textContent = slide.title;
   byId("tourSlideDesc").textContent = slide.desc;
@@ -3257,10 +3347,20 @@ function loginSuccess(user) {
 
 listen("logoutBtn", "click", () => {
   if (timerInterval) clearInterval(timerInterval);
+  if (qdRunning) {
+    qdRunning = false;
+    clearInterval(qdTimerId);
+    if (byId("qdStartPauseBtn")) byId("qdStartPauseBtn").textContent = "▶ Start Auto-Drill";
+    if (byId("qdStatusBadge")) byId("qdStatusBadge").textContent = "Ready";
+  }
   stopFocusSoundtrack();
   syncWallpaperCanvasLayer(false);
   localStorage.removeItem("studypunch_current_user");
   currentUser = null;
+  byId("installNudgeBanner")?.classList.add("hidden");
+  byId("settingsModal")?.classList.add("hidden");
+  byId("appInstallModal")?.classList.add("hidden");
+  byId("revisionReasonModal")?.classList.add("hidden");
   zeroDistractionOverlay.classList.add("hidden");
   appScreen.classList.add("hidden");
   document.body.classList.remove("in-app");
@@ -3365,19 +3465,19 @@ function renderDotRecommendations() {
   const grid = byId("dotRecommendationsGrid");
 
   if (!recs.length) {
-    grid.innerHTML = `<div class="col-span-3 p-4 rounded-2xl bg-emerald-950/40 border border-emerald-500/30 text-emerald-300 text-xs font-bold text-center">🏆 All syllabus nodes Fresh &amp; Mastered!</div>`;
+    grid.innerHTML = `<div class="col-span-3 p-4 rounded-2xl bg-emerald-950/40 border border-emerald-500/30 text-emerald-300 text-xs font-bold text-center">All syllabus nodes Fresh &amp; Mastered</div>`;
     return;
   }
 
   grid.innerHTML = recs.map((rec) => {
     let badge = rec.hy
-      ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/20 text-amber-200 border border-amber-400/30">🔥 High-Yield</span>`
+      ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/20 text-amber-200 border border-amber-400/30">High-Yield</span>`
       : `<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-white/10 text-zinc-200">Next Topic</span>`;
 
     if (rec.isRevision) {
-      if (rec.status === "decay") badge = `<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-rose-950 text-rose-300 border border-rose-500/40">🔴 Red Alert (${rec.daysOld}d)</span>`;
-      else if (rec.status === "urgent") badge = `<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-orange-950 text-orange-300 border border-orange-500/40">🟠 Urgent (${rec.daysOld}d)</span>`;
-      else badge = `<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-amber-950 text-amber-300 border border-amber-500/40">🟡 Medium (${rec.daysOld}d)</span>`;
+      if (rec.status === "decay") badge = `<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-rose-950 text-rose-300 border border-rose-500/40 inline-flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-rose-400"></span> Red Alert (${rec.daysOld}d)</span>`;
+      else if (rec.status === "urgent") badge = `<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-orange-950 text-orange-300 border border-orange-500/40 inline-flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-orange-400"></span> Urgent (${rec.daysOld}d)</span>`;
+      else badge = `<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-amber-950 text-amber-300 border border-amber-500/40 inline-flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span> Medium (${rec.daysOld}d)</span>`;
     }
 
     let borderCls = "border-zinc-800";
@@ -3392,11 +3492,11 @@ function renderDotRecommendations() {
       <div class="bg-black/75 rounded-2xl p-4 border ${borderCls} flex flex-col justify-between">
         <div>
           <div class="flex items-center justify-between gap-2 mb-2">
-            <span class="text-xs font-bold theme-gradient-text">${rec.icon} ${rec.branch}</span>
+            <span class="text-xs font-bold theme-gradient-text inline-flex items-center gap-1.5">${svgIco(rec.icon, "w-3.5 h-3.5")} ${rec.branch}</span>
             ${badge}
           </div>
           <p class="text-xs text-zinc-400 line-clamp-1">${rec.chapterName}</p>
-          <p class="text-sm font-bold text-white mt-1">${rec.isRevision ? "🔁" : "🎯"} ${rec.subtopicName}</p>
+          <p class="text-sm font-bold text-white mt-1">${rec.isRevision ? "Revise:" : "Target:"} ${rec.subtopicName}</p>
           ${rec.reason ? `<span class="inline-block mt-1.5 text-[10px] px-2 py-0.5 rounded bg-white/5 text-zinc-300">Tag: ${rec.reason}</span>` : ""}
         </div>
         <div class="grid grid-cols-2 gap-2 mt-4 pt-3 border-t border-zinc-900">
@@ -3468,8 +3568,8 @@ function renderDashboard() {
   byId("statTargetText").textContent = `Target: ${currentUser.targetHours || 6}h/day (${targetPct}%)`;
 
   const { streak, shieldAvailable } = computeUserStreakAndShield(currentUser);
-  byId("statStreakFlame").textContent = `🔥 ${streak}d`;
-  byId("statShieldPill").textContent = `🛡️ ${shieldAvailable}/1`;
+  if (byId("statStreakCount")) byId("statStreakCount").textContent = `${streak}d`;
+  if (byId("statShieldCount")) byId("statShieldCount").textContent = `${shieldAvailable}/1`;
   byId("statTotalSessions").textContent = `${currentUser.sessions.length} sessions`;
   byId("statAllTimeHours").textContent = `${(allTimeSeconds / 3600).toFixed(1)} hrs`;
 
@@ -3479,7 +3579,7 @@ function renderDashboard() {
 
   if (timerInterval) clearInterval(timerInterval);
   if (currentUser.activePunchStart) {
-    byId("punchStatusTag").textContent = "🟢 Live Focus";
+    byId("punchStatusTag").innerHTML = `<span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-emerald-400"></span> Live Focus</span>`;
     zeroDistractionOverlay.classList.remove("hidden");
     syncWallpaperCanvasLayer(true);
     resumeMixerIfNeeded();
@@ -3544,6 +3644,7 @@ async function triggerClockOut() {
   byId("sessionSubjectInput").value = "";
 
   try { if (document.fullscreenElement) document.exitFullscreen?.().catch(() => {}); } catch {}
+  maybeShowFirstClockOutInstallNudge();
   renderDashboard();
   await saveUserToCloud(currentUser);
 }
@@ -3591,12 +3692,12 @@ function renderTimesheetTable() {
   }
   tbody.innerHTML = currentUser.sessions.slice(0, 25).map((s, idx) => `
     <tr class="hover:bg-white/5">
-      <td class="py-2.5 sm:py-3 px-2.5 sm:px-4 font-semibold text-zinc-300 whitespace-nowrap">${s.date}</td>
+      <td class="py-2.5 sm:py-3 px-2.5 sm:px-4 font-semibold text-zinc-300 whitespace-nowrap">${escHtml(s.date)}</td>
       <td class="py-2.5 sm:py-3 px-2.5 sm:px-4 text-white">
-        ${s.subject}
-        ${s.reasonTag ? `<span class="ml-1.5 px-2 py-0.5 rounded text-[10px] bg-white/10 text-amber-200">${s.reasonTag}</span>` : ""}
+        ${escHtml(s.subject)}
+        ${s.reasonTag ? `<span class="ml-1.5 px-2 py-0.5 rounded text-[10px] bg-white/10 text-amber-200">${escHtml(s.reasonTag)}</span>` : ""}
       </td>
-      <td class="py-2.5 sm:py-3 px-2.5 sm:px-4 text-zinc-400 mono-nums text-[10px] hidden sm:table-cell">${s.entryType === "manual" ? "✍️ Manual" : `⏱️ ${s.startTime}`}</td>
+      <td class="py-2.5 sm:py-3 px-2.5 sm:px-4 text-zinc-400 mono-nums text-[10px] hidden sm:table-cell">${s.entryType === "manual" ? "Manual Log" : escHtml(s.startTime)}</td>
       <td class="py-2.5 sm:py-3 px-2.5 sm:px-4 text-right mono-nums font-bold theme-gradient-text whitespace-nowrap">${Math.round((s.durationSeconds || 0) / 60)}m</td>
       <td class="py-2.5 sm:py-3 px-2.5 sm:px-4 text-right"><button onclick="deleteStudySession(${idx})" class="text-rose-400 px-2">✕</button></td>
     </tr>
@@ -3923,10 +4024,10 @@ function renderSyllabusTree(query = "") {
 
           let statusPill = "";
           if (isDone) {
-            if (ret.status === "decay") statusPill = `<span class="px-2 py-0.5 rounded-full text-[9px] font-bold bg-rose-950 text-rose-300">🔴 ${ret.days}d</span>`;
-            else if (ret.status === "urgent") statusPill = `<span class="px-2 py-0.5 rounded-full text-[9px] font-bold bg-orange-950 text-orange-300">🟠 ${ret.days}d</span>`;
-            else if (ret.status === "fading") statusPill = `<span class="px-2 py-0.5 rounded-full text-[9px] font-bold bg-amber-950 text-amber-300">🟡 ${ret.days}d</span>`;
-            else statusPill = `<span class="px-2 py-0.5 rounded-full text-[9px] font-bold bg-emerald-950/80 text-emerald-300">🟢 Fresh</span>`;
+            if (ret.status === "decay") statusPill = `<span class="px-2 py-0.5 rounded-full text-[9px] font-bold bg-rose-950 text-rose-300 inline-flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-rose-400"></span>${ret.days}d</span>`;
+            else if (ret.status === "urgent") statusPill = `<span class="px-2 py-0.5 rounded-full text-[9px] font-bold bg-orange-950 text-orange-300 inline-flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-orange-400"></span>${ret.days}d</span>`;
+            else if (ret.status === "fading") statusPill = `<span class="px-2 py-0.5 rounded-full text-[9px] font-bold bg-amber-950 text-amber-300 inline-flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>${ret.days}d</span>`;
+            else statusPill = `<span class="px-2 py-0.5 rounded-full text-[9px] font-bold bg-emerald-950/80 text-emerald-300 inline-flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>Fresh</span>`;
           }
 
           return `
@@ -3938,7 +4039,7 @@ function renderSyllabusTree(query = "") {
               </label>
               <div class="flex items-center gap-1.5">
                 ${isDone ? `<button type="button" onclick="openRevisionReasonModal('${key}','${safeLabel}')" class="clicky px-2 py-1 rounded-lg text-[10px] font-bold bg-emerald-950/80 text-emerald-300 border border-emerald-500/30">↻ Revised</button>` : ""}
-                <button type="button" onclick="startDotRecommendedClockIn('${safeTitle}')" class="clicky px-2.5 py-1 rounded-lg text-[10px] font-bold bg-white/10 text-zinc-200">⚡ Clock In</button>
+                <button type="button" onclick="startDotRecommendedClockIn('${safeTitle}')" class="clicky px-2.5 py-1 rounded-lg text-[10px] font-bold bg-white/10 text-zinc-200">Clock In</button>
               </div>
             </div>
           `;
@@ -3949,9 +4050,9 @@ function renderSyllabusTree(query = "") {
             <div class="bg-black/75 border ${ch.hy ? "border-amber-500/25" : "border-zinc-800"} rounded-2xl p-3">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <button type="button" onclick="toggleFolderNode('${ch.id}')" class="flex flex-wrap items-center gap-2 text-left font-bold text-xs sm:text-sm text-white flex-1">
-                  <span>${isOpen ? "📂" : "📁"}</span>
+                  <span class="text-zinc-400">${svgIco(isOpen ? "folderOpen" : "folderClosed")}</span>
                   <span>${ch.name}</span>
-                  ${ch.hy ? `<span class="px-1.5 py-0.5 text-[9px] rounded bg-amber-500/20 text-amber-200 font-extrabold">🔥 HY</span>` : ""}
+                  ${ch.hy ? `<span class="px-1.5 py-0.5 text-[9px] rounded bg-amber-500/20 text-amber-200 font-extrabold">HY</span>` : ""}
                   <span class="px-2 py-0.5 text-[10px] rounded-full bg-zinc-900 text-zinc-400">${chDone}/${chTotal}</span>
                 </button>
                 <button type="button" onclick="toggleWholeChapter('${ch.id}', ${!isAllChecked})" class="clicky text-[10px] px-2.5 py-1 rounded-lg bg-zinc-900 text-zinc-300 border border-zinc-800">${isAllChecked ? "Reset" : "✓ Tick"}</button>
@@ -3965,7 +4066,7 @@ function renderSyllabusTree(query = "") {
       const unitPct = unitTotal ? Math.round((unitDone / unitTotal) * 100) : 0;
       const decayStatus = uDecay > 0 ? "decay" : uUrgent > 0 ? "urgent" : uFading > 0 ? "fading" : "fresh";
       axes.push({
-        label: `${subj.icon} ${unit.short}`,
+        label: unit.short,
         pct: unitPct,
         done: unitDone,
         total: unitTotal,
@@ -3980,7 +4081,7 @@ function renderSyllabusTree(query = "") {
         <div class="spider-node my-3">
           <div class="bg-black/60 border border-zinc-800 rounded-2xl p-3.5">
             <button type="button" onclick="toggleFolderNode('${unit.id}')" class="w-full flex items-center justify-between text-left">
-              <span class="font-bold text-sm theme-gradient-text">🕸️ ${unit.unitName}</span>
+              <span class="font-bold text-sm theme-gradient-text">${unit.unitName}</span>
               <span class="mono-nums text-xs font-bold text-emerald-400">${unitDone}/${unitTotal} (${unitPct}%)</span>
             </button>
             ${showUnit ? `<div class="spider-hub mt-3">${chaptersHtml}</div>` : ""}
@@ -3999,7 +4100,7 @@ function renderSyllabusTree(query = "") {
       <div class="luxury-card p-5">
         <button type="button" onclick="toggleFolderNode('${subj.id}')" class="w-full flex items-center justify-between text-left">
           <div class="flex items-center gap-3">
-            <span class="text-2xl">${subj.icon}</span>
+            <span class="w-10 h-10 rounded-xl bg-white/10 border border-white/15 flex items-center justify-center text-zinc-200 shrink-0">${svgIco(subj.icon, "w-5 h-5")}</span>
             <div>
               <h3 class="font-serif-luxury text-lg font-bold text-white">${trackShort} ${subj.subject}</h3>
               <p class="text-xs text-zinc-400">${subjDone}/${subjTotal} mastered</p>
@@ -4020,44 +4121,44 @@ function renderSyllabusTree(query = "") {
   byId("overallSyllabusBar").style.width = `${spider3dOverallPct}%`;
   byId("spider3dOverallTag").textContent = `Web: ${spider3dOverallPct}%`;
 
-  let rankLabel = "Rank: Initiate ⚡";
-  if (spider3dOverallPct >= 90) rankLabel = "Rank: Apex Legend 👑";
-  else if (spider3dOverallPct >= 70) rankLabel = "Rank: Vanguard ⚔️";
-  else if (spider3dOverallPct >= 45) rankLabel = "Rank: Tactician 🎯";
-  else if (spider3dOverallPct >= 20) rankLabel = "Rank: Challenger 🔥";
+  let rankLabel = "Rank: Initiate";
+  if (spider3dOverallPct >= 90) rankLabel = "Rank: Apex Legend";
+  else if (spider3dOverallPct >= 70) rankLabel = "Rank: Vanguard";
+  else if (spider3dOverallPct >= 45) rankLabel = "Rank: Tactician";
+  else if (spider3dOverallPct >= 20) rankLabel = "Rank: Challenger";
   byId("spider3dRankBadge").textContent = rankLabel;
 
   byId("highYieldOverallBadge").textContent = `${hyTotal ? Math.round((hyDone / hyTotal) * 100) : 0}% Mastered`;
   byId("highYieldSubtext").textContent = `${hyDone} / ${hyTotal} high-weightage nodes`;
 
   const buckets = [
-    [freshCount, "emerald", "🟢 0–6d"],
-    [fadingCount, "amber", "🟡 7–16d"],
-    [urgentCount, "orange", "🟠 17–26d"],
-    [decayCount, "rose", "🔴 27+d"]
+    [freshCount, "emerald", "0–6d"],
+    [fadingCount, "amber", "7–16d"],
+    [urgentCount, "orange", "17–26d"],
+    [decayCount, "rose", "27+d"]
   ];
   byId("retentionHealthSummary").innerHTML = buckets.map(([val, color, label]) => `
     <div class="p-1.5 rounded-xl bg-${color}-950/40 border border-${color}-500/30">
       <p class="mono-nums text-xs font-black text-${color}-400">${val}</p>
-      <p class="text-[8px] text-${color}-200 font-bold">${label}</p>
+      <p class="text-[8px] text-${color}-200 font-bold flex items-center justify-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-${color}-400"></span>${label}</p>
     </div>
   `).join("");
 
   byId("subjectSummaryCards").innerHTML = subjStats.map((st) => `
     <div class="p-4 rounded-2xl bg-black/75 border border-zinc-800 flex items-center justify-between">
       <div>
-        <p class="text-xs font-bold text-white">${st.icon} ${st.name}</p>
+        <p class="text-xs font-bold text-white inline-flex items-center gap-1.5">${svgIco(st.icon, "w-3.5 h-3.5")} ${st.name}</p>
         <p class="text-[11px] text-zinc-500 mono-nums">${st.done}/${st.total}</p>
       </div>
       <span class="mono-nums text-lg font-black theme-gradient-text">${st.pct}%</span>
     </div>
   `).join("");
 
-  const statusEmoji = { decay: "🔴", urgent: "🟠", fading: "🟡", fresh: "🟢" };
+  const statusDotClass = { decay: "bg-rose-400", urgent: "bg-orange-400", fading: "bg-amber-400", fresh: "bg-emerald-400" };
   byId("spider3dAxisList").innerHTML = axes.map((ax) => `
     <div>
       <div class="flex justify-between text-[11px] font-semibold mb-1">
-        <span class="text-zinc-200">${statusEmoji[ax.decayStatus] || "🟢"} ${ax.label}</span>
+        <span class="text-zinc-200 inline-flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full ${statusDotClass[ax.decayStatus] || "bg-emerald-400"}"></span> ${ax.label}</span>
         <span class="mono-nums theme-gradient-text font-bold">${ax.pct}%</span>
       </div>
       <div class="w-full bg-zinc-950 h-1.5 rounded-full overflow-hidden border border-zinc-800">
@@ -4067,7 +4168,7 @@ function renderSyllabusTree(query = "") {
   `).join("");
 
   if (syllabusSubjectBarChart) {
-    syllabusSubjectBarChart.data.labels = subjStats.map((s) => `${s.icon} ${s.name}`);
+    syllabusSubjectBarChart.data.labels = subjStats.map((s) => s.name);
     syllabusSubjectBarChart.data.datasets[0].data = subjStats.map((s) => s.pct);
     syllabusSubjectBarChart.update("none");
   } else {
@@ -4147,7 +4248,7 @@ listen("exit3dFullscreenBtn", "click", () => toggle3dFullscreen(false));
 listen("toggleHighYieldGlowBtn", "click", () => {
   highYieldGlowEnabled = !highYieldGlowEnabled;
   localStorage.setItem("studypunch_hy_glow", String(highYieldGlowEnabled));
-  byId("toggleHighYieldGlowBtn").textContent = highYieldGlowEnabled ? "🔥 High-Yield Halo: ON" : "🔥 High-Yield Halo: OFF";
+  byId("toggleHighYieldGlowBtn").textContent = highYieldGlowEnabled ? "High-Yield Halo: ON" : "High-Yield Halo: OFF";
   renderSyllabusTree(byId("syllabusSearchInput").value.trim());
 });
 
@@ -4176,7 +4277,7 @@ function inspectNearestVertex(clientX, clientY) {
     }
   });
   if (closest) {
-    byId("spider3dFocusTitle").textContent = `${closest.label} — ${closest.pct}%`;
+    byId("spider3dFocusTitle").textContent = `${closest.label} · ${closest.pct}%`;
     byId("spider3dFocusSub").textContent = `${closest.done}/${closest.total} • ${closest.decayStatus.toUpperCase()}`;
   }
 }
@@ -4247,7 +4348,7 @@ s3dCanvas.addEventListener("wheel", (e) => {
 
 listen("toggle3dAutoRotateBtn", "click", (e) => {
   autoRotate3d = !autoRotate3d;
-  e.target.textContent = autoRotate3d ? "🔄 Auto-Orbit: ON" : "⏸ Auto-Orbit: OFF";
+  e.target.textContent = autoRotate3d ? "Auto-Orbit: ON" : "Auto-Orbit: OFF";
 });
 listen("reset3dCameraBtn", "click", () => {
   resetting3d = true;
@@ -4470,15 +4571,22 @@ function render3dFrame(now = performance.now()) {
     });
 
     dirs.forEach((d, idx) => {
-      const labelDist = isNarrow ? maxR * 1.36 : maxR + 40;
+      const labelDist = isNarrow ? maxR * 1.46 : maxR * 1.42;
       const lp = projectPoint3D(d.dx * labelDist, 0, d.dz * labelDist, cx, cy, fov);
-      const cleanName = axes[idx].label.replace(/^[^ ]+\s*/, "");
-      const text = isNarrow ? `${cleanName.slice(0, 9)} ${axes[idx].pct}%` : `${axes[idx].label} (${axes[idx].pct}%)`;
+      const radDx = lp.px - origin.px;
+      const radDy = lp.py - origin.py;
+      const radLen = Math.hypot(radDx, radDy) || 1;
+      const pushPad = isNarrow ? 16 : 26;
+      const cleanName = axes[idx].label
+        .replace("Physical ", "Phys ")
+        .replace("Inorganic ", "Inorg ")
+        .replace("Organic ", "Org ");
+      const text = isNarrow ? `${cleanName.slice(0, 10)} ${axes[idx].pct}%` : `${axes[idx].label} (${axes[idx].pct}%)`;
 
       s3dCtx.font = isNarrow ? "bold 8.5px Inter,sans-serif" : "bold 10px Inter,sans-serif";
       const pillW = s3dCtx.measureText(text).width + 10;
-      const lx = Math.max(pillW / 2 + 6, Math.min(w - pillW / 2 - 6, lp.px));
-      const ly = Math.max(52, Math.min(h - 38, lp.py));
+      const lx = Math.max(pillW / 2 + 6, Math.min(w - pillW / 2 - 6, lp.px + (radDx / radLen) * pushPad));
+      const ly = Math.max(54, Math.min(h - 38, lp.py + (radDy / radLen) * (pushPad * 0.72)));
 
       s3dCtx.fillStyle = "rgba(2,3,8,.82)";
       s3dCtx.beginPath();
@@ -4533,12 +4641,12 @@ function renderWeeklySprintBoard() {
       ? dayTasks.map((t) => `
           <div class="p-2.5 rounded-xl bg-zinc-950/90 border ${t.done ? "border-emerald-500/25 opacity-60" : "border-zinc-800"} flex items-start justify-between gap-2">
             <label class="flex items-start gap-2 cursor-pointer flex-1">
-              <input type="checkbox" ${t.done ? "checked" : ""} onchange="toggleSprintTask('${t.id}')" class="mt-0.5 w-3.5 h-3.5 accent-amber-400" />
-              <span class="text-xs ${t.done ? "line-through text-zinc-500" : "text-zinc-200"}">${t.title}</span>
+              <input type="checkbox" ${t.done ? "checked" : ""} onchange="toggleSprintTask('${escHtml(t.id)}')" class="mt-0.5 w-3.5 h-3.5 accent-amber-400" />
+              <span class="text-xs ${t.done ? "line-through text-zinc-500" : "text-zinc-200"}">${escHtml(t.title)}</span>
             </label>
             <div class="flex items-center gap-1">
-              ${!t.done ? `<button type="button" onclick="startDotRecommendedClockIn('${t.title.replace(/'/g, "\\'")}')" class="px-1.5 py-0.5 rounded bg-white/10 text-[10px] font-bold">▶</button>` : ""}
-              <button type="button" onclick="deleteSprintTask('${t.id}')" class="text-zinc-500 hover:text-rose-400 text-xs px-1">✕</button>
+              ${!t.done ? `<button type="button" data-sprint-clock="${escHtml(t.title)}" onclick="startDotRecommendedClockIn(this.dataset.sprintClock)" class="px-1.5 py-0.5 rounded bg-white/10 text-[10px] font-bold">▶</button>` : ""}
+              <button type="button" onclick="deleteSprintTask('${escHtml(t.id)}')" class="text-zinc-500 hover:text-rose-400 text-xs px-1">✕</button>
             </div>
           </div>
         `).join("")
@@ -4589,7 +4697,7 @@ listen("autoFillSprintBtn", "click", async () => {
   if (!queue.length) return alert("All nodes mastered!");
   const existingTitles = new Set(currentUser.weeklySprint.map((t) => t.title));
   queue.slice(0, 7).forEach((item, idx) => {
-    const title = `${item.isRevision ? "🔁 Revise" : "🔥 High-Yield"} ${item.branch}: ${item.subtopicName}`;
+    const title = `${item.isRevision ? "Revise" : "High-Yield"} ${item.branch}: ${item.subtopicName}`;
     if (!existingTitles.has(title)) {
       currentUser.weeklySprint.push({
         id: "sp_" + Date.now() + "_" + idx,
@@ -4613,11 +4721,11 @@ listen("clearDoneSprintBtn", "click", async () => {
 // --- Slide Navigation & Scroll Routing ---
 const viewport = byId("phoneSliderViewport");
 const SLIDE_TITLES = [
-  "Swipe ⇄ • 1/5 Overview & Analytics",
-  "Swipe ⇄ • 2/5 Syllabus & Retention",
-  "Swipe ⇄ • 3/5 3D Mastery Observatory",
-  "Swipe ⇄ • 4/5 Weekly Study Planner",
-  "Swipe ⇄ • 5/5 Timed Question Practice"
+  "Swipe ⇄ · 1/5 Overview & Analytics",
+  "Swipe ⇄ · 2/5 Syllabus & Retention",
+  "Swipe ⇄ · 3/5 3D Subject Mastery",
+  "Swipe ⇄ · 4/5 Weekly Study Planner",
+  "Swipe ⇄ · 5/5 Timed Question Practice"
 ];
 const navButtons = [
   byId("navDashboardBtn"),
@@ -5507,7 +5615,7 @@ function renderQDrillFxLoop(now) {
           qdCtx.font = "900 18px Playfair Display,serif";
           qdCtx.fillStyle = `rgba(254,240,138,${fade})`;
           qdCtx.textAlign = "center";
-          qdCtx.fillText("⚔️ SANTORYU: ONI GIRI!", cx, Math.max(28, cy - ringR - 18 - easeOut * 12));
+          qdCtx.fillText("SANTORYU: ONI GIRI!", cx, Math.max(28, cy - ringR - 18 - easeOut * 12));
           qdCtx.restore();
         } else if (type === "uprise") {
           for (let k = 0; k < 4; k++) {
@@ -5703,7 +5811,7 @@ listen("qdStartPauseBtn", "click", () => {
   if (!qdRunning) {
     qdRunning = true;
     btn.textContent = "⏸ Pause Drill";
-    badge.textContent = "🟢 Drilling";
+    badge.textContent = "Drilling";
     qdTimerId = setInterval(() => {
       qdTotalElapsed++;
       qdRemainingSec--;
@@ -5741,7 +5849,7 @@ listen("qdStopSaveBtn", "click", async () => {
   if (currentUser && qdTotalElapsed >= 10) {
     currentUser.sessions.unshift({
       date: toLocalYMD(new Date()),
-      subject: `🎯 Q-Drill (${qdCount} Qs @ ${qdIntervalSec}s)`,
+      subject: `Q-Drill (${qdCount} Qs @ ${qdIntervalSec}s)`,
       startTime: formatClockInStamp(Date.now() - qdTotalElapsed * 1000, currentStampFormat),
       endTime: formatClockInStamp(Date.now(), currentStampFormat),
       durationSeconds: qdTotalElapsed,
