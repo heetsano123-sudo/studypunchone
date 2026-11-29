@@ -22,6 +22,7 @@
     --muted: #d6a38a;
     --accent: #f97316;
     --accent-alt: #ef4444;
+    --btn-text: #060406;
     --accent-soft: rgba(249, 115, 22, 0.16);
     --glow-1: rgba(249, 115, 22, 0.28);
     --glow-2: rgba(236, 72, 153, 0.18);
@@ -41,6 +42,7 @@
     --muted: #7ab89e;
     --accent: #10b981;
     --accent-alt: #06b6d4;
+    --btn-text: #030a07;
     --accent-soft: rgba(16, 185, 129, 0.16);
     --glow-1: rgba(16, 185, 129, 0.26);
     --glow-2: rgba(163, 230, 53, 0.16);
@@ -55,6 +57,7 @@
     --muted: #93a3c8;
     --accent: #38bdf8;
     --accent-alt: #818cf8;
+    --btn-text: #03050d;
     --accent-soft: rgba(56, 189, 248, 0.16);
     --glow-1: rgba(99, 102, 241, 0.25);
     --glow-2: rgba(56, 189, 248, 0.18);
@@ -69,6 +72,7 @@
     --muted: #c9a75c;
     --accent: #eab308;
     --accent-alt: #f59e0b;
+    --btn-text: #090602;
     --accent-soft: rgba(234, 179, 8, 0.16);
     --glow-1: rgba(250, 204, 21, 0.24);
     --glow-2: rgba(249, 115, 22, 0.16);
@@ -83,6 +87,7 @@
     --muted: #d18e99;
     --accent: #f43f5e;
     --accent-alt: #fb923c;
+    --btn-text: #0a0305;
     --accent-soft: rgba(244, 63, 94, 0.16);
     --glow-1: rgba(244, 63, 94, 0.24);
     --glow-2: rgba(251, 146, 60, 0.15);
@@ -97,6 +102,7 @@
     --muted: #78b3c7;
     --accent: #2dd4bf;
     --accent-alt: #38bdf8;
+    --btn-text: #03090c;
     --accent-soft: rgba(45, 212, 191, 0.16);
     --glow-1: rgba(34, 211, 238, 0.24);
     --glow-2: rgba(56, 189, 248, 0.16);
@@ -111,6 +117,7 @@
     --muted: #b594cf;
     --accent: #c084fc;
     --accent-alt: #f472b6;
+    --btn-text: #08040d;
     --accent-soft: rgba(192, 132, 252, 0.16);
     --glow-1: rgba(192, 132, 252, 0.25);
     --glow-2: rgba(244, 114, 182, 0.16);
@@ -125,6 +132,7 @@
     --muted: #d4aa63;
     --accent: #facc15;
     --accent-alt: #f97316;
+    --btn-text: #0a0502;
     --accent-soft: rgba(250, 204, 21, 0.16);
     --glow-1: rgba(251, 146, 60, 0.26);
     --glow-2: rgba(250, 204, 21, 0.18);
@@ -139,6 +147,7 @@
     --muted: #94a3b8;
     --accent: #e2e8f0;
     --accent-alt: #94a3b8;
+    --btn-text: #070b12;
     --accent-soft: rgba(226, 232, 240, 0.18);
     --glow-1: rgba(226, 232, 240, 0.28);
     --glow-2: rgba(148, 163, 184, 0.20);
@@ -921,7 +930,7 @@
   .f-chip.on {
     background: linear-gradient(135deg, var(--accent), var(--accent-alt));
     border-color: transparent;
-    color: #fff;
+    color: var(--btn-text, #070b12);
   }
   .chap-grid {
     display: grid;
