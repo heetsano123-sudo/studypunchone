@@ -2,8 +2,14 @@
 <html lang="en" data-theme="sunset">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no">
-<title>StudyPunch Question Reels — Rapid Biology Practice</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>StudyPunch Question Reels — 5,368 NEET Biology MCQs</title>
+<meta name="description" content="Swipe vertical NEET Biology question reels across 5,368 Botany and Zoology MCQs with instant +4/-1 scoring, streaks, and diagram zoom." />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="StudyPunch Question Reels — 5,368 NEET Biology MCQs" />
+<meta property="og:description" content="Fast vertical MCQ reels for NEET Botany &amp; Zoology with spaced review, streak combos, and diagram zoom." />
+<meta property="og:image" content="og-preview.png" />
+<meta name="twitter:card" content="summary_large_image" />
 <meta name="theme-color" content="#09090b">
 <style>
   :root,
@@ -784,6 +790,84 @@
     flex-direction: column;
     gap: 14px;
     padding-right: 4px;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.22) transparent;
+  }
+  .sheet-body::-webkit-scrollbar,
+  .reel-body::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  .sheet-body::-webkit-scrollbar-track,
+  .reel-body::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .sheet-body::-webkit-scrollbar-thumb,
+  .reel-body::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.22);
+    border-radius: 999px;
+  }
+  .sheet-body::-webkit-scrollbar-thumb:hover,
+  .reel-body::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.36);
+  }
+
+  /* Aligned Match Column I & II Table */
+  .match-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .match-table {
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: rgba(255, 255, 255, 0.04);
+    border-radius: 14px;
+    overflow: hidden;
+    font-size: 13px;
+    line-height: 1.4;
+  }
+  .match-head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    background: rgba(255, 255, 255, 0.08);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  .match-head > div {
+    padding: 7px 10px;
+  }
+  .match-head > div:first-child {
+    border-right: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  .match-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  }
+  .match-row:last-child { border-bottom: none; }
+  .match-cell {
+    padding: 7px 10px;
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+    word-break: break-word;
+  }
+  .match-cell:first-child {
+    border-right: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  .match-key {
+    font-weight: 800;
+    color: var(--accent);
+    flex-shrink: 0;
+  }
+  .q-outro {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--muted);
   }
   .sec-label {
     font-size: 11px;
@@ -938,6 +1022,10 @@
         <div>
           <div class="sec-label" id="chapListLabel">Chapters</div>
           <div class="chap-grid" id="chapGrid"></div>
+        </div>
+        <div style="display:flex;justify-content:center;gap:14px;padding-top:8px;border-top:1px solid var(--border);font-size:11px;color:var(--muted)">
+          <a href="privacy.html" style="color:inherit;text-decoration:underline">Privacy Policy</a>
+          <a href="terms.html" style="color:inherit;text-decoration:underline">Terms of Service</a>
         </div>
       </div>
     </div>
@@ -1121,14 +1209,29 @@
       const particles = [];
       let fxRunning = false;
 
+      let isResizing = false;
       function resizeCanvas() {
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
         fxCanvas.width = Math.floor(window.innerWidth * dpr);
         fxCanvas.height = Math.floor(window.innerHeight * dpr);
         fxCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
       }
+      function handleViewportResize() {
+        resizeCanvas();
+        if (!deck.length) return;
+        isResizing = true;
+        const h = feedEl.clientHeight || window.innerHeight || 1;
+        feedEl.style.scrollBehavior = "auto";
+        feedEl.scrollTop = activeIdx * h;
+        requestAnimationFrame(function () {
+          const h2 = feedEl.clientHeight || window.innerHeight || 1;
+          feedEl.scrollTop = activeIdx * h2;
+          feedEl.style.scrollBehavior = "";
+          setTimeout(function () { isResizing = false; }, 60);
+        });
+      }
       resizeCanvas();
-      window.addEventListener("resize", resizeCanvas);
+      window.addEventListener("resize", handleViewportResize);
 
       function spawnBurst(x, y, count, palette) {
         const colors = palette || ["#22c55e", "#facc15", "#f97316", "#ec4899", "#38bdf8"];
@@ -1318,6 +1421,122 @@
           .replace(/"/g, "&quot;");
       }
 
+      function renderQuestionBody(rawQ) {
+        const normalized = String(rawQ || "").replace(/\s+/g, " ").trim();
+        const isMatch = /(?:Column\s*-?\s*(?:I|1|A)\b|List\s*-?\s*(?:I|1|A)\b|Match\s+the\s+(?:following|columns|hormone|plant|stages|name|organisms|scientists))/i.test(normalized);
+        if (!isMatch) return '<div class="q-text">' + escHtml(rawQ) + '</div>';
+
+        /* Split header tokens like Column I / Column II or List-I / List-II */
+        let col1Head = "Column I";
+        let col2Head = "Column II";
+        let intro = "";
+        let body = normalized;
+        let outro = "";
+
+        const hdrMatch = body.match(/(Column\s*-?\s*(?:I|1|A)|List\s*-?\s*(?:I|1|A))\s+(Column\s*-?\s*(?:II|2|B)|List\s*-?\s*(?:II|2|B))/i);
+        if (hdrMatch) {
+          col1Head = hdrMatch[1].replace(/\s+/g, " ");
+          col2Head = hdrMatch[2].replace(/\s+/g, " ");
+          intro = body.slice(0, hdrMatch.index).trim();
+          body = body.slice(hdrMatch.index + hdrMatch[0].length).trim();
+        }
+
+        const tailMatch = body.match(/\s*((?:Choose|Select|Find)\s+the\s+correct[^.]*[\s\S]*|Codes\s*:-?[\s\S]*|Options\s*:\s*)$/i);
+        if (tailMatch && tailMatch.index > 20 && !/(?:\b(?:A|B|C|D)\.\s|\((?:a|b|c|d)\))/i.test(tailMatch[1])) {
+          outro = tailMatch[1].trim();
+          body = body.slice(0, tailMatch.index).trim();
+        }
+
+        /* Candidate left-column split regexes ordered by specificity */
+        const leftPatterns = [
+          /(?:^|\s)(\([a-e]\))\s+/g,
+          /(?:^|\s)(\([A-E]\))\s+/g,
+          /(?:^|\s)([A-E]\.)\s+/g,
+          /(?:^|\s)([a-e]\.)\s+/g,
+          /(?:^|\s)(\([1-5]\))\s+/g,
+          /(?:^|\s)([i]{1,3}v?\.?)\s+(?=[A-Z])/g,
+          /(?:^|\s)([A-Da-d])\s+(?=[A-Z])/g
+        ];
+
+        let leftChunks = null;
+        for (let p = 0; p < leftPatterns.length; p++) {
+          const re = leftPatterns[p];
+          const hits = [];
+          let m;
+          while ((m = re.exec(body)) !== null) {
+            hits.push({ key: m[1], keyStart: m.index + m[0].indexOf(m[1]), valStart: m.index + m[0].length });
+          }
+          if (hits.length >= 3 && hits.length <= 6) {
+            leftChunks = [];
+            if (!hdrMatch && hits[0].keyStart > 0) {
+              intro = body.slice(0, hits[0].keyStart).trim();
+            }
+            for (let k = 0; k < hits.length; k++) {
+              const end = k + 1 < hits.length ? hits[k + 1].keyStart : body.length;
+              leftChunks.push({ key: hits[k].key, raw: body.slice(hits[k].valStart, end).trim() });
+            }
+            break;
+          }
+        }
+
+        if (!leftChunks || leftChunks.length < 3) {
+          return '<div class="q-text">' + escHtml(rawQ) + '</div>';
+        }
+
+        /* Inside each left chunk, separate paired right-column marker (i..v / I..V / p..t / 1..5 / a..e) */
+        const rightRe = /(?:^|\s)(\(?[IV]{1,3}\)?\.?|\(?[iv]{1,3}\)?\.?|[p-t]\.|\([a-e]\)|[1-5]\.?|[M-P]\.)\s+([\s\S]+)$/;
+        const rows = [];
+        let matchedRight = 0;
+
+        for (let r = 0; r < leftChunks.length; r++) {
+          const seg = leftChunks[r];
+          /* Find earliest sensible right marker near middle/end of segment */
+          const subRe = /(?:^|\s)(\((?:iv|iii|ii|i|v|IV|III|II|I|V|[a-e])\)|(?:IV|III|II|I|V|iv|iii|ii|i|v|[p-t]|[M-P]|[1-5])\.|(?:iv|iii|ii|i|v|[1-4])(?=\s+[A-Z]))\s+/g;
+          const subHits = [];
+          let sm;
+          while ((sm = subRe.exec(seg.raw)) !== null) {
+            subHits.push({ rk: sm[1], pos: sm.index, valPos: sm.index + sm[0].length });
+          }
+          if (subHits.length >= 1) {
+            const pick = subHits[0];
+            const lText = seg.raw.slice(0, pick.pos).trim();
+            const rRest = seg.raw.slice(pick.valPos).trim();
+            /* If last chunk contains an extra unpaired right item (e.g. iv. and v.) split it onto next row */
+            if (r === leftChunks.length - 1 && subHits.length === 2) {
+              const second = subHits[1];
+              const r1 = seg.raw.slice(pick.valPos, second.pos).trim();
+              const r2 = seg.raw.slice(second.valPos).trim();
+              rows.push({ lk: seg.key, lt: lText, rk: pick.rk, rt: r1 });
+              rows.push({ lk: "", lt: "", rk: second.rk, rt: r2 });
+            } else {
+              rows.push({ lk: seg.key, lt: lText, rk: pick.rk, rt: rRest });
+            }
+            matchedRight++;
+          } else {
+            rows.push({ lk: seg.key, lt: seg.raw, rk: "", rt: "" });
+          }
+        }
+
+        if (matchedRight < 3) {
+          return '<div class="q-text">' + escHtml(rawQ) + '</div>';
+        }
+
+        let html = '<div class="match-wrap">';
+        if (intro) html += '<div class="q-text">' + escHtml(intro) + '</div>';
+        html += '<div class="match-table"><div class="match-head"><div>' + escHtml(col1Head) + '</div><div>' + escHtml(col2Head) + '</div></div>';
+        for (let i = 0; i < rows.length; i++) {
+          const row = rows[i];
+          html += '<div class="match-row">' +
+            '<div class="match-cell">' + (row.lk ? '<span class="match-key">' + escHtml(row.lk) + '</span>' : '') + '<span>' + escHtml(row.lt) + '</span></div>' +
+            '<div class="match-cell">' + (row.rk ? '<span class="match-key">' + escHtml(row.rk) + '</span>' : '') + '<span>' + escHtml(row.rt) + '</span></div>' +
+          '</div>';
+        }
+        html += '</div>';
+        if (outro) html += '<div class="q-outro">' + escHtml(outro) + '</div>';
+        html += '</div>';
+        return html;
+      }
+
       function hydrateSlide(idx) {
         const slide = slideNodes[idx];
         if (!slide || slide.dataset.hydrated === "1") return;
@@ -1394,7 +1613,7 @@
               '</div>' +
               '<div class="reel-body">' +
                 (q.t ? '<div class="topic-line">' + escHtml(q.t) + '</div>' : '') +
-                (q.q !== undefined ? '<div class="q-text">' + escHtml(q.q) + '</div>' : '') +
+                (q.q !== undefined ? renderQuestionBody(q.q) : '') +
                 mediaHtml +
                 optsHtml +
                 verdictHtml +
@@ -1466,7 +1685,12 @@
           return;
         }
         syncWindow();
+        feedEl.style.scrollBehavior = "auto";
         feedEl.scrollTop = 0;
+        requestAnimationFrame(function () {
+          feedEl.scrollTop = 0;
+          feedEl.style.scrollBehavior = "";
+        });
       }
 
       function scrollToReel(targetIdx) {
@@ -1648,9 +1872,10 @@
       /* Track vertical scroll-snap position */
       let scrollRaf = null;
       feedEl.addEventListener("scroll", function () {
-        if (scrollRaf) return;
+        if (isResizing || scrollRaf) return;
         scrollRaf = requestAnimationFrame(function () {
           scrollRaf = null;
+          if (isResizing) return;
           const h = feedEl.clientHeight || window.innerHeight || 1;
           const nextIdx = Math.max(0, Math.min(deck.length - 1, Math.round(feedEl.scrollTop / h)));
           if (nextIdx !== activeIdx) {
@@ -1835,4 +2060,3 @@
   </script>
 </body>
 </html>
-
