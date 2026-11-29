@@ -33,6 +33,9 @@
       --card-bg: linear-gradient(165deg, rgba(24, 12, 20, 0.42), rgba(9, 4, 11, 0.56));
       --card-bg-classic: linear-gradient(165deg, rgba(24, 14, 20, 0.94), rgba(9, 5, 10, 0.98));
       --card-border: rgba(251, 191, 36, 0.30);
+      --text-main: #fff7ed;
+      --text-soft: #fed7aa;
+      --text-muted: #d6a38a;
       --accent-soft: #fef3c7;
       --accent-main: #f59e0b;
       --accent-alt: #fb7185;
@@ -51,6 +54,9 @@
       --card-bg: linear-gradient(165deg, rgba(8, 24, 16, 0.42), rgba(3, 11, 8, 0.56));
       --card-bg-classic: linear-gradient(165deg, rgba(11, 26, 22, 0.94), rgba(5, 13, 10, 0.98));
       --card-border: rgba(52, 211, 153, 0.30);
+      --text-main: #ecfdf5;
+      --text-soft: #a7f3d0;
+      --text-muted: #7ab89e;
       --accent-soft: #ccfbf1;
       --accent-main: #10b981;
       --accent-alt: #bef264;
@@ -68,6 +74,9 @@
       --card-bg: linear-gradient(165deg, rgba(13, 18, 38, 0.40), rgba(5, 8, 18, 0.54));
       --card-bg-classic: linear-gradient(165deg, rgba(14, 19, 38, 0.94), rgba(5, 8, 18, 0.98));
       --card-border: rgba(165, 180, 252, 0.30);
+      --text-main: #eef2ff;
+      --text-soft: #c7d2fe;
+      --text-muted: #93a3c8;
       --accent-soft: #f8fafc;
       --accent-main: #a5b4fc;
       --accent-alt: #38bdf8;
@@ -85,6 +94,9 @@
       --card-bg: linear-gradient(165deg, rgba(16, 14, 12, 0.44), rgba(6, 5, 5, 0.62));
       --card-bg-classic: linear-gradient(165deg, rgba(16, 16, 20, 0.95), rgba(6, 6, 8, 0.98));
       --card-border: rgba(250, 204, 21, 0.36);
+      --text-main: #fde68a;
+      --text-soft: #fef3c7;
+      --text-muted: #c9a75c;
       --accent-soft: #fef3c7;
       --accent-main: #eab308;
       --accent-alt: #f59e0b;
@@ -92,13 +104,6 @@
       --spider-line: rgba(250, 204, 21, 0.48);
       --spider-dot: #fde047;
       --scene-bg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 900' preserveAspectRatio='xMidYMid slice'%3E%3Cdefs%3E%3CradialGradient id='vlg' cx='50%25' cy='68%25' r='46%25'%3E%3Cstop offset='0%25' stop-color='%23facc15' stop-opacity='.42'/%3E%3Cstop offset='38%25' stop-color='%23f97316' stop-opacity='.28'/%3E%3Cstop offset='72%25' stop-color='%23dc2626' stop-opacity='.12'/%3E%3Cstop offset='100%25' stop-color='%23040406' stop-opacity='0'/%3E%3C/radialGradient%3E%3ClinearGradient id='lava' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%23fef9c3'/%3E%3Cstop offset='35%25' stop-color='%23facc15'/%3E%3Cstop offset='75%25' stop-color='%23f97316'/%3E%3Cstop offset='100%25' stop-color='%23ea580c'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='1440' height='900' fill='url(%23vlg)'/%3E%3Cpath d='M0 0h1440v95l-195 52-185-42-220 48-245-38-215 44-190-54L0 135Z' fill='%2309080c'/%3E%3Cpath d='M0 0v900h420l35-190-65-160 45-210-115-165z' fill='%230b0a0e'/%3E%3Cpath d='M1440 0v900h-410l-35-185 62-165-48-205 118-175z' fill='%230b0a0e'/%3E%3Cg fill='none' stroke='%23eab308' stroke-linecap='round'%3E%3Cpath d='M330 220l55 95-35 80 58 105M368 415l-45 90' stroke-width='3' opacity='.65'/%3E%3Cpath d='M1105 235l-48 88 32 78-52 112M1070 420l42 84' stroke-width='3' opacity='.65'/%3E%3Cpath d='M435 120l130 34 85-24M845 135l115 28 72-30' stroke-width='2' opacity='.42'/%3E%3C/g%3E%3Cg fill='%23facc15' stroke='%23fef08a' stroke-width='1.2'%3E%3Cpolygon points='365,645 398,622 422,648 408,678 372,672' opacity='.9'/%3E%3Cpolygon points='425,672 448,655 462,682 436,692' opacity='.85'/%3E%3Cpolygon points='1018,650 1052,625 1076,654 1056,682 1022,675' opacity='.9'/%3E%3Cpolygon points='980,676 1002,658 1018,684 990,694' opacity='.82'/%3E%3C/g%3E%3Cpolygon points='415,820 648,430 792,430 1025,820' fill='%23100d12' stroke='%23f97316' stroke-opacity='.38' stroke-width='1.8'/%3E%3Cellipse cx='720' cy='432' rx='74' ry='18' fill='%23fef08a' opacity='.92'/%3E%3Cellipse cx='720' cy='432' rx='54' ry='11' fill='%23f97316'/%3E%3Cpath d='M690 438c-18 52 12 96-24 148-30 42-22 102-62 194h48c32-84 26-142 52-186 24-42 4-92 14-156z' fill='url(%23lava)' opacity='.95'/%3E%3Cpath d='M746 438c16 58-10 102 22 152 28 44 26 98 58 190h-44c-28-80-28-138-50-182-22-42 0-92-12-160z' fill='url(%23lava)' opacity='.9'/%3E%3Cpath d='M0 900V795Q360 765 720 790T1440 780V900Z' fill='url(%23lava)' opacity='.82'/%3E%3Cpath d='M0 900V835Q260 805 520 842T1020 822T1440 845V900Z' fill='%23070506'/%3E%3Cg fill='%23fde047' opacity='.9'%3E%3Ccircle cx='660' cy='315' r='3.5'/%3E%3Ccircle cx='745' cy='275' r='3'/%3E%3Ccircle cx='705' cy='210' r='2.5'/%3E%3Ccircle cx='780' cy='345' r='3.8' fill='%23fb923c'/%3E%3Ccircle cx='620' cy='365' r='3.2' fill='%23fb923c'/%3E%3Ccircle cx='545' cy='520' r='2.8'/%3E%3Ccircle cx='895' cy='510' r='3'/%3E%3C/g%3E%3C/svg%3E");
-    }
-    [data-theme="obsidian"] body,
-    [data-theme="obsidian"] {
-      color: #fef3c7;
-    }
-    [data-theme="obsidian"] .text-white {
-      color: #fde68a !important;
     }
 
     [data-theme="crimson"] {
@@ -109,6 +114,9 @@
       --card-bg: linear-gradient(165deg, rgba(26, 9, 15, 0.42), rgba(10, 3, 7, 0.56));
       --card-bg-classic: linear-gradient(165deg, rgba(28, 10, 16, 0.94), rgba(12, 4, 8, 0.98));
       --card-border: rgba(251, 113, 133, 0.30);
+      --text-main: #fff1f2;
+      --text-soft: #fecdd3;
+      --text-muted: #d18e99;
       --accent-soft: #ffe4e6;
       --accent-main: #f43f5e;
       --accent-alt: #fb923c;
@@ -126,6 +134,9 @@
       --card-bg: linear-gradient(165deg, rgba(8, 24, 34, 0.42), rgba(3, 10, 16, 0.56));
       --card-bg-classic: linear-gradient(165deg, rgba(9, 24, 33, 0.94), rgba(4, 11, 17, 0.98));
       --card-border: rgba(56, 189, 248, 0.30);
+      --text-main: #ecfeff;
+      --text-soft: #a5f3fc;
+      --text-muted: #78b3c7;
       --accent-soft: #cffafe;
       --accent-main: #22d3ee;
       --accent-alt: #3b82f6;
@@ -143,6 +154,9 @@
       --card-bg: linear-gradient(165deg, rgba(22, 11, 36, 0.42), rgba(10, 5, 19, 0.56));
       --card-bg-classic: linear-gradient(165deg, rgba(23, 12, 36, 0.94), rgba(10, 5, 18, 0.98));
       --card-border: rgba(216, 180, 254, 0.30);
+      --text-main: #faf5ff;
+      --text-soft: #e9d5ff;
+      --text-muted: #b594cf;
       --accent-soft: #fae8ff;
       --accent-main: #c084fc;
       --accent-alt: #e879f9;
@@ -160,6 +174,9 @@
       --card-bg: linear-gradient(165deg, rgba(28, 14, 6, 0.42), rgba(12, 5, 2, 0.56));
       --card-bg-classic: linear-gradient(165deg, rgba(30, 16, 8, 0.94), rgba(13, 7, 3, 0.98));
       --card-border: rgba(251, 146, 60, 0.32);
+      --text-main: #fefce8;
+      --text-soft: #fef08a;
+      --text-muted: #d4aa63;
       --accent-soft: #ffedd5;
       --accent-main: #fb923c;
       --accent-alt: #facc15;
@@ -177,6 +194,9 @@
       --card-bg: linear-gradient(165deg, rgba(28, 35, 48, 0.44), rgba(10, 14, 22, 0.60));
       --card-bg-classic: linear-gradient(165deg, rgba(26, 32, 42, 0.94), rgba(11, 15, 22, 0.98));
       --card-border: rgba(226, 232, 240, 0.40);
+      --text-main: #f8fafc;
+      --text-soft: #cbd5e1;
+      --text-muted: #94a3b8;
       --accent-soft: #f8fafc;
       --accent-main: #f1f5f9;
       --accent-alt: #94a3b8;
@@ -217,10 +237,16 @@
     html, body {
       font-family: 'Inter', system-ui, sans-serif;
       background-color: var(--bg);
-      color: #f4f4f5;
+      color: var(--text-main, #f4f4f5);
       overflow-x: hidden;
       margin: 0;
     }
+    [data-theme] .text-white { color: var(--text-main, #ffffff) !important; }
+    [data-theme] .text-zinc-200,
+    [data-theme] .text-zinc-300 { color: var(--text-soft, #e4e4e7) !important; }
+    [data-theme] .text-zinc-400,
+    [data-theme] .text-zinc-500 { color: var(--text-muted, #a1a1aa) !important; }
+    [data-theme] .sp-inp::placeholder { color: var(--text-muted, #71717a); }
     body.in-app {
       height: 100vh;
       height: 100dvh;
