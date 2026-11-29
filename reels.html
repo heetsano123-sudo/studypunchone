@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>StudyPunch Question Reels — 5,368 NEET Biology MCQs</title>
+<title>StudyPunch Question Reels · 5,368 NEET Biology MCQs</title>
 <meta name="description" content="Swipe vertical NEET Biology question reels across 5,368 Botany and Zoology MCQs with instant +4/-1 scoring, streaks, and diagram zoom." />
 <meta property="og:type" content="website" />
-<meta property="og:title" content="StudyPunch Question Reels — 5,368 NEET Biology MCQs" />
+<meta property="og:title" content="StudyPunch Question Reels · 5,368 NEET Biology MCQs" />
 <meta property="og:description" content="Fast vertical MCQ reels for NEET Botany &amp; Zoology with spaced review, streak combos, and diagram zoom." />
 <meta property="og:image" content="og-preview.png" />
 <meta name="twitter:card" content="summary_large_image" />
@@ -239,7 +239,11 @@
   .pill-btn.filter-pill {
     max-width: 210px;
     overflow: hidden;
+  }
+  #openFilterLabel {
+    overflow: hidden;
     text-overflow: ellipsis;
+    min-width: 0;
   }
 
   .stat-cluster {
@@ -336,7 +340,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: calc(76px + env(safe-area-inset-top)) 12px calc(16px + env(safe-area-inset-bottom));
+    padding: calc(92px + env(safe-area-inset-top)) 12px calc(16px + env(safe-area-inset-bottom));
     position: relative;
     contain: layout style;
   }
@@ -676,7 +680,7 @@
 
   @media (max-width: 520px) {
     .reel-slide {
-      padding: calc(74px + env(safe-area-inset-top)) 8px calc(10px + env(safe-area-inset-bottom));
+      padding: calc(90px + env(safe-area-inset-top)) 8px calc(10px + env(safe-area-inset-bottom));
     }
     .reel-stage {
       flex-direction: column;
@@ -963,13 +967,13 @@
     <div class="top-hud-inner">
       <div class="hud-row">
         <div class="hud-left">
-          <a href="index.html" class="pill-btn" title="Back to StudyPunch">← StudyPunch</a>
-          <button type="button" id="openFilterBtn" class="pill-btn filter-pill">🧬 All Bio</button>
+          <a href="index.html" class="pill-btn" title="Back to StudyPunch"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg> StudyPunch</a>
+          <button type="button" id="openFilterBtn" class="pill-btn filter-pill"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg><span id="openFilterLabel">All Bio</span></button>
         </div>
         <div class="hud-right">
           <div class="stat-cluster">
-            <div class="stat-chip combo-chip" id="comboChip" title="Active Dopamine Streak">🔥 <span id="comboVal">0</span> <span id="multBadge" style="opacity:.85">1x</span></div>
-            <div class="stat-chip" title="Session & Lifetime Score">⚡ <span id="scoreVal">0</span></div>
+            <div class="stat-chip combo-chip" id="comboChip" title="Active Streak"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg> <span id="comboVal">0</span> <span id="multBadge" style="opacity:.85">1x</span></div>
+            <div class="stat-chip" title="Session & Lifetime Score"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg> <span id="scoreVal">0</span></div>
           </div>
         </div>
       </div>
@@ -982,7 +986,7 @@
     </div>
   </header>
 
-  <div class="toast-banner" id="toastBanner">🔥 OVERDRIVE 5x UNLOCKED!</div>
+  <div class="toast-banner" id="toastBanner">OVERDRIVE 5x UNLOCKED</div>
 
   <!-- Vertical Scroll-Snap Feed -->
   <main class="reel-feed" id="reelFeed" aria-label="NEET Biology Question Reels"></main>
@@ -991,36 +995,36 @@
   <div class="modal-backdrop" id="filterModal" role="dialog" aria-modal="true" aria-labelledby="filterModalTitle">
     <div class="sheet">
       <div class="sheet-head">
-        <div class="sheet-title" id="filterModalTitle">🎛️ Subject Deck &amp; Practice Filters</div>
+        <div class="sheet-title" id="filterModalTitle" style="display:flex;align-items:center;gap:8px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg> Subject Deck &amp; Practice Filters</div>
         <button type="button" class="pill-btn" id="closeFilterBtn">Done</button>
       </div>
       <div class="sheet-body">
         <div>
           <div class="sec-label">Subject Deck</div>
           <div class="chip-row" id="subjChips">
-            <button type="button" class="f-chip" data-subj="all">🧬 All Biology (5,368)</button>
-            <button type="button" class="f-chip" data-subj="0">🌿 Botany (2,560)</button>
-            <button type="button" class="f-chip" data-subj="1">🦴 Zoology (2,808)</button>
+            <button type="button" class="f-chip" data-subj="all">All Biology (5,368)</button>
+            <button type="button" class="f-chip" data-subj="0">Botany (2,560)</button>
+            <button type="button" class="f-chip" data-subj="1">Zoology (2,808)</button>
           </div>
         </div>
 
         <div>
           <div class="sec-label">Feed Mode</div>
           <div class="chip-row" id="modeChips">
-            <button type="button" class="f-chip" data-mode="shuffle">⚡ Smart Mix</button>
-            <button type="button" class="f-chip" data-mode="order">📖 Chapter Order</button>
-            <button type="button" class="f-chip" data-mode="pyq">🎯 Past Year (PYQ)</button>
-            <button type="button" class="f-chip" data-mode="wrong">🩹 Review Mistakes</button>
-            <button type="button" class="f-chip" data-mode="saved">🔖 Bookmarked</button>
+            <button type="button" class="f-chip" data-mode="shuffle">Smart Mix</button>
+            <button type="button" class="f-chip" data-mode="order">Chapter Order</button>
+            <button type="button" class="f-chip" data-mode="pyq">Past Year (PYQ)</button>
+            <button type="button" class="f-chip" data-mode="wrong">Review Mistakes</button>
+            <button type="button" class="f-chip" data-mode="saved">Bookmarked</button>
           </div>
         </div>
 
         <div>
           <div class="sec-label">Jump / Utility</div>
           <div class="chip-row">
-            <button type="button" class="f-chip" id="reshuffleBtn">🎲 Reshuffle Mix</button>
-            <button type="button" class="f-chip" id="jumpNextUnsolvedBtn">⏭️ Next Unsolved</button>
-            <button type="button" class="f-chip" id="resetStatsBtn" style="color:#fda4af">↺ Reset Reels Progress</button>
+            <button type="button" class="f-chip" id="reshuffleBtn">Reshuffle Mix</button>
+            <button type="button" class="f-chip" id="jumpNextUnsolvedBtn">Next Unsolved</button>
+            <button type="button" class="f-chip" id="resetStatsBtn" style="color:#fda4af">Reset Reels Progress</button>
           </div>
         </div>
 
@@ -1040,7 +1044,7 @@
   <div class="modal-backdrop" id="imgModal" role="dialog" aria-modal="true" aria-label="Diagram zoom">
     <div class="sheet" style="max-width:680px;align-items:center">
       <div class="sheet-head" style="width:100%">
-        <div class="sheet-title">🔬 Diagram Zoom</div>
+        <div class="sheet-title">Diagram Zoom</div>
         <button type="button" class="pill-btn" id="closeImgBtn">Close</button>
       </div>
       <img id="lightboxImg" class="lightbox-img" alt="Zoomed NEET Biology Figure">
@@ -1379,22 +1383,24 @@
         document.getElementById("xpFill").style.width = pct + "%";
 
         /* Active Filter label */
-        let label = "🧬 All Bio";
+        let label = "All Bio";
         if (state.chap !== "all") {
           const parts = state.chap.split(":");
           const cs = Number(parts[0]);
           const cc = Number(parts[1]);
           const cname = (RAW.chapters[cs] && RAW.chapters[cs][cc]) || "Chapter";
-          label = (cs === 0 ? "🌿 " : "🦴 ") + cname;
+          label = cname;
         } else if (state.subj === "0") {
-          label = "🌿 Botany";
+          label = "Botany";
         } else if (state.subj === "1") {
-          label = "🦴 Zoology";
+          label = "Zoology";
         }
         if (state.mode === "pyq") label += " · PYQ";
         else if (state.mode === "wrong") label += " · Retry";
         else if (state.mode === "saved") label += " · Saved";
-        document.getElementById("openFilterBtn").textContent = label + " (" + deck.length + ")";
+        const filterLabelEl = document.getElementById("openFilterLabel");
+        if (filterLabelEl) filterLabelEl.textContent = label + " (" + deck.length + ")";
+        else document.getElementById("openFilterBtn").textContent = label + " (" + deck.length + ")";
       }
 
       function buildDeck() {
@@ -1542,6 +1548,16 @@
         return html;
       }
 
+      const RAIL_SVGS = {
+        bookmark: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>',
+        bookmarkOn: '<svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>',
+        volOn: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>',
+        volOff: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>',
+        zap: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>',
+        up: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>',
+        down: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>'
+      };
+
       function hydrateSlide(idx) {
         const slide = slideNodes[idx];
         if (!slide || slide.dataset.hydrated === "1") return;
@@ -1609,10 +1625,10 @@
             '<article class="reel-card' + (q.golden ? " golden-drop" : "") + '">' +
               '<div class="reel-meta">' +
                 '<div class="meta-badges">' +
-                  '<span class="tag ' + subjCls + '">' + (q.s === 0 ? "🌿 " : "🦴 ") + escHtml(subjName) + '</span>' +
+                  '<span class="tag ' + subjCls + '">' + escHtml(subjName) + '</span>' +
                   '<span class="tag" title="' + escHtml(chapName) + '">' + escHtml(chapName) + '</span>' +
                   '<span class="tag' + (q.e === 2 ? " pyq" : "") + '">' + exShort + '</span>' +
-                  (q.golden ? '<span class="tag gold">⚡ 2x DOPAMINE</span>' : '') +
+                  (q.golden ? '<span class="tag gold">2x BONUS</span>' : '') +
                 '</div>' +
                 '<span class="reel-num">#' + (idx + 1) + ' / ' + deck.length + '</span>' +
               '</div>' +
@@ -1629,11 +1645,11 @@
               '</div>' +
             '</article>' +
             '<aside class="reel-rail" aria-label="Reel Actions">' +
-              '<div class="rail-item"><button type="button" class="rail-btn' + (isSaved ? " on" : "") + '" data-save-reel="1" title="Save Reel">' + (isSaved ? "🔖" : "📑") + '</button><span class="rail-label">' + (isSaved ? "Saved" : "Save") + '</span></div>' +
-              '<div class="rail-item"><button type="button" class="rail-btn' + (state.sound ? " on" : "") + '" data-toggle-sound="1" title="Toggle SFX">' + (state.sound ? "🔊" : "🔇") + '</button><span class="rail-label">' + (state.sound ? "SFX On" : "Muted") + '</span></div>' +
-              '<div class="rail-item"><button type="button" class="rail-btn' + (state.autoNext ? " on" : "") + '" data-toggle-auto="1" title="Auto-Scroll on Right Answer">⚡</button><span class="rail-label">Auto</span></div>' +
-              '<div class="rail-item"><button type="button" class="rail-btn" data-prev-reel="1" title="Previous Reel">↑</button><span class="rail-label">Prev</span></div>' +
-              '<div class="rail-item"><button type="button" class="rail-btn" data-next-reel="1" title="Next Reel">↓</button><span class="rail-label">Next</span></div>' +
+              '<div class="rail-item"><button type="button" class="rail-btn' + (isSaved ? " on" : "") + '" data-save-reel="1" title="Save Reel">' + (isSaved ? RAIL_SVGS.bookmarkOn : RAIL_SVGS.bookmark) + '</button><span class="rail-label">' + (isSaved ? "Saved" : "Save") + '</span></div>' +
+              '<div class="rail-item"><button type="button" class="rail-btn' + (state.sound ? " on" : "") + '" data-toggle-sound="1" title="Toggle SFX">' + (state.sound ? RAIL_SVGS.volOn : RAIL_SVGS.volOff) + '</button><span class="rail-label">' + (state.sound ? "SFX On" : "Muted") + '</span></div>' +
+              '<div class="rail-item"><button type="button" class="rail-btn' + (state.autoNext ? " on" : "") + '" data-toggle-auto="1" title="Auto-Scroll on Right Answer">' + RAIL_SVGS.zap + '</button><span class="rail-label">Auto</span></div>' +
+              '<div class="rail-item"><button type="button" class="rail-btn" data-prev-reel="1" title="Previous Reel">' + RAIL_SVGS.up + '</button><span class="rail-label">Prev</span></div>' +
+              '<div class="rail-item"><button type="button" class="rail-btn" data-next-reel="1" title="Next Reel">' + RAIL_SVGS.down + '</button><span class="rail-label">Next</span></div>' +
             '</aside>' +
           '</div>';
       }
@@ -1672,9 +1688,9 @@
         if (!deck.length) {
           feedEl.innerHTML =
             '<section class="reel-slide"><div class="empty-state">' +
-              '<div style="font-size:36px">🧬</div>' +
+              '<div style="opacity:.85"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></div>' +
               '<div style="font-size:17px;font-weight:800">No questions match this filter yet</div>' +
-              '<div style="font-size:13px;color:var(--muted)">Try switching back to Dopamine Mix or bookmark/miss some questions first.</div>' +
+              '<div style="font-size:13px;color:var(--muted)">Try switching back to Smart Mix or bookmark/miss some questions first.</div>' +
               '<button type="button" class="f-chip on" id="resetEmptyFilterBtn">Reset to All Biology</button>' +
             '</div></section>';
           const resetBtn = document.getElementById("resetEmptyFilterBtn");
@@ -1716,7 +1732,7 @@
           const sBtn = slide.querySelector("[data-toggle-sound]");
           if (sBtn) {
             sBtn.classList.toggle("on", state.sound);
-            sBtn.textContent = state.sound ? "🔊" : "🔇";
+            sBtn.innerHTML = state.sound ? RAIL_SVGS.volOn : RAIL_SVGS.volOff;
             if (sBtn.nextElementSibling) sBtn.nextElementSibling.textContent = state.sound ? "SFX On" : "Muted";
           }
           const aBtn = slide.querySelector("[data-toggle-auto]");
@@ -1753,20 +1769,20 @@
           /* Visual & Audio Dopamine Celebration */
           const burstSize = q.golden ? 44 : state.streak >= 5 ? 36 : 22;
           spawnBurst(burstX, burstY, burstSize);
-          floatPopup(burstX, burstY - 12, "+4 · +" + xpGain + " XP" + (q.golden ? " ⚡2x" : ""), q.golden ? "#fde047" : "#4ade80");
+          floatPopup(burstX, burstY - 12, "+4 · +" + xpGain + " XP" + (q.golden ? " · 2x" : ""), q.golden ? "#fde047" : "#4ade80");
 
           if (state.streak === 3) {
             ReelAudio.playMilestone();
-            showToast("🔥 2x FLOW STATE UNLOCKED!");
+            showToast("2x FLOW STATE UNLOCKED");
           } else if (state.streak === 5) {
             ReelAudio.playMilestone();
-            showToast("⚡ 3x DOPAMINE SURGE!");
+            showToast("3x STREAK SURGE");
           } else if (state.streak === 10) {
             ReelAudio.playMilestone();
-            showToast("👑 5x OVERDRIVE FEVER MODE!");
+            showToast("5x OVERDRIVE FEVER MODE");
           } else if (state.streak > 10 && state.streak % 10 === 0) {
             ReelAudio.playMilestone();
-            showToast("💎 " + state.streak + " IN A ROW! UNSTOPPABLE");
+            showToast(state.streak + " IN A ROW · UNSTOPPABLE");
           } else {
             ReelAudio.playRight(state.streak, q.golden);
           }
@@ -1859,7 +1875,7 @@
           state.autoNext = !state.autoNext;
           saveState();
           refreshHydratedRailControls();
-          showToast(state.autoNext ? "⚡ Auto-Next ON" : "⏸ Manual Swipe Mode");
+          showToast(state.autoNext ? "Auto-Next ON" : "Manual Swipe Mode");
           return;
         }
 
@@ -1960,7 +1976,7 @@
             const total = chapCounts[k] || 0;
             const done = chapSolved[k] || 0;
             html += '<button type="button" class="chap-btn' + (state.chap === k ? " on" : "") + '" data-chap="' + k + '">' +
-              '<span class="chap-name">' + (s === 0 ? "🌿 " : "🦴 ") + escHtml(chaps[c]) + '</span>' +
+              '<span class="chap-name">' + escHtml(chaps[c]) + '</span>' +
               '<span class="chap-sub">' + done + '/' + total + ' solved</span></button>';
           }
         }
@@ -2023,7 +2039,7 @@
         renderFilterSheet();
         buildDeck();
         document.getElementById("filterModal").classList.remove("open");
-        showToast("🎲 Fresh Dopamine Mix Ready!");
+        showToast("Fresh Question Mix Ready");
       });
 
       document.getElementById("jumpNextUnsolvedBtn").addEventListener("click", function () {
@@ -2040,7 +2056,7 @@
             return;
           }
         }
-        showToast("🏆 Every question in this deck is solved!");
+        showToast("Every question in this deck is solved.");
       });
 
       document.getElementById("resetStatsBtn").addEventListener("click", function () {
