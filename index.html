@@ -803,15 +803,31 @@
         </div>
       </div>
 
+      <div class="flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 text-[11px] font-semibold text-zinc-300 mb-3.5 px-3 py-1.5 rounded-xl bg-white/[0.04] border border-white/10">
+        <span class="inline-flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full" style="background:var(--accent-main)"></span>100% Free</span>
+        <span aria-hidden="true" class="text-zinc-500">·</span>
+        <span>NCERT-Aligned</span>
+        <span aria-hidden="true" class="text-zinc-500">·</span>
+        <span>5,368 Bio MCQs</span>
+        <span aria-hidden="true" class="text-zinc-500">·</span>
+        <span>No Ads</span>
+      </div>
+
       <div class="flex items-center justify-between bg-black/70 px-3.5 py-2 rounded-xl mb-3 border border-zinc-800">
         <span id="authSetupSummary" class="text-[11px] font-bold text-zinc-200 truncate">NEET 2027 · Sunset · Aurora</span>
         <button type="button" onclick="openStartupSetup()" class="clicky text-[10px] font-extrabold uppercase tracking-wider theme-gradient-text shrink-0 ml-2">Customize</button>
       </div>
 
-      <a href="reels.html" aria-label="Try NEET Biology Question Reels" class="clicky w-full flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl mb-4 bg-gradient-to-r from-orange-500/20 via-rose-500/15 to-pink-500/20 border border-orange-400/35 text-xs font-bold text-orange-100 hover:border-orange-300/60">
-        <span class="flex items-center gap-2 min-w-0"><svg class="w-4 h-4 shrink-0 text-amber-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><polygon points="10 8 16 12 10 16 10 8"/></svg><span class="truncate">Try Question Reels · 5,368 NEET MCQs</span></span>
-        <span class="shrink-0 text-[10px] uppercase tracking-wider font-extrabold text-amber-300">Open →</span>
-      </a>
+      <div class="grid grid-cols-1 gap-2 mb-4">
+        <button id="guestPreviewBtn" type="button" class="clicky w-full flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl theme-btn-soft text-xs font-bold">
+          <span class="flex items-center gap-2 min-w-0"><svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg><span class="truncate">Try Workspace · Timer &amp; Planner</span></span>
+          <span class="shrink-0 text-[10px] uppercase tracking-wider font-extrabold">Preview →</span>
+        </button>
+        <a href="reels.html" aria-label="Try NEET Biology Question Reels" class="clicky w-full flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-gradient-to-r from-orange-500/20 via-rose-500/15 to-pink-500/20 border border-orange-400/35 text-xs font-bold text-orange-100 hover:border-orange-300/60">
+          <span class="flex items-center gap-2 min-w-0"><svg class="w-4 h-4 shrink-0 text-amber-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><polygon points="10 8 16 12 10 16 10 8"/></svg><span class="truncate">Try Question Reels · 5,368 NEET MCQs</span></span>
+          <span class="shrink-0 text-[10px] uppercase tracking-wider font-extrabold text-amber-300">Open →</span>
+        </a>
+      </div>
 
       <button id="googleLoginBtn" type="button" class="clicky w-full flex items-center justify-center gap-3 bg-zinc-100 hover:bg-white text-zinc-950 font-bold py-3 px-4 rounded-xl mb-4 text-sm">
         <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" class="w-5 h-5" alt="G" />
@@ -924,6 +940,17 @@
         </div>
       </div>
     </header>
+
+    <!-- Guest Preview Banner -->
+    <div id="guestPreviewBanner" class="hidden shrink-0 border-b border-white/10 bg-black/75 backdrop-blur-md px-3 sm:px-6 py-2">
+      <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+        <p class="text-[11px] sm:text-xs font-semibold text-zinc-200 flex flex-wrap items-center gap-2">
+          <span class="px-2 py-0.5 rounded-full text-[9px] font-extrabold uppercase tracking-wider theme-btn-soft">Guest Preview</span>
+          <span>Exploring with sample demo data. Create a free Student ID or sign in with Google to save progress.</span>
+        </p>
+        <button id="guestSignUpCtaBtn" type="button" class="clicky px-3 py-1 rounded-lg text-[11px] font-extrabold theme-btn-primary shrink-0">Save Progress · Sign In →</button>
+      </div>
+    </div>
 
     <!-- 5-Screen Horizontal Viewport -->
     <div id="phoneSliderViewport" class="phone-slider-viewport flex-1 min-h-0">
@@ -2223,6 +2250,7 @@ function getLocalUsersMap() {
 }
 
 function saveLocalUser(user) {
+  if (!user || user.isGuest) return;
   const usersMap = getLocalUsersMap();
   usersMap[user.id] = user;
   localStorage.setItem("studypunch_users_map", JSON.stringify(usersMap));
@@ -2230,7 +2258,7 @@ function saveLocalUser(user) {
 }
 
 async function fetchUserFromCloud(userId) {
-  if (!db || !navigator.onLine) return null;
+  if (!userId || userId === "guest_preview" || !db || !navigator.onLine) return null;
   try {
     const snap = await withTimeout(fbGetDoc(fbDoc(db, "students", userId)));
     setCloudStatus(true);
@@ -2242,6 +2270,7 @@ async function fetchUserFromCloud(userId) {
 }
 
 async function saveUserToCloud(user) {
+  if (!user || user.isGuest) return false;
   user.lastSeenAt = Date.now();
   saveLocalUser(user);
   if (!db || !navigator.onLine) return false;
@@ -2498,7 +2527,7 @@ function isStandaloneAppMode() {
 }
 
 function maybeShowFirstClockOutInstallNudge() {
-  if (!installNudgeBanner || isStandaloneAppMode()) return false;
+  if (!installNudgeBanner || isStandaloneAppMode() || currentUser?.isGuest) return false;
   if (localStorage.getItem(INSTALL_NUDGE_KEY) === "1" || currentUser?.installNudgeShown) return false;
   localStorage.setItem(INSTALL_NUDGE_KEY, "1");
   if (currentUser) currentUser.installNudgeShown = true;
@@ -3338,12 +3367,81 @@ function computeTopLeak() {
   return sorted.length ? `${sorted[0][0]} (${sorted[0][1]}x)` : "Balanced";
 }
 
+function buildGuestDemoUser() {
+  const now = Date.now();
+  const syllabus = getActiveSyllabus();
+  const checked = {};
+  const checkedAt = {};
+  const reasons = {};
+  const sampleAges = [1, 9, 19, 28, 3, 14];
+  const sampleTags = ["", "Formula Slip", "Concept Gap", "Forgot NCERT Line", "", "Concept Gap"];
+  let idxPick = 0;
+
+  syllabus.forEach((subj) => {
+    const firstCh = subj.units?.[0]?.chapters?.[0];
+    if (!firstCh) return;
+    firstCh.subtopics.slice(0, 2).forEach((_, subIdx) => {
+      const key = `${firstCh.id}_${subIdx}`;
+      checked[key] = true;
+      checkedAt[key] = now - sampleAges[idxPick % sampleAges.length] * DAY_MS;
+      const tag = sampleTags[idxPick % sampleTags.length];
+      if (tag) reasons[key] = tag;
+      idxPick++;
+    });
+  });
+
+  const subjNames = syllabus.map((s) => s.subject);
+  const demoSessions = [0, 1, 2, 3, 4].map((offset, i) => ({
+    date: toLocalYMD(new Date(now - offset * DAY_MS)),
+    subject: `${subjNames[i % subjNames.length]}: NCERT Core Practice`,
+    durationSeconds: [5400, 7200, 6300, 8100, 4800][i],
+    entryType: i === 0 ? "live" : "manual",
+    reasonTag: i === 2 ? "Formula Slip" : "",
+    timestamp: now - offset * DAY_MS
+  }));
+
+  const dayNames = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+  const todayDay = dayNames[new Date().getDay()];
+  const tomorrowDay = dayNames[(new Date().getDay() + 1) % 7];
+
+  return {
+    id: "guest_preview",
+    name: "Guest Preview",
+    isGuest: true,
+    targetHours: 6,
+    examTrack: activeExamTrack,
+    webTheme: activeWebTheme,
+    themeStyle: activeThemeStyle,
+    focusWallpaper: currentFocusWallpaper,
+    stampFormat: currentStampFormat,
+    sessions: demoSessions,
+    syllabusChecked: checked,
+    syllabusCheckedAt: checkedAt,
+    syllabusReason: reasons,
+    weeklySprint: [
+      { id: "gp1", day: todayDay, title: `${subjNames[0]}: Timed PYQ Drill (45 mins)`, done: false },
+      { id: "gp2", day: todayDay, title: `${subjNames[1]}: Mechanism & Formula Review`, done: true },
+      { id: "gp3", day: tomorrowDay, title: `${subjNames[2] || subjNames[0]}: Active Recall Revision`, done: false }
+    ],
+    activePunchStart: null,
+    activeSubject: "",
+    createdAt: new Date().toISOString()
+  };
+}
+
+listen("guestPreviewBtn", "click", () => {
+  clearAlert();
+  loginSuccess(buildGuestDemoUser());
+});
+
 function loginSuccess(user) {
   currentUser = user;
   if (!Array.isArray(user.sessions)) user.sessions = [];
   ensureRetentionFields(user);
 
-  if (startupCustomized) {
+  if (user.isGuest) {
+    startupCustomized = false;
+  } else if (startupCustomized) {
     user.examTrack = activeExamTrack;
     user.webTheme = activeWebTheme;
     user.themeStyle = activeThemeStyle;
@@ -3369,6 +3467,9 @@ function loginSuccess(user) {
   }
   if (user.stampFormat) window.setStampFormat(user.stampFormat, true);
 
+  byId("guestPreviewBanner")?.classList.toggle("hidden", !user.isGuest);
+  if (byId("logoutBtn")) byId("logoutBtn").textContent = user.isGuest ? "Exit Preview" : "Exit";
+
   authScreen.classList.add("hidden");
   document.body.classList.add("in-app");
   appScreen.classList.remove("hidden");
@@ -3378,10 +3479,10 @@ function loginSuccess(user) {
   renderSyllabusTree();
   renderWeeklySprintBoard();
   slideToScreen(0);
-  maybeLaunchTour();
+  if (!user.isGuest) maybeLaunchTour();
 }
 
-listen("logoutBtn", "click", () => {
+function exitAppSession(openCreateTab = false) {
   if (timerInterval) clearInterval(timerInterval);
   if (qdRunning) {
     qdRunning = false;
@@ -3393,6 +3494,8 @@ listen("logoutBtn", "click", () => {
   syncWallpaperCanvasLayer(false);
   localStorage.removeItem("studypunch_current_user");
   currentUser = null;
+  byId("guestPreviewBanner")?.classList.add("hidden");
+  if (byId("logoutBtn")) byId("logoutBtn").textContent = "Exit";
   byId("installNudgeBanner")?.classList.add("hidden");
   byId("settingsModal")?.classList.add("hidden");
   byId("appInstallModal")?.classList.add("hidden");
@@ -3401,7 +3504,14 @@ listen("logoutBtn", "click", () => {
   appScreen.classList.add("hidden");
   document.body.classList.remove("in-app");
   authScreen.classList.remove("hidden");
-});
+  if (openCreateTab) {
+    byId("tabCreateId")?.click();
+    byId("regFullName")?.focus();
+  }
+}
+
+listen("logoutBtn", "click", () => exitAppSession(false));
+listen("guestSignUpCtaBtn", "click", () => exitAppSession(true));
 
 const formatHMS = (sec) =>
   [Math.floor(sec / 3600), Math.floor((sec % 3600) / 60), Math.floor(sec % 60)]
@@ -3587,7 +3697,7 @@ listen("dotRefreshBtn", "click", renderDotRecommendations);
 // --- Dashboard Render & Focus Timer ---
 function renderDashboard() {
   if (!currentUser) return;
-  byId("welcomeUserText").textContent = `${currentUser.name} (@${currentUser.id})`;
+  byId("welcomeUserText").textContent = currentUser.isGuest ? "Guest Preview · Demo Mode" : `${currentUser.name} (@${currentUser.id})`;
 
   const todayStr = toLocalYMD(new Date());
   let todaySeconds = 0;
