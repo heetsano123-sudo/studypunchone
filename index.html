@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="sunset">
+<html lang="en" data-theme="arctic">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -15,7 +15,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="StudyPunch" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%2309090b' stroke='%23d4af37' stroke-width='4'/%3E%3Ccircle cx='50' cy='52' r='31' fill='none' stroke='%23d4af37' stroke-width='3.5' stroke-dasharray='165 30'/%3E%3Cpath d='M54 33L39 54H51L46 73L63 50H51Z' fill='%23f59e0b'/%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23fef3c7'/%3E%3Cstop offset='50%25' stop-color='%23f59e0b'/%3E%3Cstop offset='100%25' stop-color='%23b45309'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='24' fill='%2307060a' stroke='url(%23g)' stroke-width='3.5'/%3E%3Cpath d='M43 12h14l2 6H41zM69 20l6 5-3 4-6-5zM31 20l-6 5 3 4 6-5z' fill='url(%23g)'/%3E%3Ccircle cx='50' cy='54' r='34' fill='%230d0b12' stroke='url(%23g)' stroke-width='3.5'/%3E%3Ccircle cx='50' cy='54' r='27' fill='none' stroke='%23fde68a' stroke-opacity='.28' stroke-width='1.5' stroke-dasharray='3 5'/%3E%3Cpath d='M56 27L36 55h13l-5 24 21-29H52z' fill='url(%23g)'/%3E%3Cpath d='M56 27L36 55h13l-5 24z' fill='%23fffbeb' fill-opacity='.32'/%3E%3Cpath d='M73 28l1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5 4-1.5z' fill='%23fef3c7'/%3E%3C/svg%3E" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -23,8 +23,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@600;800&family=Playfair+Display:ital,wght@0,700;0,800;1,700&display=swap" rel="stylesheet" />
 
   <style>
-    /* 9 curated dark palettes with toggleable Classic (minimal) vs Scenic (true-to-name structures) */
-    :root,
+    /* 10 curated dark palettes with toggleable Classic (minimal) vs Scenic (true-to-name structures) */
     [data-theme="sunset"] {
       --bg: #08040a;
       --glow-1: rgba(249, 115, 22, 0.28);
@@ -186,6 +185,7 @@
       --scene-bg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 900' preserveAspectRatio='xMidYMid slice'%3E%3Cdefs%3E%3CradialGradient id='sol' cx='36%25' cy='32%25' r='44%25'%3E%3Cstop offset='0%25' stop-color='%23fef9c3' stop-opacity='.9'/%3E%3Cstop offset='26%25' stop-color='%23f59e0b' stop-opacity='.52'/%3E%3Cstop offset='60%25' stop-color='%23dc2626' stop-opacity='.18'/%3E%3Cstop offset='100%25' stop-color='%230a0401' stop-opacity='0'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='1440' height='900' fill='url(%23sol)'/%3E%3Cg transform='rotate(-14 520 285)' fill='none' stroke='%23fdba74'%3E%3Cellipse cx='520' cy='285' rx='118' ry='40' stroke-width='1.3' opacity='.42'/%3E%3Cellipse cx='520' cy='285' rx='195' ry='66' stroke-width='1.3' opacity='.38'/%3E%3Cellipse cx='520' cy='285' rx='290' ry='98' stroke-width='1.4' stroke-dasharray='7 6' opacity='.36'/%3E%3Cellipse cx='520' cy='285' rx='405' ry='136' stroke-width='1.5' opacity='.32'/%3E%3Cellipse cx='520' cy='285' rx='535' ry='180' stroke-width='1.4' stroke-dasharray='10 8' opacity='.28'/%3E%3C/g%3E%3Ccircle cx='520' cy='285' r='92' fill='%23f59e0b' opacity='.28'/%3E%3Ccircle cx='520' cy='285' r='56' fill='%23fef08a' opacity='.96'/%3E%3Cg fill='none' stroke='%23fb923c' stroke-width='3.2' opacity='.72'%3E%3Cpath d='M466 268q-36-42 6-76'/%3E%3Cpath d='M574 298q40 34-4 72'/%3E%3Cpath d='M512 229q22-46 56-16'/%3E%3C/g%3E%3Ccircle cx='632' cy='272' r='6' fill='%23d6d3d1'/%3E%3Ccircle cx='355' cy='355' r='9' fill='%23fcd34d'/%3E%3Ccircle cx='785' cy='230' r='11.5' fill='%2338bdf8'/%3E%3Ccircle cx='802' cy='221' r='3.2' fill='%23f8fafc'/%3E%3Ccircle cx='440' cy='410' r='8.5' fill='%23ef4444'/%3E%3Ccircle cx='915' cy='345' r='22' fill='%23fb923c'/%3E%3Cpath d='M895 341h40M897 349h36' stroke='%23fed7aa' stroke-width='3' opacity='.65'/%3E%3Cellipse cx='805' cy='440' rx='36' ry='9' transform='rotate(-16 805 440)' fill='none' stroke='%23fde68a' stroke-width='4.5' opacity='.85'/%3E%3Ccircle cx='805' cy='440' r='15' fill='%23facc15'/%3E%3Ccircle cx='1035' cy='180' r='12' fill='%2322d3ee'/%3E%3Cg fill='%23fef3c7' opacity='.85'%3E%3Ccircle cx='280' cy='150' r='2'/%3E%3Ccircle cx='700' cy='125' r='2.4'/%3E%3Ccircle cx='1110' cy='275' r='2'/%3E%3Ccircle cx='410' cy='580' r='1.8'/%3E%3Ccircle cx='965' cy='530' r='2.2'/%3E%3C/g%3E%3Cpath d='M0 900V775Q360 710 720 775T1440 735V900Z' fill='%23160802' opacity='.85'/%3E%3C/svg%3E");
     }
 
+    :root,
     [data-theme="arctic"] {
       --bg: #070b12;
       --glow-1: rgba(226, 232, 240, 0.28);
@@ -204,6 +204,26 @@
       --spider-line: rgba(226, 232, 240, 0.54);
       --spider-dot: #e2e8f0;
       --scene-bg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 900' preserveAspectRatio='xMidYMid slice'%3E%3Cdefs%3E%3CradialGradient id='silSky' cx='50%25' cy='38%25' r='55%25'%3E%3Cstop offset='0%25' stop-color='%23f8fafc' stop-opacity='.22'/%3E%3Cstop offset='42%25' stop-color='%2394a3b8' stop-opacity='.14'/%3E%3Cstop offset='100%25' stop-color='%23070b12' stop-opacity='0'/%3E%3C/radialGradient%3E%3ClinearGradient id='aurS1' x1='0' y1='1' x2='0' y2='0'%3E%3Cstop offset='0%25' stop-color='%23f8fafc' stop-opacity='.68'/%3E%3Cstop offset='28%25' stop-color='%236ee7b7' stop-opacity='.44'/%3E%3Cstop offset='66%25' stop-color='%23a5f3fc' stop-opacity='.24'/%3E%3Cstop offset='100%25' stop-color='%23cbd5e1' stop-opacity='0'/%3E%3C/linearGradient%3E%3ClinearGradient id='aurS2' x1='0' y1='1' x2='0' y2='0'%3E%3Cstop offset='0%25' stop-color='%23e2e8f0' stop-opacity='.58'/%3E%3Cstop offset='38%25' stop-color='%2367e8f9' stop-opacity='.34'/%3E%3Cstop offset='78%25' stop-color='%23c4b5fd' stop-opacity='.14'/%3E%3Cstop offset='100%25' stop-color='%2394a3b8' stop-opacity='0'/%3E%3C/linearGradient%3E%3ClinearGradient id='silPeak' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23ffffff'/%3E%3Cstop offset='55%25' stop-color='%23cbd5e1'/%3E%3Cstop offset='100%25' stop-color='%2364748b'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='1440' height='900' fill='url(%23silSky)'/%3E%3Cpath d='M160 345Q410 215 675 305T1220 220L1280 55Q910 150 640 45T215 135Z' fill='url(%23aurS1)'/%3E%3Cpath d='M250 295Q520 175 815 265T1310 195L1255 30Q915 120 620 25T290 95Z' fill='url(%23aurS2)' opacity='.86'/%3E%3Cpath d='M160 345Q410 215 675 305T1220 220' fill='none' stroke='%23f8fafc' stroke-width='2.4' opacity='.65'/%3E%3Cg stroke='%23e2e8f0' stroke-linecap='round' opacity='.32'%3E%3Cline x1='355' y1='140' x2='355' y2='275' stroke-width='5'/%3E%3Cline x1='455' y1='115' x2='455' y2='255' stroke-width='7'/%3E%3Cline x1='575' y1='105' x2='575' y2='265' stroke-width='5'/%3E%3Cline x1='695' y1='125' x2='695' y2='290' stroke-width='8'/%3E%3Cline x1='835' y1='115' x2='835' y2='275' stroke-width='6'/%3E%3Cline x1='965' y1='95' x2='965' y2='255' stroke-width='7'/%3E%3Cline x1='1090' y1='110' x2='1090' y2='240' stroke-width='5'/%3E%3C/g%3E%3Cg fill='%23f8fafc'%3E%3Cpath d='M320 92l2.5 8 8 2.5-8 2.5-2.5 8-2.5-8-8-2.5 8-2.5z' opacity='.92'/%3E%3Cpath d='M1045 88l3 9 9 3-9 3-3 9-3-9-9-3 9-3z' opacity='.9'/%3E%3Ccircle cx='495' cy='72' r='2' opacity='.85'/%3E%3Ccircle cx='785' cy='84' r='2.2' opacity='.9'/%3E%3Ccircle cx='1165' cy='155' r='1.8' opacity='.8'/%3E%3C/g%3E%3Cg stroke='%23f1f5f9' stroke-width='1.5' opacity='.68'%3E%3Cpath d='M290 195v18M282 200l16 8M298 200l-16 8'/%3E%3Cpath d='M1135 215v18M1127 220l16 8M1143 220l-16 8'/%3E%3C/g%3E%3Cpolygon points='170,665 375,450 565,665' fill='%231e293b'/%3E%3Cpolygon points='170,665 375,450 425,665' fill='url(%23silPeak)' opacity='.88'/%3E%3Cpolygon points='495,665 715,415 925,665' fill='%230f172a'/%3E%3Cpolygon points='495,665 715,415 745,665' fill='url(%23silPeak)' opacity='.94'/%3E%3Cpolygon points='845,665 1065,455 1275,665' fill='%231e293b'/%3E%3Cpolygon points='845,665 1065,455 1090,665' fill='url(%23silPeak)' opacity='.85'/%3E%3Cpath d='M240 665h960' stroke='%23f8fafc' stroke-opacity='.5' stroke-width='1.5'/%3E%3Crect x='0' y='665' width='1440' height='235' fill='%23060c16'/%3E%3Cellipse cx='720' cy='708' rx='410' ry='14' fill='%23e2e8f0' opacity='.22'/%3E%3Cellipse cx='565' cy='748' rx='260' ry='9' fill='%236ee7b7' opacity='.20'/%3E%3Cellipse cx='880' cy='770' rx='220' ry='8' fill='%23cbd5e1' opacity='.22'/%3E%3Cpolygon points='315,738 355,682 488,682 522,738' fill='%23f1f5f9'/%3E%3Cpolygon points='315,738 522,738 498,778 338,778' fill='%23334155'/%3E%3Cpolygon points='855,752 895,695 1045,695 1082,752' fill='%23e2e8f0'/%3E%3Cpolygon points='855,752 1082,752 1056,790 875,790' fill='%231e293b'/%3E%3Cg fill='%23070b12'%3E%3Cellipse cx='382' cy='673' rx='5.5' ry='10'/%3E%3Ccircle cx='382' cy='660' r='4.2'/%3E%3Cellipse cx='400' cy='676' rx='4.8' ry='8.5'/%3E%3Ccircle cx='400' cy='665' r='3.8'/%3E%3C/g%3E%3Cpath d='M0 900V822Q360 788 720 826T1440 806V900Z' fill='%2304070d'/%3E%3C/svg%3E");
+    }
+
+    [data-theme="sakura"] {
+      --bg: #07040c;
+      --glow-1: rgba(244, 114, 182, 0.25);
+      --glow-2: rgba(192, 132, 252, 0.16);
+      --glow-3: rgba(226, 232, 240, 0.12);
+      --card-bg: linear-gradient(165deg, rgba(22, 11, 28, 0.44), rgba(8, 4, 14, 0.62));
+      --card-bg-classic: linear-gradient(165deg, rgba(22, 12, 28, 0.94), rgba(9, 5, 14, 0.98));
+      --card-border: rgba(249, 168, 212, 0.34);
+      --text-main: #fdf2f8;
+      --text-soft: #fbcfe8;
+      --text-muted: #c084a8;
+      --accent-soft: #fce7f3;
+      --accent-main: #f472b6;
+      --accent-alt: #e2e8f0;
+      --btn-text: #0a0309;
+      --spider-line: rgba(244, 114, 182, 0.48);
+      --spider-dot: #f9a8d4;
+      --scene-bg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 900' preserveAspectRatio='xMidYMid slice'%3E%3Cdefs%3E%3ClinearGradient id='sakSky' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%2304020a'/%3E%3Cstop offset='54%25' stop-color='%23160a24'/%3E%3Cstop offset='100%25' stop-color='%2307040c'/%3E%3C/linearGradient%3E%3CradialGradient id='sakMoon' cx='76%25' cy='21%25' r='34%25'%3E%3Cstop offset='0%25' stop-color='%23fdf2f8' stop-opacity='.58'/%3E%3Cstop offset='35%25' stop-color='%23f472b6' stop-opacity='.22'/%3E%3Cstop offset='100%25' stop-color='%2307040c' stop-opacity='0'/%3E%3C/radialGradient%3E%3ClinearGradient id='katBlade' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23ffffff'/%3E%3Cstop offset='48%25' stop-color='%23e2e8f0'/%3E%3Cstop offset='100%25' stop-color='%2364748b'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='1440' height='900' fill='url(%23sakSky)'/%3E%3Crect width='1440' height='900' fill='url(%23sakMoon)'/%3E%3Ccircle cx='1095' cy='190' r='118' fill='%23f472b6' opacity='.16'/%3E%3Ccircle cx='1095' cy='190' r='82' fill='%23fbcfe8' opacity='.24'/%3E%3Ccircle cx='1095' cy='190' r='58' fill='%23fdf2f8' opacity='.96'/%3E%3Cg fill='%23cbd5e1' opacity='.30'%3E%3Ccircle cx='1076' cy='175' r='11'/%3E%3Ccircle cx='1112' cy='205' r='14'/%3E%3Ccircle cx='1118' cy='172' r='7'/%3E%3C/g%3E%3Cg fill='%23fdf2f8'%3E%3Ccircle cx='460' cy='86' r='1.8' opacity='.85'/%3E%3Ccircle cx='650' cy='68' r='2.1' opacity='.9'/%3E%3Ccircle cx='880' cy='105' r='1.8' opacity='.8'/%3E%3Ccircle cx='1245' cy='125' r='2' opacity='.85'/%3E%3Cpath d='M955 82l2.5 7 7 2.5-7 2.5-2.5 7-2.5-7-7-2.5 7-2.5z' opacity='.9'/%3E%3C/g%3E%3Cpath d='M0 900V680L275 565 550 675 840 570 1150 648 1440 590V900Z' fill='%230d0616' opacity='.92'/%3E%3Cg fill='%2306030b'%3E%3Cpath d='M1026 574h44l-7-13h-30zM1032 561h32l-6-12h-20zM1038 549h20l-4-11h-12zM1048 525v13' stroke='%2306030b' stroke-width='2'/%3E%3Cpath d='M1035 574h26v28h-26z'/%3E%3C/g%3E%3Cpath d='M218 768c16-112-8-218 24-334 15-54 52-104 112-136 74-39 178-54 304-36 78 12 138 30 198 54-74-10-146-14-224-5-92 11-168 33-236 72-42 25-68 62-76 112 38-34 94-52 164-48-64 16-114 42-154 84-20 68-12 138 14 204H218Z' fill='%23050208'/%3E%3Cpath d='M240 520c-42-56-96-96-152-116v28c52 18 102 52 138 104Z' fill='%23050208'/%3E%3Cpath d='M1440 238c-88 14-160 46-218 88 58-20 128-26 218-20Z' fill='%23050208'/%3E%3Cg fill='%23be185d' opacity='.66'%3E%3Ccircle cx='252' cy='272' r='34'/%3E%3Ccircle cx='298' cy='248' r='40'/%3E%3Ccircle cx='356' cy='228' r='38'/%3E%3Ccircle cx='418' cy='214' r='42'/%3E%3Ccircle cx='486' cy='210' r='38'/%3E%3Ccircle cx='556' cy='226' r='34'/%3E%3Ccircle cx='626' cy='248' r='30'/%3E%3Ccircle cx='702' cy='274' r='24'/%3E%3Ccircle cx='216' cy='316' r='32'/%3E%3Ccircle cx='382' cy='318' r='26'/%3E%3Ccircle cx='1270' cy='244' r='34'/%3E%3C/g%3E%3Cg fill='%23f472b6' opacity='.84'%3E%3Ccircle cx='264' cy='262' r='26'/%3E%3Ccircle cx='316' cy='238' r='30'/%3E%3Ccircle cx='372' cy='218' r='28'/%3E%3Ccircle cx='432' cy='206' r='32'/%3E%3Ccircle cx='502' cy='204' r='28'/%3E%3Ccircle cx='568' cy='220' r='24'/%3E%3Ccircle cx='638' cy='244' r='22'/%3E%3Ccircle cx='712' cy='270' r='17'/%3E%3Ccircle cx='226' cy='304' r='24'/%3E%3Ccircle cx='392' cy='308' r='19'/%3E%3Ccircle cx='1282' cy='234' r='25'/%3E%3C/g%3E%3Cg fill='%23fbcfe8' opacity='.92'%3E%3Ccircle cx='274' cy='254' r='15'/%3E%3Ccircle cx='326' cy='228' r='17'/%3E%3Ccircle cx='382' cy='210' r='16'/%3E%3Ccircle cx='444' cy='198' r='18'/%3E%3Ccircle cx='512' cy='198' r='16'/%3E%3Ccircle cx='578' cy='214' r='14'/%3E%3Ccircle cx='646' cy='238' r='12'/%3E%3Ccircle cx='236' cy='296' r='14'/%3E%3Ccircle cx='398' cy='300' r='11'/%3E%3Ccircle cx='1290' cy='224' r='14'/%3E%3C/g%3E%3Cg fill='%23fdf2f8' opacity='.92'%3E%3Ccircle cx='332' cy='222' r='7'/%3E%3Ccircle cx='390' cy='204' r='8'/%3E%3Ccircle cx='452' cy='194' r='8'/%3E%3Ccircle cx='518' cy='194' r='7'/%3E%3Ccircle cx='282' cy='248' r='6'/%3E%3C/g%3E%3Cg transform='rotate(18 398 595)'%3E%3Cpath d='M393 458h10v66h-10z' fill='%231f0a16' stroke='%23f472b6' stroke-width='1.3'/%3E%3Cpath d='M394 468l8 7m-8 7l8 7m-8 7l8 7m-8 7l8 7' stroke='%23be185d' stroke-width='1.8'/%3E%3Crect x='390' y='453' width='16' height='6' rx='2' fill='%23fbbf24'/%3E%3Cellipse cx='398' cy='526' rx='17' ry='4.5' fill='%23fbbf24' stroke='%23fef3c7' stroke-width='1'/%3E%3Crect x='394' y='530' width='8' height='7' fill='%23f59e0b'/%3E%3Cpath d='M394 537c4 58 2 114-5 170l-6-9c6-52 8-106 4-161Z' fill='url(%23katBlade)'/%3E%3Cpath d='M394 537c4 58 2 114-5 170' fill='none' stroke='%23ffffff' stroke-width='1.8' opacity='.98'/%3E%3C/g%3E%3Cellipse cx='356' cy='720' rx='72' ry='22' fill='%23050208'/%3E%3Cg fill='%23050208'%3E%3Crect x='1108' y='622' width='20' height='92' rx='2'/%3E%3Crect x='1098' y='602' width='40' height='22' rx='2'/%3E%3Cpath d='M1088 602l30-19 30 19Z'/%3E%3Crect x='1106' y='606' width='24' height='14' rx='2' fill='%23fbcfe8' opacity='.9'/%3E%3C/g%3E%3Cellipse cx='1118' cy='613' rx='28' ry='18' fill='%23f472b6' opacity='.24'/%3E%3Cpath d='M0 900V745Q240 692 465 745T980 738T1440 722V900Z' fill='%23040207'/%3E%3Cellipse cx='1095' cy='830' rx='160' ry='8' fill='%23fdf2f8' opacity='.18'/%3E%3Cg fill='%23f9a8d4' opacity='.9'%3E%3Cellipse cx='440' cy='380' rx='5.5' ry='2.5' transform='rotate(28 440 380)'/%3E%3Cellipse cx='585' cy='340' rx='4.8' ry='2.3' transform='rotate(-22 585 340)'/%3E%3Cellipse cx='780' cy='312' rx='5.2' ry='2.5' transform='rotate(35 780 312)'/%3E%3Cellipse cx='925' cy='410' rx='5' ry='2.4' transform='rotate(-18 925 410)'/%3E%3Cellipse cx='1035' cy='355' rx='5.5' ry='2.6' transform='rotate(24 1035 355)'/%3E%3Cellipse cx='445' cy='545' rx='5' ry='2.3' transform='rotate(15 445 545)'/%3E%3Cellipse cx='325' cy='715' rx='5.5' ry='2.4'/%3E%3Cellipse cx='372' cy='728' rx='5' ry='2.2'/%3E%3C/g%3E%3C/svg%3E");
     }
 
     /* Old Themes ("classic") removes scenic artwork & restores denser dark surfaces */
@@ -494,11 +514,22 @@
   <div id="introSplashOverlay" class="fixed inset-0 z-[200] bg-[#030206] flex flex-col items-center justify-center overflow-hidden select-none">
     <canvas id="intro3dCanvas" class="fixed inset-0 w-full h-full pointer-events-none"></canvas>
     <div class="relative z-10 text-center px-6 astral-stage flex flex-col items-center">
-      <div class="w-20 h-20 rounded-3xl bg-black/80 border border-amber-400/50 flex items-center justify-center shadow-[0_0_50px_rgba(245,158,11,.35)] mb-5 p-3">
-        <svg viewBox="0 0 100 100" class="w-full h-full">
-          <circle cx="50" cy="54" r="34" fill="none" stroke="#f59e0b" stroke-width="6" stroke-dasharray="170 40" stroke-linecap="round" />
-          <path d="M40 16H60M50 16V23" stroke="#fde68a" stroke-width="6" stroke-linecap="round" />
-          <path d="M55 32L38 55H51L45 76L64 51H51Z" fill="#f59e0b" />
+      <div class="w-20 h-20 rounded-3xl bg-gradient-to-br from-[#16121c] to-[#060508] border border-amber-300/45 flex items-center justify-center shadow-[0_0_54px_rgba(245,158,11,.32),inset_0_1px_0_rgba(255,255,255,.18)] mb-5 p-2.5">
+        <svg viewBox="0 0 100 100" class="w-full h-full drop-shadow-[0_4px_12px_rgba(245,158,11,0.35)]" aria-hidden="true">
+          <defs>
+            <linearGradient id="spGoldSplash" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#fef3c7" />
+              <stop offset="50%" stop-color="#f59e0b" />
+              <stop offset="100%" stop-color="#b45309" />
+            </linearGradient>
+          </defs>
+          <path d="M43 11h14l2 6H41zM69 20l6 5-3 4-6-5zM31 20l-6 5 3 4 6-5z" fill="url(#spGoldSplash)" />
+          <circle cx="50" cy="54" r="34" fill="#09070d" stroke="url(#spGoldSplash)" stroke-width="3.6" />
+          <circle cx="50" cy="54" r="27" fill="none" stroke="#fde68a" stroke-opacity="0.32" stroke-width="1.5" stroke-dasharray="2.5 5" />
+          <path d="M50 21v4M50 83v4M17 54h4M79 54h4" stroke="#fde68a" stroke-width="2.2" stroke-linecap="round" opacity="0.7" />
+          <path d="M56 27L36 55h13l-5 24 21-29H52z" fill="url(#spGoldSplash)" />
+          <path d="M56 27L36 55h13l-5 24z" fill="#fffbeb" fill-opacity="0.34" />
+          <path d="M74 27l1.5 4.2 4.2 1.5-4.2 1.5-1.5 4.2-1.5-4.2-4.2-1.5 4.2-1.5z" fill="#fef3c7" />
         </svg>
       </div>
       <p class="text-[10px] font-extrabold uppercase tracking-[0.42em] text-amber-200/75 mb-2">Precision Exam Preparation</p>
@@ -509,46 +540,6 @@
       </div>
     </div>
     <button id="skipIntroBtn" type="button" class="clicky fixed bottom-6 right-6 z-20 px-3.5 py-1.5 rounded-xl bg-white/10 border border-white/15 text-[10px] font-bold uppercase tracking-widest text-zinc-300">Skip ›</button>
-  </div>
-
-  <!-- First-Launch Setup Modal -->
-  <div id="startupSetupModal" class="hidden fixed inset-0 z-[170] bg-black/65 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
-    <div class="luxury-card oneui-sheet w-full max-w-lg max-h-[92dvh] flex flex-col overflow-hidden border border-white/20">
-      <div class="px-4 sm:px-6 py-3.5 sm:py-4 border-b border-white/10 text-center bg-black/50">
-        <span class="px-3 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-[0.22em] bg-white/10 text-zinc-200 border border-white/15">Initial Configuration</span>
-        <h2 class="font-serif-luxury text-xl sm:text-2xl font-bold theme-gradient-text mt-1.5 sm:mt-2">Select Track, Scenic Theme &amp; Backdrop</h2>
-        <p class="text-[11px] text-zinc-400 mt-0.5">Choose your starting setup. Customize anytime in Settings.</p>
-      </div>
-      <div class="p-4 sm:p-6 flex-1 min-h-0 overflow-y-auto space-y-4">
-        <div>
-          <label class="block text-[10px] font-extrabold uppercase tracking-[0.2em] theme-gradient-text mb-2">1. Select Examination Track</label>
-          <div class="grid grid-cols-2 gap-2.5">
-            <button type="button" onclick="setExamTrack('jee', true)" data-track-btn="jee" class="track-switch-btn clicky p-3 rounded-2xl border text-left flex flex-col gap-1">
-              <span class="text-sky-300"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg></span>
-              <span class="text-sm font-extrabold text-white">JEE 2027</span>
-              <span class="text-[10px] text-sky-300">Physics · Chem · Maths</span>
-            </button>
-            <button type="button" onclick="setExamTrack('neet', true)" data-track-btn="neet" class="track-switch-btn clicky p-3 rounded-2xl border text-left flex flex-col gap-1">
-              <span class="text-emerald-300"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3"/><path d="M8 15v1a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6v-4"/><circle cx="20" cy="10" r="2"/></svg></span>
-              <span class="text-sm font-extrabold text-white">NEET 2027</span>
-              <span class="text-[10px] text-emerald-300">Physics · Chem · Biology</span>
-            </button>
-          </div>
-        </div>
-        <div>
-          <label class="block text-[10px] font-extrabold uppercase tracking-[0.2em] theme-gradient-text mb-2">2. Theme Backdrop Style &amp; Palette (9 Themes)</label>
-          <div class="theme-style-sync grid grid-cols-2 gap-1.5 mb-2.5"></div>
-          <div id="startupThemeGrid" class="theme-grid-sync grid grid-cols-2 sm:grid-cols-3 gap-1.5"></div>
-        </div>
-        <div>
-          <label class="block text-[10px] font-extrabold uppercase tracking-[0.2em] theme-gradient-text mb-2">3. Live Motion Backdrop (11 Overlays)</label>
-          <div id="startupWpGrid" class="wp-grid-sync grid grid-cols-2 sm:grid-cols-4 gap-1.5"></div>
-        </div>
-      </div>
-      <div class="px-4 sm:px-6 py-3.5 sm:py-4 border-t border-white/10 bg-black/50">
-        <button type="button" onclick="confirmStartupSetup()" class="clicky w-full py-3 px-5 rounded-xl theme-btn-primary font-extrabold text-xs uppercase tracking-[0.16em]">Continue to Sign In →</button>
-      </div>
-    </div>
   </div>
 
   <!-- Standalone App Install Modal -->
@@ -658,7 +649,7 @@
           <span class="w-8 h-8 rounded-xl bg-white/10 border border-white/15 flex items-center justify-center text-zinc-200 shrink-0"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span>
           <div>
             <h2 class="font-serif-luxury text-base sm:text-lg font-bold text-white">Preferences &amp; Customization</h2>
-            <p class="text-[10px] sm:text-[11px] text-zinc-400">9 themes (Classic / Scenic), 11 live backdrops, focus audio &amp; timestamps</p>
+            <p class="text-[10px] sm:text-[11px] text-zinc-400">10 themes (Classic / Scenic), 11 live backdrops, focus audio &amp; timestamps</p>
           </div>
         </div>
         <button type="button" id="closeSettingsBtn" class="clicky w-8 h-8 rounded-xl bg-zinc-900 text-zinc-300 border border-white/10 text-sm font-bold shrink-0">✕</button>
@@ -674,7 +665,7 @@
         <div>
           <label class="block text-[10px] font-extrabold uppercase tracking-[0.2em] theme-gradient-text mb-2">1. Theme Mode: Old Themes (Classic) vs New Themes (Scenic)</label>
           <div class="theme-style-sync grid grid-cols-2 gap-2 mb-3"></div>
-          <label class="block text-[10px] font-extrabold uppercase tracking-[0.2em] theme-gradient-text mb-2">2. Color Palette (9 Themes)</label>
+          <label class="block text-[10px] font-extrabold uppercase tracking-[0.2em] theme-gradient-text mb-2">2. Color Palette (10 Themes)</label>
           <div id="settingsThemeGrid" class="theme-grid-sync grid grid-cols-2 sm:grid-cols-3 gap-2"></div>
         </div>
         <div class="pt-4 border-t border-white/10">
@@ -786,10 +777,21 @@
     <div class="luxury-card w-full max-w-md p-5 sm:p-8">
       <div class="flex flex-wrap items-center justify-between gap-2.5 mb-4">
         <div class="flex items-center gap-2.5 min-w-0">
-          <div class="w-10 h-10 sm:w-12 sm:h-12 shrink-0 rounded-2xl bg-black border border-white/15 flex items-center justify-center p-1.5">
-            <svg viewBox="0 0 100 100" class="w-full h-full">
-              <circle cx="50" cy="54" r="34" fill="none" stroke="#d4af37" stroke-width="6.5" stroke-dasharray="170 40" stroke-linecap="round" />
-              <path d="M55 32L38 55H51L45 76L64 51H51Z" fill="#f59e0b" />
+          <div class="w-10 h-10 sm:w-12 sm:h-12 shrink-0 rounded-2xl bg-gradient-to-br from-[#16121c] to-[#060508] border border-amber-300/35 shadow-[0_6px_18px_-6px_rgba(245,158,11,0.35),inset_0_1px_0_rgba(255,255,255,0.16)] flex items-center justify-center p-1.5">
+            <svg viewBox="0 0 100 100" class="w-full h-full" aria-hidden="true">
+              <defs>
+                <linearGradient id="spGoldAuth" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#fef3c7" />
+                  <stop offset="50%" stop-color="#f59e0b" />
+                  <stop offset="100%" stop-color="#b45309" />
+                </linearGradient>
+              </defs>
+              <path d="M43 11h14l2 6H41zM69 20l6 5-3 4-6-5zM31 20l-6 5 3 4 6-5z" fill="url(#spGoldAuth)" />
+              <circle cx="50" cy="54" r="34" fill="#09070d" stroke="url(#spGoldAuth)" stroke-width="3.8" />
+              <circle cx="50" cy="54" r="27" fill="none" stroke="#fde68a" stroke-opacity="0.30" stroke-width="1.5" stroke-dasharray="2.5 5" />
+              <path d="M56 27L36 55h13l-5 24 21-29H52z" fill="url(#spGoldAuth)" />
+              <path d="M56 27L36 55h13l-5 24z" fill="#fffbeb" fill-opacity="0.34" />
+              <path d="M74 27l1.5 4.2 4.2 1.5-4.2 1.5-1.5 4.2-1.5-4.2-4.2-1.5 4.2-1.5z" fill="#fef3c7" />
             </svg>
           </div>
           <div class="min-w-0">
@@ -813,9 +815,9 @@
         <span>No Ads</span>
       </div>
 
-      <div class="flex items-center justify-between bg-black/70 px-3.5 py-2 rounded-xl mb-3 border border-zinc-800">
-        <span id="authSetupSummary" class="text-[11px] font-bold text-zinc-200 truncate">NEET 2027 · Sunset · Aurora</span>
-        <button type="button" onclick="openStartupSetup()" class="clicky text-[10px] font-extrabold uppercase tracking-wider theme-gradient-text shrink-0 ml-2">Customize</button>
+      <div class="grid grid-cols-2 gap-2 mb-3.5">
+        <button type="button" onclick="setExamTrack('neet', true)" data-track-btn="neet" class="track-switch-btn clicky py-2 px-3 rounded-xl border text-xs font-extrabold inline-flex items-center justify-center gap-1.5"><svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3"/><path d="M8 15v1a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6v-4"/><circle cx="20" cy="10" r="2"/></svg> NEET 2027</button>
+        <button type="button" onclick="setExamTrack('jee', true)" data-track-btn="jee" class="track-switch-btn clicky py-2 px-3 rounded-xl border text-xs font-extrabold inline-flex items-center justify-center gap-1.5"><svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg> JEE 2027</button>
       </div>
 
       <div class="grid grid-cols-1 gap-2 mb-4">
@@ -904,10 +906,19 @@
     <header class="bg-black/55 backdrop-blur-md border-b border-white/10 z-40 shrink-0">
       <div class="max-w-7xl mx-auto px-3 sm:px-4 lg:px-6 py-2 sm:py-2.5 flex items-center justify-between gap-2">
         <div class="flex items-center gap-2 sm:gap-2.5 min-w-0">
-          <div class="w-8 h-8 sm:w-9 sm:h-9 shrink-0 rounded-xl bg-black border border-white/20 flex items-center justify-center p-1 sm:p-1.5">
-            <svg viewBox="0 0 100 100" class="w-full h-full">
-              <circle cx="50" cy="54" r="34" fill="none" stroke="#d4af37" stroke-width="6.5" stroke-dasharray="170 40" stroke-linecap="round" />
-              <path d="M55 32L38 55H51L45 76L64 51H51Z" fill="#f59e0b" />
+          <div class="w-8 h-8 sm:w-9 sm:h-9 shrink-0 rounded-xl bg-gradient-to-br from-[#16121c] to-[#060508] border border-amber-300/35 shadow-[0_4px_12px_-4px_rgba(245,158,11,0.32),inset_0_1px_0_rgba(255,255,255,0.16)] flex items-center justify-center p-1">
+            <svg viewBox="0 0 100 100" class="w-full h-full" aria-hidden="true">
+              <defs>
+                <linearGradient id="spGoldNav" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#fef3c7" />
+                  <stop offset="50%" stop-color="#f59e0b" />
+                  <stop offset="100%" stop-color="#b45309" />
+                </linearGradient>
+              </defs>
+              <path d="M43 11h14l2 6H41zM69 20l6 5-3 4-6-5zM31 20l-6 5 3 4 6-5z" fill="url(#spGoldNav)" />
+              <circle cx="50" cy="54" r="34" fill="#09070d" stroke="url(#spGoldNav)" stroke-width="4" />
+              <path d="M56 27L36 55h13l-5 24 21-29H52z" fill="url(#spGoldNav)" />
+              <path d="M56 27L36 55h13l-5 24z" fill="#fffbeb" fill-opacity="0.34" />
             </svg>
           </div>
           <div class="min-w-0">
@@ -1434,7 +1445,8 @@ const THEME_OPTIONS = [
   ["ocean", "#22d3ee,#3b82f6", "Deep Ocean", "Reef, Kelp & Rays"],
   ["amethyst", "#c084fc,#e879f9", "Nebula Horizon", "Ringed Planet & Stars"],
   ["solar", "#fb923c,#fde047", "Solar Corona", "Solar System & Corona"],
-  ["arctic", "#f1f5f9,#94a3b8", "Arctic Aurora", "Silver Aurora & Antarctica"]
+  ["arctic", "#f1f5f9,#94a3b8", "Arctic Aurora", "Silver Aurora & Antarctica"],
+  ["sakura", "#f472b6,#e2e8f0", "Sakura Katana", "Sakura Tree, Katana & Night"]
 ];
 
 const WALLPAPER_OPTIONS = [
@@ -1442,7 +1454,7 @@ const WALLPAPER_OPTIONS = [
   ["aurora", "aurora", "Real Aurora", "Aurora"],
   ["snow", "snow", "Snowfall", "Snow"],
   ["rain", "rain", "Lens Rain", "Rain"],
-  ["meteor", "meteor", "Meteors", "Meteors"],
+  ["meteor", "meteor", "Meteor Shower", "Meteors"],
   ["embers", "embers", "Embers", "Embers"],
   ["fireflies", "fireflies", "Fireflies", "Fireflies"],
   ["matrix", "matrix", "Matrix", "Matrix"],
@@ -1539,10 +1551,10 @@ let subjectDoughnutChart = null;
 let velocityLineChart = null;
 let syllabusSubjectBarChart = null;
 
-let activeWebTheme = localStorage.getItem("studypunch_web_theme") || "sunset";
+let activeWebTheme = localStorage.getItem("studypunch_web_theme") || "arctic";
 let activeThemeStyle = localStorage.getItem("studypunch_theme_style") || "scenic";
 let isDoomsdayVisible = localStorage.getItem("studypunch_doomsday_visible") !== "false";
-let currentFocusWallpaper = localStorage.getItem("studypunch_focus_wp") || "aurora";
+let currentFocusWallpaper = localStorage.getItem("studypunch_focus_wp") || "meteor";
 let currentStampFormat = localStorage.getItem("studypunch_stamp_fmt") || "hms_24";
 let highYieldGlowEnabled = localStorage.getItem("studypunch_hy_glow") !== "false";
 let is3dFullscreen = false;
@@ -1606,7 +1618,8 @@ const THEME_CHART_PALETTE = {
   ocean: { bar: "#22d3ee", line: "#60a5fa", lineFill: "rgba(96,165,250,.18)", rgb: "34,211,238", prism: "96,165,250", neb1: "rgba(34,211,238,.17)", neb2: "rgba(59,130,246,.14)" },
   amethyst: { bar: "#d8b4fe", line: "#f0abfc", lineFill: "rgba(240,171,252,.18)", rgb: "192,132,252", prism: "240,171,252", neb1: "rgba(192,132,252,.19)", neb2: "rgba(99,102,241,.13)" },
   solar: { bar: "#fb923c", line: "#fde047", lineFill: "rgba(253,224,71,.16)", rgb: "251,146,60", prism: "253,224,71", neb1: "rgba(251,146,60,.18)", neb2: "rgba(239,68,68,.13)" },
-  arctic: { bar: "#f1f5f9", line: "#cbd5e1", lineFill: "rgba(226,232,240,.20)", rgb: "226,232,240", prism: "148,163,184", neb1: "rgba(226,232,240,.22)", neb2: "rgba(148,163,184,.16)" }
+  arctic: { bar: "#f1f5f9", line: "#cbd5e1", lineFill: "rgba(226,232,240,.20)", rgb: "226,232,240", prism: "148,163,184", neb1: "rgba(226,232,240,.22)", neb2: "rgba(148,163,184,.16)" },
+  sakura: { bar: "#f472b6", line: "#e2e8f0", lineFill: "rgba(244,114,182,.20)", rgb: "244,114,182", prism: "226,232,240", neb1: "rgba(244,114,182,.20)", neb2: "rgba(192,132,252,.14)" }
 };
 
 function formatClockInStamp(timestampMs, fmt = currentStampFormat) {
@@ -1793,9 +1806,6 @@ window.setStampFormat = (fmt, skipSave = false) => {
     setTimeout(() => {
       overlay.classList.add("hidden");
       startWpLoop();
-      if (!currentUser && !localStorage.getItem("studypunch_setup_done")) {
-        window.openStartupSetup();
-      }
     }, 560);
   };
 
@@ -2090,16 +2100,7 @@ function countSyllabusTopics() {
 }
 let TOTAL_SYLLABUS_TOPICS = countSyllabusTopics();
 
-// --- Track Switching & Initial Setup ---
-function syncAuthSetupSummary() {
-  const summaryEl = byId("authSetupSummary");
-  if (!summaryEl) return;
-  const cfg = EXAM_CONFIG[activeExamTrack] || EXAM_CONFIG.neet;
-  const themeName = THEME_OPTIONS.find((item) => item[0] === activeWebTheme)?.[2] || activeWebTheme;
-  const wpName = WALLPAPER_OPTIONS.find((item) => item[0] === currentFocusWallpaper)?.[2] || currentFocusWallpaper;
-  summaryEl.textContent = `${cfg.label} · ${themeName} · ${wpName}`;
-}
-
+// --- Track Switching ---
 function applyExamTrackLabels() {
   const cfg = EXAM_CONFIG[activeExamTrack] || EXAM_CONFIG.neet;
   TOTAL_SYLLABUS_TOPICS = countSyllabusTopics();
@@ -2126,19 +2127,11 @@ function applyExamTrackLabels() {
 
   document.querySelectorAll(".track-switch-btn").forEach((btn) => {
     const selected = btn.getAttribute("data-track-btn") === activeExamTrack;
-    const inModal = Boolean(btn.closest("#startupSetupModal"));
-    if (inModal) {
-      btn.className = selected
-        ? "track-switch-btn clicky p-3 rounded-2xl border border-white/50 bg-white/15 text-left flex flex-col gap-0.5"
-        : "track-switch-btn clicky p-3 rounded-2xl border border-zinc-800 bg-black/70 text-left flex flex-col gap-0.5 opacity-75 hover:opacity-100";
-    } else {
-      btn.className = selected
-        ? "track-switch-btn clicky py-2 px-3 rounded-xl border border-white/45 bg-white/15 text-white text-xs font-extrabold inline-flex items-center justify-center gap-1.5"
-        : "track-switch-btn clicky py-2 px-3 rounded-xl border border-zinc-800 bg-black/70 text-zinc-400 hover:text-white text-xs font-bold inline-flex items-center justify-center gap-1.5";
-    }
+    btn.className = selected
+      ? "track-switch-btn clicky py-2 px-3 rounded-xl border border-white/45 bg-white/15 text-white text-xs font-extrabold inline-flex items-center justify-center gap-1.5"
+      : "track-switch-btn clicky py-2 px-3 rounded-xl border border-zinc-800 bg-black/70 text-zinc-400 hover:text-white text-xs font-bold inline-flex items-center justify-center gap-1.5";
   });
 
-  syncAuthSetupSummary();
   updateDoomsdayChronograph();
 }
 
@@ -2154,24 +2147,10 @@ window.setExamTrack = (track, skipSave = false) => {
     renderSyllabusTree(byId("syllabusSearchInput").value.trim());
     renderWeeklySprintBoard();
     if (!skipSave) saveUserToCloud(currentUser);
+  } else if (skipSave) {
+    startupCustomized = true;
   }
   if (!skipSave) flashSettingsSaved();
-};
-
-window.openStartupSetup = () => {
-  if (currentUser) return;
-  byId("startupSetupModal")?.classList.remove("hidden");
-  wpCanvas.classList.remove("opacity-35");
-  wpCanvas.classList.add("opacity-75");
-};
-
-window.confirmStartupSetup = () => {
-  startupCustomized = true;
-  localStorage.setItem("studypunch_setup_done", "1");
-  byId("startupSetupModal")?.classList.add("hidden");
-  wpCanvas.classList.remove("opacity-75");
-  wpCanvas.classList.add("opacity-35");
-  syncAuthSetupSummary();
 };
 
 // --- Firebase Initialization & Local Storage Sync ---
@@ -2334,7 +2313,7 @@ function flashSettingsSaved() {
 }
 
 window.setWebTheme = (themeName, skipSave = false) => {
-  if (!THEME_CHART_PALETTE[themeName]) themeName = "sunset";
+  if (!THEME_CHART_PALETTE[themeName]) themeName = "arctic";
   activeWebTheme = themeName;
   document.documentElement.setAttribute("data-theme", themeName);
   localStorage.setItem("studypunch_web_theme", themeName);
@@ -2346,7 +2325,6 @@ window.setWebTheme = (themeName, skipSave = false) => {
       : "theme-pill clicky p-2 rounded-2xl border border-zinc-800 bg-black/70 text-zinc-400 hover:text-white text-left flex flex-col gap-0.5";
   });
 
-  if (typeof syncAuthSetupSummary === "function") syncAuthSetupSummary();
   if (!skipSave) {
     flashSettingsSaved();
     if (currentUser) {
@@ -2370,7 +2348,6 @@ window.setThemeStyle = (styleName, skipSave = false) => {
       : "theme-style-pill clicky p-2 rounded-xl border border-zinc-800 bg-black/70 text-zinc-400 hover:text-white text-left flex flex-col gap-0.5";
   });
 
-  if (typeof syncAuthSetupSummary === "function") syncAuthSetupSummary();
   if (!skipSave) {
     flashSettingsSaved();
     if (currentUser) {
@@ -2424,7 +2401,10 @@ listen("saveTargetBtn", "click", async () => {
       const c = document.createElement("canvas");
       c.width = c.height = size;
       const ctx = c.getContext("2d");
-      ctx.fillStyle = "#09090b";
+      const bgGrad = ctx.createLinearGradient(0, 0, size, size);
+      bgGrad.addColorStop(0, "#16121c");
+      bgGrad.addColorStop(1, "#060508");
+      ctx.fillStyle = bgGrad;
       if (ctx.roundRect) {
         ctx.beginPath();
         ctx.roundRect(0, 0, size, size, size * 0.22);
@@ -2432,20 +2412,57 @@ listen("saveTargetBtn", "click", async () => {
       } else {
         ctx.fillRect(0, 0, size, size);
       }
-      ctx.strokeStyle = "#d4af37";
-      ctx.lineWidth = size * 0.045;
+
+      const goldGrad = ctx.createLinearGradient(0, 0, size, size);
+      goldGrad.addColorStop(0, "#fef3c7");
+      goldGrad.addColorStop(0.5, "#f59e0b");
+      goldGrad.addColorStop(1, "#b45309");
+
+      // Top chronometer crown & chrono lugs
+      ctx.fillStyle = goldGrad;
       ctx.beginPath();
-      ctx.arc(size * 0.5, size * 0.52, size * 0.31, 0.3, Math.PI * 1.9);
+      ctx.moveTo(size * 0.43, size * 0.11);
+      ctx.lineTo(size * 0.57, size * 0.11);
+      ctx.lineTo(size * 0.59, size * 0.17);
+      ctx.lineTo(size * 0.41, size * 0.17);
+      ctx.closePath();
+      ctx.fill();
+
+      // Outer bezel ring
+      ctx.strokeStyle = goldGrad;
+      ctx.lineWidth = size * 0.036;
+      ctx.beginPath();
+      ctx.arc(size * 0.5, size * 0.54, size * 0.34, 0, Math.PI * 2);
       ctx.stroke();
 
-      ctx.fillStyle = "#f59e0b";
+      // Inner precision tick ring
+      ctx.save();
+      ctx.strokeStyle = "rgba(253, 230, 138, 0.35)";
+      ctx.lineWidth = size * 0.014;
+      ctx.setLineDash([size * 0.025, size * 0.048]);
       ctx.beginPath();
-      ctx.moveTo(size * 0.54, size * 0.31);
-      ctx.lineTo(size * 0.38, size * 0.54);
-      ctx.lineTo(size * 0.51, size * 0.54);
-      ctx.lineTo(size * 0.45, size * 0.75);
-      ctx.lineTo(size * 0.63, size * 0.50);
-      ctx.lineTo(size * 0.51, size * 0.50);
+      ctx.arc(size * 0.5, size * 0.54, size * 0.27, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.restore();
+
+      // Faceted kinetic bolt
+      ctx.fillStyle = goldGrad;
+      ctx.beginPath();
+      ctx.moveTo(size * 0.56, size * 0.27);
+      ctx.lineTo(size * 0.36, size * 0.55);
+      ctx.lineTo(size * 0.49, size * 0.55);
+      ctx.lineTo(size * 0.44, size * 0.79);
+      ctx.lineTo(size * 0.65, size * 0.50);
+      ctx.lineTo(size * 0.52, size * 0.50);
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.fillStyle = "rgba(255, 251, 235, 0.34)";
+      ctx.beginPath();
+      ctx.moveTo(size * 0.56, size * 0.27);
+      ctx.lineTo(size * 0.36, size * 0.55);
+      ctx.lineTo(size * 0.49, size * 0.55);
+      ctx.lineTo(size * 0.44, size * 0.79);
       ctx.closePath();
       ctx.fill();
       return c.toDataURL("image/png");
@@ -2909,7 +2926,6 @@ window.setFocusWallpaper = (mode, skipSave = false) => {
     }
   });
 
-  if (typeof syncAuthSetupSummary === "function") syncAuthSetupSummary();
   if (!skipSave) {
     flashSettingsSaved();
     if (currentUser) {
@@ -3441,15 +3457,12 @@ function loginSuccess(user) {
 
   if (user.isGuest) {
     startupCustomized = false;
-  } else if (startupCustomized) {
-    user.examTrack = activeExamTrack;
-    user.webTheme = activeWebTheme;
-    user.themeStyle = activeThemeStyle;
-    user.focusWallpaper = currentFocusWallpaper;
-    startupCustomized = false;
-    saveUserToCloud(user);
   } else {
-    if (user.examTrack && SYLLABI[user.examTrack]) {
+    if (startupCustomized) {
+      user.examTrack = activeExamTrack;
+      startupCustomized = false;
+      saveUserToCloud(user);
+    } else if (user.examTrack && SYLLABI[user.examTrack]) {
       activeExamTrack = user.examTrack;
       localStorage.setItem("studypunch_exam_track", user.examTrack);
     }
@@ -3872,7 +3885,7 @@ listen("settingsExportCsvBtn", "click", exportCsv);
 
 // --- Chart.js Telemetry ---
 function renderMultiChartWebAnalytics() {
-  const pal = THEME_CHART_PALETTE[activeWebTheme] || THEME_CHART_PALETTE.sunset;
+  const pal = THEME_CHART_PALETTE[activeWebTheme] || THEME_CHART_PALETTE.arctic;
   const labels7 = [];
   const data7 = [];
   for (let i = 6; i >= 0; i--) {
@@ -4554,7 +4567,7 @@ function render3dFrame(now = performance.now()) {
   haloPhase += 3.2 * dt;
   energyWave = (energyWave + 0.72 * dt) % 1;
   const haloAlpha = 0.38 + 0.36 * Math.sin(haloPhase);
-  const pal = THEME_CHART_PALETTE[activeWebTheme] || THEME_CHART_PALETTE.sunset;
+  const pal = THEME_CHART_PALETTE[activeWebTheme] || THEME_CHART_PALETTE.arctic;
 
   s3dCtx.fillStyle = "#020308";
   s3dCtx.fillRect(0, 0, w, h);
