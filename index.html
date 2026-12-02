@@ -564,6 +564,30 @@
     </div>
   </div>
 
+  <!-- One-Time First Clock-Out Login & Sync Prompt -->
+  <div id="postClockOutLoginBanner" role="dialog" aria-label="Save and sync study progress" style="border-color: var(--card-border)" class="hidden fixed top-4 left-3 right-3 sm:left-auto sm:right-5 sm:w-[380px] z-[128] rounded-2xl bg-zinc-950/95 backdrop-blur-md border p-4 shadow-[0_18px_48px_rgba(0,0,0,0.82)]">
+    <div class="flex items-start gap-3">
+      <span class="w-9 h-9 rounded-xl theme-btn-soft flex items-center justify-center shrink-0">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/></svg>
+      </span>
+      <div class="min-w-0 flex-1">
+        <div class="flex items-start justify-between gap-2">
+          <p class="text-xs font-extrabold text-white">First Session Saved Locally</p>
+          <button type="button" id="dismissPostClockOutLoginBtn" aria-label="Dismiss login prompt" class="text-zinc-400 hover:text-white text-xs leading-none px-1 py-0.5">✕</button>
+        </div>
+        <p class="text-[11px] text-zinc-300 leading-relaxed mt-1">Sign in with Google to sync your progress across devices, or use a Student ID to save locally on this device.</p>
+        <div class="flex flex-wrap items-center gap-2 mt-3">
+          <button type="button" id="postClockOutGoogleBtn" class="clicky px-3 py-1.5 rounded-xl text-[11px] font-extrabold bg-zinc-100 hover:bg-white text-zinc-950 inline-flex items-center gap-1.5">
+            <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" class="w-3.5 h-3.5" alt="" />
+            <span>Continue with Google</span>
+          </button>
+          <button type="button" id="postClockOutStudentBtn" class="clicky px-2.5 py-1.5 rounded-xl text-[11px] font-bold theme-btn-soft">Student ID</button>
+          <button type="button" id="postClockOutLaterBtn" class="clicky px-2 py-1.5 rounded-xl text-[11px] font-semibold text-zinc-400 hover:text-white">Later</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- One-Time Post-Clock-Out App Install Notification -->
   <div id="installNudgeBanner" role="status" aria-live="polite" style="border-color: var(--card-border)" class="hidden fixed top-4 left-3 right-3 sm:left-auto sm:right-5 sm:w-[360px] z-[125] rounded-2xl bg-zinc-950/95 backdrop-blur-md border p-4 shadow-[0_18px_48px_rgba(0,0,0,0.75)]">
     <div class="flex items-start gap-3">
@@ -728,6 +752,19 @@
             </div>
           </div>
         </div>
+        <div class="pt-4 border-t border-white/10 space-y-2.5">
+          <label class="block text-[10px] font-extrabold uppercase tracking-[0.2em] theme-gradient-text">4. Account &amp; Sync Mode</label>
+          <div class="flex flex-wrap items-center justify-between gap-2 bg-black/60 px-3.5 py-2.5 rounded-xl border border-zinc-800">
+            <div class="min-w-0">
+              <p id="settingsAccountLabel" class="text-xs font-bold text-white truncate">Local Workspace (Not Signed In)</p>
+              <p id="settingsSyncSublabel" class="text-[10px] text-zinc-400">Saves on this browser · Sign in with Google to sync across devices</p>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button type="button" id="forceCloudSyncBtn" class="hidden clicky px-3 py-1.5 rounded-lg text-[11px] font-bold theme-btn-soft">Sync Now</button>
+              <button type="button" id="settingsSignInBtn" class="clicky px-3 py-1.5 rounded-lg text-[11px] font-bold theme-btn-primary">Sign In / Sync</button>
+            </div>
+          </div>
+        </div>
         <div class="pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-2">
           <button type="button" id="replayTourBtn" class="clicky px-3.5 py-2 rounded-xl text-xs font-semibold bg-zinc-900 text-zinc-200 border border-zinc-800 inline-flex items-center gap-1.5"><svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg> Feature Tour</button>
           <button type="button" id="installPwaBtn" onclick="openAppInstallModal()" class="clicky px-3.5 py-2 rounded-xl text-xs font-bold theme-btn-primary inline-flex items-center gap-1.5"><svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Install App</button>
@@ -772,8 +809,8 @@
     </div>
   </div>
 
-  <!-- Sign-In / Registration Screen -->
-  <div id="authScreen" class="relative z-10 flex-1 flex flex-col items-center justify-center p-3.5 sm:p-6">
+  <!-- Optional Authentication Screen (Google Cross-Device Sync / Local Student ID) -->
+  <div id="authScreen" class="hidden relative z-10 flex-1 flex flex-col items-center justify-center p-3.5 sm:p-6">
     <div class="luxury-card w-full max-w-md p-5 sm:p-8">
       <div class="flex flex-wrap items-center justify-between gap-2.5 mb-4">
         <div class="flex items-center gap-2.5 min-w-0">
@@ -800,8 +837,8 @@
           </div>
         </div>
         <div class="flex flex-wrap items-center gap-1.5 shrink-0">
+          <button id="backToWorkspaceBtn" type="button" class="clicky px-2.5 py-1 rounded-full text-[10px] font-bold theme-btn-soft whitespace-nowrap inline-flex items-center gap-1">← Workspace</button>
           <button type="button" onclick="maybeLaunchTour(true)" class="clicky px-2.5 py-1 rounded-full text-[10px] font-bold bg-white/10 text-sky-200 border border-white/15 whitespace-nowrap inline-flex items-center gap-1"><svg class="w-3 h-3 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg> Features</button>
-          <button type="button" onclick="openAppInstallModal()" class="clicky px-2.5 py-1 rounded-full text-[10px] font-bold bg-white/10 text-zinc-200 border border-white/15 whitespace-nowrap inline-flex items-center gap-1"><svg class="w-3 h-3 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg> App</button>
         </div>
       </div>
 
@@ -820,25 +857,21 @@
         <button type="button" onclick="setExamTrack('jee', true)" data-track-btn="jee" class="track-switch-btn clicky py-2 px-3 rounded-xl border text-xs font-extrabold inline-flex items-center justify-center gap-1.5"><svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg> JEE 2027</button>
       </div>
 
-      <div class="grid grid-cols-1 gap-2 mb-4">
-        <button id="guestPreviewBtn" type="button" class="clicky w-full flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl theme-btn-soft text-xs font-bold">
-          <span class="flex items-center gap-2 min-w-0"><svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg><span class="truncate">Try Workspace · Timer &amp; Planner</span></span>
-          <span class="shrink-0 text-[10px] uppercase tracking-wider font-extrabold">Preview →</span>
+      <div class="mb-3 rounded-2xl border border-white/15 bg-white/[0.04] p-3">
+        <div class="flex items-center justify-between gap-2 mb-2">
+          <span class="text-[10px] font-extrabold uppercase tracking-[0.16em] theme-gradient-text">Cross-Device Cloud Sync</span>
+          <span class="text-[9px] font-bold px-2 py-0.5 rounded-full theme-btn-soft">Phone · Tablet · PC</span>
+        </div>
+        <button id="googleLoginBtn" type="button" class="clicky w-full flex items-center justify-center gap-3 bg-zinc-100 hover:bg-white text-zinc-950 font-bold py-3 px-4 rounded-xl text-sm">
+          <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" class="w-5 h-5" alt="G" />
+          <span>Continue with Google Account</span>
         </button>
-        <a href="reels.html" aria-label="Try NEET Biology Question Reels" class="clicky w-full flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-gradient-to-r from-orange-500/20 via-rose-500/15 to-pink-500/20 border border-orange-400/35 text-xs font-bold text-orange-100 hover:border-orange-300/60">
-          <span class="flex items-center gap-2 min-w-0"><svg class="w-4 h-4 shrink-0 text-amber-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><polygon points="10 8 16 12 10 16 10 8"/></svg><span class="truncate">Try Question Reels · 5,368 NEET MCQs</span></span>
-          <span class="shrink-0 text-[10px] uppercase tracking-wider font-extrabold text-amber-300">Open →</span>
-        </a>
+        <p class="text-[10px] text-zinc-400 text-center mt-2">Automatically syncs study logs, syllabus, planner &amp; themes across all your devices.</p>
       </div>
 
-      <button id="googleLoginBtn" type="button" class="clicky w-full flex items-center justify-center gap-3 bg-zinc-100 hover:bg-white text-zinc-950 font-bold py-3 px-4 rounded-xl mb-4 text-sm">
-        <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" class="w-5 h-5" alt="G" />
-        <span>Continue with Google Account</span>
-      </button>
-
-      <div class="relative flex py-2 items-center mb-4">
+      <div class="relative flex py-2 items-center mb-3.5">
         <div class="flex-grow border-t border-zinc-800"></div>
-        <span class="mx-3 text-[10px] font-semibold uppercase tracking-[0.2em] text-zinc-500">Or Student ID &amp; PIN</span>
+        <span class="mx-3 text-[10px] font-semibold uppercase tracking-[0.16em] text-zinc-500">Or Local Student ID (This Device)</span>
         <div class="flex-grow border-t border-zinc-800"></div>
       </div>
 
@@ -925,7 +958,7 @@
             <div class="flex items-center gap-1 sm:gap-1.5">
               <span class="font-serif-luxury font-bold theme-gradient-text text-sm sm:text-lg truncate">StudyPunch</span>
               <span id="headerTrackBadge" class="text-[9px] px-1.5 sm:px-2 py-0.5 rounded-full bg-white/10 text-amber-200 border border-white/15 font-extrabold uppercase shrink-0">NEET</span>
-              <span id="navCloudStatus" class="hidden sm:inline-flex text-[9px] px-2 py-0.5 rounded-full theme-btn-soft font-semibold shrink-0">Cloud Live</span>
+              <span id="navCloudStatus" class="inline-flex text-[9px] px-1.5 sm:px-2 py-0.5 rounded-full theme-btn-soft font-semibold shrink-0">Local Guest</span>
             </div>
             <p id="welcomeUserText" class="text-[10px] text-zinc-400 truncate max-w-[115px] sm:max-w-[200px] lg:max-w-xs">Logged in</p>
           </div>
@@ -947,21 +980,11 @@
           <button type="button" onclick="maybeLaunchTour(true)" class="clicky px-2.5 py-1.5 sm:py-2 rounded-xl text-xs font-bold bg-zinc-900 text-sky-200 border border-white/15 inline-flex items-center gap-1.5" title="Interactive Feature Presentation"><svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg><span class="hidden lg:inline">Tour</span></button>
           <button type="button" onclick="openAppInstallModal()" class="clicky px-2.5 py-1.5 sm:py-2 rounded-xl text-xs font-bold bg-zinc-900 text-amber-200 border border-white/15 inline-flex items-center gap-1.5" title="Install StudyPunch App"><svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg><span class="hidden lg:inline">App</span></button>
           <button type="button" id="openSettingsBtn" class="clicky px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-xl text-xs font-bold bg-zinc-900 text-white border border-white/15 inline-flex items-center gap-1.5"><svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span class="hidden sm:inline">Settings</span></button>
-          <button id="logoutBtn" type="button" class="clicky px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-xl text-xs font-semibold bg-zinc-950 text-zinc-400 border border-zinc-800 hover:text-rose-300">Exit</button>
+          <button id="openAuthBtn" type="button" class="clicky px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-xl text-xs font-extrabold theme-btn-primary">Sign In</button>
+          <button id="logoutBtn" type="button" class="hidden clicky px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-xl text-xs font-semibold bg-zinc-950 text-zinc-400 border border-zinc-800 hover:text-rose-300">Sign Out</button>
         </div>
       </div>
     </header>
-
-    <!-- Guest Preview Banner -->
-    <div id="guestPreviewBanner" class="hidden shrink-0 border-b border-white/10 bg-black/75 backdrop-blur-md px-3 sm:px-6 py-2">
-      <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
-        <p class="text-[11px] sm:text-xs font-semibold text-zinc-200 flex flex-wrap items-center gap-2">
-          <span class="px-2 py-0.5 rounded-full text-[9px] font-extrabold uppercase tracking-wider theme-btn-soft">Guest Preview</span>
-          <span>Exploring with sample demo data. Create a free Student ID or sign in with Google to save progress.</span>
-        </p>
-        <button id="guestSignUpCtaBtn" type="button" class="clicky px-3 py-1 rounded-lg text-[11px] font-extrabold theme-btn-primary shrink-0">Save Progress · Sign In →</button>
-      </div>
-    </div>
 
     <!-- 5-Screen Horizontal Viewport -->
     <div id="phoneSliderViewport" class="phone-slider-viewport flex-1 min-h-0">
@@ -1394,9 +1417,16 @@
 let fbDoc = null;
 let fbGetDoc = null;
 let fbSetDoc = null;
+let fbOnSnapshot = null;
 let fbSignInWithPopup = null;
 let fbSignInWithRedirect = null;
 let fbGetRedirectResult = null;
+let fbOnAuthStateChanged = null;
+let fbSignOut = null;
+let cloudUnsub = null;
+let cloudOnlineReady = false;
+let lastClientWriteId = "";
+const clientSessionNonce = Math.random().toString(36).slice(2, 10);
 
 const byId = (id) => document.getElementById(id);
 const listen = (id, eventName, handler) => byId(id)?.addEventListener(eventName, handler);
@@ -2165,60 +2195,142 @@ const firebaseConfig = {
   measurementId: "G-43W16NHSN4"
 };
 
+const isGoogleCloudUser = (user) => Boolean(user && user.authProvider === "google" && user.id && user.id !== "local_guest");
+
+function updateAccountSyncUi(customState = "") {
+  const cloudBadge = byId("cloudBadge");
+  const navCloud = byId("navCloudStatus");
+  const accLabel = byId("settingsAccountLabel");
+  const accSub = byId("settingsSyncSublabel");
+  const forceBtn = byId("forceCloudSyncBtn");
+  const setSignBtn = byId("settingsSignInBtn");
+  const openAuthBtn = byId("openAuthBtn");
+  const logoutBtn = byId("logoutBtn");
+
+  if (!currentUser || currentUser.authProvider === "guest") {
+    if (cloudBadge) cloudBadge.textContent = cloudOnlineReady ? "Google Cloud Ready" : "Local Mode";
+    if (navCloud) navCloud.textContent = "Local Guest";
+    if (openAuthBtn) openAuthBtn.classList.remove("hidden");
+    if (logoutBtn) logoutBtn.classList.add("hidden");
+    if (accLabel) accLabel.textContent = "Local Workspace (Not Signed In)";
+    if (accSub) accSub.textContent = "Saved on this browser · Sign in with Google to sync across devices";
+    if (forceBtn) forceBtn.classList.add("hidden");
+    if (setSignBtn) setSignBtn.classList.remove("hidden");
+    return;
+  }
+
+  if (openAuthBtn) openAuthBtn.classList.add("hidden");
+  if (logoutBtn) logoutBtn.classList.remove("hidden");
+
+  if (currentUser.authProvider === "local") {
+    if (cloudBadge) cloudBadge.textContent = "Local Student ID";
+    if (navCloud) navCloud.textContent = "Local Saved";
+    if (accLabel) accLabel.textContent = `Student ID: ${currentUser.name} (@${currentUser.id})`;
+    if (accSub) accSub.textContent = "Saves locally on this device only (not synced to cloud)";
+    if (forceBtn) forceBtn.classList.add("hidden");
+    if (setSignBtn) setSignBtn.classList.add("hidden");
+    return;
+  }
+
+  const pending = localStorage.getItem("studypunch_pending_cloud_" + currentUser.id) === "1";
+  const online = cloudOnlineReady && navigator.onLine;
+  const statusText = customState || (pending ? "Sync Queued" : online ? "Google Synced" : "Offline · Saved");
+  if (cloudBadge) cloudBadge.textContent = statusText;
+  if (navCloud) navCloud.textContent = statusText;
+  if (accLabel) accLabel.textContent = `Google Sync: ${currentUser.email || currentUser.name}`;
+  if (accSub) {
+    const tStr = currentUser.lastSyncedAt
+      ? `Last synced ${new Date(currentUser.lastSyncedAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}`
+      : "Real-time cross-device sync ready";
+    accSub.textContent = pending ? "Waiting for connection to sync pending changes" : `${tStr} · Synced across devices`;
+  }
+  if (forceBtn) forceBtn.classList.remove("hidden");
+  if (setSignBtn) setSignBtn.classList.add("hidden");
+}
+
 const setCloudStatus = (online) => {
-  byId("cloudBadge").textContent = online ? "Cloud Ready" : "Local Fallback";
-  byId("navCloudStatus").textContent = online ? "Cloud Live" : "Local Mode";
+  cloudOnlineReady = Boolean(online);
+  updateAccountSyncUi();
 };
 setCloudStatus(false);
 
-// Lazy-load Firebase SDKs so offline/blocked environments fall back cleanly to localStorage
-const fbReady = (async () => {
-  try {
-    const [
-      { initializeApp },
-      { getFirestore, doc, getDoc, setDoc },
-      { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult }
-    ] = await Promise.all([
-      import("https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js"),
-      import("https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js"),
-      import("https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js")
-    ]);
-
-    fbDoc = doc;
-    fbGetDoc = getDoc;
-    fbSetDoc = setDoc;
-    fbSignInWithPopup = signInWithPopup;
-    fbSignInWithRedirect = signInWithRedirect;
-    fbGetRedirectResult = getRedirectResult;
-
-    const app = initializeApp(firebaseConfig);
-    db = getFirestore(app);
-    auth = getAuth(app);
-    googleProvider = new GoogleAuthProvider();
-    setCloudStatus(true);
-
-    try {
-      const redirectResult = await fbGetRedirectResult(auth);
-      if (redirectResult?.user) handleGoogleUser(redirectResult.user);
-    } catch {}
-
-    if (currentUser) {
-      const cloudProfile = await fetchUserFromCloud(currentUser.id);
-      if (cloudProfile && (cloudProfile.lastSeenAt || 0) >= (currentUser.lastSeenAt || 0)) {
-        currentUser = cloudProfile;
-        saveLocalUser(cloudProfile);
-        renderDashboard();
-        renderSyllabusTree();
-        renderWeeklySprintBoard();
-      }
-    }
-  } catch {
-    setCloudStatus(false);
-  }
-})();
-
-const withTimeout = (promise, ms = 2200) =>
+const withTimeout = (promise, ms = 8000) =>
   Promise.race([promise, new Promise((_, reject) => setTimeout(() => reject(new Error("Timeout")), ms))]);
+
+function getSessionDedupKey(s) {
+  return s?.id || `${s?.date || ""}|${s?.entryType || ""}|${s?.durationSeconds || 0}|${s?.subject || ""}|${s?.timestamp || 0}`;
+}
+
+function mergeUserProfiles(baseUser, incomingUser, preferIncomingMeta = false) {
+  if (!baseUser) return incomingUser;
+  if (!incomingUser) return baseUser;
+
+  const tombstones = new Set([
+    ...(Array.isArray(baseUser.deletedSessionKeys) ? baseUser.deletedSessionKeys : []),
+    ...(Array.isArray(incomingUser.deletedSessionKeys) ? incomingUser.deletedSessionKeys : [])
+  ]);
+
+  const sessionMap = new Map();
+  const ingest = (list) => {
+    (Array.isArray(list) ? list : []).forEach((s) => {
+      if (!s) return;
+      const k = getSessionDedupKey(s);
+      if (tombstones.has(k)) return;
+      if (!sessionMap.has(k)) sessionMap.set(k, s);
+    });
+  };
+  if (preferIncomingMeta) {
+    ingest(incomingUser.sessions);
+    ingest(baseUser.sessions);
+  } else {
+    ingest(baseUser.sessions);
+    ingest(incomingUser.sessions);
+  }
+  const mergedSessions = Array.from(sessionMap.values())
+    .sort((a, b) => (Number(b.timestamp) || 0) - (Number(a.timestamp) || 0));
+
+  const incomingNewer = preferIncomingMeta && ((incomingUser.lastSeenAt || 0) >= (baseUser.lastSeenAt || 0));
+  const primary = incomingNewer ? incomingUser : baseUser;
+  const secondary = incomingNewer ? baseUser : incomingUser;
+
+  let mergedChecked = { ...(primary.syllabusChecked || {}) };
+  let mergedCheckedAt = { ...(primary.syllabusCheckedAt || {}) };
+  let mergedReason = { ...(primary.syllabusReason || {}) };
+  let mergedSprint = Array.isArray(primary.weeklySprint) ? [...primary.weeklySprint] : [];
+
+  if (!preferIncomingMeta) {
+    Object.keys(secondary.syllabusChecked || {}).forEach((k) => {
+      if (secondary.syllabusChecked[k]) {
+        mergedChecked[k] = true;
+        mergedCheckedAt[k] = Math.max(Number(mergedCheckedAt[k] || 0), Number(secondary.syllabusCheckedAt?.[k] || Date.now()));
+        if (!mergedReason[k] && secondary.syllabusReason?.[k]) mergedReason[k] = secondary.syllabusReason[k];
+      }
+    });
+    const sprintMap = new Map();
+    [...mergedSprint, ...(Array.isArray(secondary.weeklySprint) ? secondary.weeklySprint : [])].forEach((t) => {
+      if (!t?.id) return;
+      const prev = sprintMap.get(t.id);
+      sprintMap.set(t.id, prev ? { ...prev, ...t, done: Boolean(prev.done || t.done) } : t);
+    });
+    mergedSprint = Array.from(sprintMap.values());
+  }
+
+  return {
+    ...primary,
+    email: primary.email || secondary.email || "",
+    name: primary.name || secondary.name || "Student",
+    sessions: mergedSessions,
+    deletedSessionKeys: Array.from(tombstones).slice(-200),
+    syllabusChecked: mergedChecked,
+    syllabusCheckedAt: mergedCheckedAt,
+    syllabusReason: mergedReason,
+    weeklySprint: mergedSprint,
+    activePunchStart: primary.activePunchStart || (!preferIncomingMeta ? secondary.activePunchStart || null : null),
+    activeSubject: primary.activeSubject || (!preferIncomingMeta ? secondary.activeSubject || "" : ""),
+    activeStampText: primary.activeStampText || (!preferIncomingMeta ? secondary.activeStampText || "" : ""),
+    lastSeenAt: Math.max(Number(baseUser.lastSeenAt || 0), Number(incomingUser.lastSeenAt || 0), Date.now())
+  };
+}
 
 function getLocalUsersMap() {
   try {
@@ -2229,7 +2341,12 @@ function getLocalUsersMap() {
 }
 
 function saveLocalUser(user) {
-  if (!user || user.isGuest) return;
+  if (!user) return;
+  if (user.authProvider === "guest" || user.id === "local_guest") {
+    localStorage.setItem("studypunch_guest_user", JSON.stringify(user));
+    localStorage.setItem("studypunch_current_user", JSON.stringify(user));
+    return;
+  }
   const usersMap = getLocalUsersMap();
   usersMap[user.id] = user;
   localStorage.setItem("studypunch_users_map", JSON.stringify(usersMap));
@@ -2237,7 +2354,7 @@ function saveLocalUser(user) {
 }
 
 async function fetchUserFromCloud(userId) {
-  if (!userId || userId === "guest_preview" || !db || !navigator.onLine) return null;
+  if (!userId || userId === "local_guest" || !db || !navigator.onLine) return null;
   try {
     const snap = await withTimeout(fbGetDoc(fbDoc(db, "students", userId)));
     setCloudStatus(true);
@@ -2249,19 +2366,162 @@ async function fetchUserFromCloud(userId) {
 }
 
 async function saveUserToCloud(user) {
-  if (!user || user.isGuest) return false;
+  if (!user) return false;
   user.lastSeenAt = Date.now();
   saveLocalUser(user);
-  if (!db || !navigator.onLine) return false;
+
+  if (!isGoogleCloudUser(user)) {
+    updateAccountSyncUi();
+    return false;
+  }
+
+  localStorage.setItem("studypunch_pending_cloud_" + user.id, "1");
+  if (!db || !navigator.onLine) {
+    updateAccountSyncUi("Offline · Queued");
+    return false;
+  }
+
+  const writeId = `${clientSessionNonce}_${Date.now()}`;
+  lastClientWriteId = writeId;
+  const payload = { ...user, _clientWriteId: writeId };
+  updateAccountSyncUi("Syncing...");
+
   try {
-    await withTimeout(fbSetDoc(fbDoc(db, "students", user.id), user, { merge: true }));
-    setCloudStatus(true);
+    await withTimeout(fbSetDoc(fbDoc(db, "students", user.id), payload, { merge: true }));
+    localStorage.removeItem("studypunch_pending_cloud_" + user.id);
+    user.lastSyncedAt = Date.now();
+    saveLocalUser(user);
+    cloudOnlineReady = true;
+    updateAccountSyncUi("Google Synced");
     return true;
   } catch {
-    setCloudStatus(false);
+    updateAccountSyncUi("Sync Queued");
     return false;
   }
 }
+
+function stopGoogleCloudSync() {
+  if (cloudUnsub) {
+    try { cloudUnsub(); } catch {}
+    cloudUnsub = null;
+  }
+}
+
+function applyRemoteCloudProfile(cloudProfile) {
+  if (!cloudProfile || !isGoogleCloudUser(currentUser)) return;
+  if (cloudProfile._clientWriteId && cloudProfile._clientWriteId === lastClientWriteId) return;
+
+  const merged = mergeUserProfiles(currentUser, cloudProfile, true);
+  currentUser = merged;
+  currentUser.lastSyncedAt = Date.now();
+  saveLocalUser(currentUser);
+
+  if (currentUser.examTrack && SYLLABI[currentUser.examTrack] && currentUser.examTrack !== activeExamTrack) {
+    activeExamTrack = currentUser.examTrack;
+    localStorage.setItem("studypunch_exam_track", currentUser.examTrack);
+    applyExamTrackLabels();
+  }
+  if (currentUser.webTheme && currentUser.webTheme !== activeWebTheme) window.setWebTheme(currentUser.webTheme, true);
+  if (currentUser.themeStyle && currentUser.themeStyle !== activeThemeStyle) window.setThemeStyle(currentUser.themeStyle, true);
+  if (currentUser.focusWallpaper && currentUser.focusWallpaper !== currentFocusWallpaper) window.setFocusWallpaper(currentUser.focusWallpaper, true);
+
+  renderDashboard();
+  renderSyllabusTree(byId("syllabusSearchInput")?.value.trim() || "");
+  renderWeeklySprintBoard();
+  updateAccountSyncUi("Google Synced");
+}
+
+function startGoogleCloudSync(user) {
+  stopGoogleCloudSync();
+  if (!isGoogleCloudUser(user) || !db || !fbOnSnapshot || !fbDoc) return;
+  try {
+    cloudUnsub = fbOnSnapshot(fbDoc(db, "students", user.id), (snap) => {
+      if (snap.metadata?.hasPendingWrites || !snap.exists()) return;
+      applyRemoteCloudProfile(snap.data());
+    }, () => {
+      updateAccountSyncUi();
+    });
+  } catch {}
+}
+
+async function syncGoogleUserNow(user = currentUser) {
+  if (!isGoogleCloudUser(user) || !db || !navigator.onLine) {
+    updateAccountSyncUi();
+    return false;
+  }
+  const hasPending = localStorage.getItem("studypunch_pending_cloud_" + user.id) === "1";
+  const cloudProfile = await fetchUserFromCloud(user.id);
+  if (hasPending) {
+    const merged = cloudProfile ? mergeUserProfiles(user, cloudProfile, false) : user;
+    currentUser = merged;
+    const ok = await saveUserToCloud(currentUser);
+    renderDashboard();
+    renderSyllabusTree(byId("syllabusSearchInput")?.value.trim() || "");
+    renderWeeklySprintBoard();
+    return ok;
+  }
+  if (cloudProfile) applyRemoteCloudProfile(cloudProfile);
+  else return saveUserToCloud(user);
+  return true;
+}
+
+// Lazy-load Firebase SDKs so offline/blocked environments fall back cleanly to localStorage
+const fbReady = (async () => {
+  try {
+    const [
+      { initializeApp },
+      { getFirestore, doc, getDoc, setDoc, onSnapshot },
+      { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, onAuthStateChanged, signOut }
+    ] = await Promise.all([
+      import("https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js"),
+      import("https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js"),
+      import("https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js")
+    ]);
+
+    fbDoc = doc;
+    fbGetDoc = getDoc;
+    fbSetDoc = setDoc;
+    fbOnSnapshot = onSnapshot;
+    fbSignInWithPopup = signInWithPopup;
+    fbSignInWithRedirect = signInWithRedirect;
+    fbGetRedirectResult = getRedirectResult;
+    fbOnAuthStateChanged = onAuthStateChanged;
+    fbSignOut = signOut;
+
+    const app = initializeApp(firebaseConfig);
+    db = getFirestore(app);
+    auth = getAuth(app);
+    googleProvider = new GoogleAuthProvider();
+    googleProvider.setCustomParameters({ prompt: "select_account" });
+    setCloudStatus(true);
+
+    try {
+      const redirectResult = await fbGetRedirectResult(auth);
+      if (redirectResult?.user) await handleGoogleUser(redirectResult.user);
+    } catch {}
+
+    fbOnAuthStateChanged(auth, (fbUser) => {
+      if (fbUser && isGoogleCloudUser(currentUser)) {
+        syncGoogleUserNow(currentUser);
+        startGoogleCloudSync(currentUser);
+      }
+    });
+
+    if (isGoogleCloudUser(currentUser)) {
+      await syncGoogleUserNow(currentUser);
+      startGoogleCloudSync(currentUser);
+    }
+  } catch {
+    setCloudStatus(false);
+  }
+})();
+
+window.addEventListener("online", () => {
+  if (isGoogleCloudUser(currentUser)) syncGoogleUserNow(currentUser);
+});
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "visible" && isGoogleCloudUser(currentUser)) syncGoogleUserNow(currentUser);
+});
 
 const toLocalYMD = (date) =>
   date.getFullYear() +
@@ -2537,19 +2797,44 @@ window.addEventListener("appinstalled", () => {
 });
 
 const INSTALL_NUDGE_KEY = "studypunch_install_nudge_seen";
+const CLOCKOUT_LOGIN_NUDGE_KEY = "studypunch_clockout_login_seen";
 const installNudgeBanner = byId("installNudgeBanner");
+const postClockOutLoginBanner = byId("postClockOutLoginBanner");
 
 function isStandaloneAppMode() {
   return Boolean(window.matchMedia?.("(display-mode: standalone)")?.matches || window.navigator.standalone === true);
 }
 
+function hidePostClockOutLoginBanner() {
+  postClockOutLoginBanner?.classList.add("hidden");
+}
+listen("dismissPostClockOutLoginBtn", "click", hidePostClockOutLoginBanner);
+listen("postClockOutLaterBtn", "click", hidePostClockOutLoginBanner);
+listen("postClockOutStudentBtn", "click", () => {
+  hidePostClockOutLoginBanner();
+  openOptionalAuthScreen("create");
+});
+listen("postClockOutGoogleBtn", "click", async () => {
+  hidePostClockOutLoginBanner();
+  await triggerGoogleSignInFlow();
+});
+
 function maybeShowFirstClockOutInstallNudge() {
-  if (!installNudgeBanner || isStandaloneAppMode() || currentUser?.isGuest) return false;
+  if (!installNudgeBanner || isStandaloneAppMode() || currentUser?.authProvider === "guest") return false;
   if (localStorage.getItem(INSTALL_NUDGE_KEY) === "1" || currentUser?.installNudgeShown) return false;
   localStorage.setItem(INSTALL_NUDGE_KEY, "1");
   if (currentUser) currentUser.installNudgeShown = true;
   installNudgeBanner.classList.remove("hidden");
   return true;
+}
+
+function maybeHandleFirstClockOutNudge() {
+  if (currentUser?.authProvider === "guest" && postClockOutLoginBanner && localStorage.getItem(CLOCKOUT_LOGIN_NUDGE_KEY) !== "1") {
+    localStorage.setItem(CLOCKOUT_LOGIN_NUDGE_KEY, "1");
+    postClockOutLoginBanner.classList.remove("hidden");
+    return true;
+  }
+  return maybeShowFirstClockOutInstallNudge();
 }
 
 function hideInstallNudge() {
@@ -3224,21 +3509,24 @@ createIdForm.addEventListener("submit", async (e) => {
 
   if (!name) { byId("regFullName").focus(); return showAlert("Please enter your full name."); }
   if (!/^[a-z0-9_-]{3,20}$/.test(id)) { byId("regStudentId").focus(); return showAlert("Student ID must be 3–20 letters, numbers, _ or -."); }
+  if (id === "local_guest") { byId("regStudentId").focus(); return showAlert("That ID is reserved. Choose another ID."); }
   if (!/^\d{4}$/.test(pin)) { byId("regPin").focus(); return showAlert("PIN must be exactly 4 digits."); }
   if (pin !== pinConfirm) { byId("regPinConfirm").focus(); return showAlert("PINs do not match."); }
 
   const btn = byId("createIdSubmitBtn");
   const origText = btn.textContent;
   btn.disabled = true;
-  btn.textContent = "Creating ID...";
+  btn.textContent = "Creating Local ID...";
 
   try {
-    const localHit = getLocalUsersMap()[id];
-    if (localHit || await fetchUserFromCloud(id)) return showAlert("ID already exists.");
+    // Student ID accounts are strictly stored locally on this device
+    if (getLocalUsersMap()[id]) return showAlert("Student ID already exists on this device.");
 
-    const newUser = {
+    const baseLocalUser = {
       id,
       name,
+      authProvider: "local",
+      isGuest: false,
       pin,
       targetHours,
       examTrack: activeExamTrack,
@@ -3255,9 +3543,19 @@ createIdForm.addEventListener("submit", async (e) => {
       activeSubject: "",
       createdAt: new Date().toISOString()
     };
+
+    const guestData = getPendingGuestProgress();
+    const newUser = guestData ? mergeUserProfiles(baseLocalUser, guestData, false) : baseLocalUser;
+    newUser.authProvider = "local";
+    newUser.isGuest = false;
+    newUser.id = id;
+    newUser.name = name;
+    newUser.pin = pin;
+    newUser.targetHours = targetHours;
+
+    clearPendingGuestProgress();
     saveLocalUser(newUser);
     loginSuccess(newUser);
-    saveUserToCloud(newUser);
   } catch (err) {
     showAlert(err.message);
   } finally {
@@ -3279,9 +3577,12 @@ signInForm.addEventListener("submit", async (e) => {
   btn.textContent = "Entering...";
 
   try {
-    const user = getLocalUsersMap()[id] || await fetchUserFromCloud(id);
-    if (!user) return showAlert("ID not found.");
+    // Student ID login reads strictly from local browser storage
+    const user = getLocalUsersMap()[id];
+    if (!user) return showAlert("Student ID not found on this device. (Use Google for cross-device accounts.)");
     if (user.pin && user.pin !== pin) return showAlert("Incorrect PIN.");
+    user.authProvider = "local";
+    user.isGuest = false;
     saveLocalUser(user);
     loginSuccess(user);
   } catch (err) {
@@ -3292,15 +3593,53 @@ signInForm.addEventListener("submit", async (e) => {
   }
 });
 
+function getPendingGuestProgress() {
+  if (currentUser?.authProvider === "guest" && (currentUser.sessions?.length || Object.keys(currentUser.syllabusChecked || {}).length || currentUser.weeklySprint?.length)) {
+    return currentUser;
+  }
+  try {
+    const storedGuest = JSON.parse(localStorage.getItem("studypunch_guest_user") || "null");
+    if (storedGuest && (storedGuest.sessions?.length || Object.keys(storedGuest.syllabusChecked || {}).length || storedGuest.weeklySprint?.length)) {
+      return storedGuest;
+    }
+  } catch {}
+  return null;
+}
+
+function clearPendingGuestProgress() {
+  localStorage.removeItem("studypunch_guest_user");
+}
+
 async function handleGoogleUser(gUser) {
-  const id = (gUser.email.split("@")[0].replace(/[^a-zA-Z0-9_-]/g, "").toLowerCase() || "student").slice(0, 20);
-  let user = await fetchUserFromCloud(id) || getLocalUsersMap()[id];
+  const uidId = gUser.uid ? `g_${gUser.uid}` : "";
+  const legacyId = (gUser.email?.split("@")[0]?.replace(/[^a-zA-Z0-9_-]/g, "").toLowerCase() || "student").slice(0, 20);
+  const id = uidId || legacyId;
+
+  let cloudProfile = await fetchUserFromCloud(id);
+  if (!cloudProfile && uidId && legacyId) {
+    const legacyCloud = await fetchUserFromCloud(legacyId);
+    if (legacyCloud && (!legacyCloud.email || legacyCloud.email === gUser.email)) {
+      cloudProfile = legacyCloud;
+    }
+  }
+
+  const localCached = getLocalUsersMap()[id] || (legacyId ? getLocalUsersMap()[legacyId] : null);
+  let user = null;
+
+  if (cloudProfile && localCached) {
+    user = mergeUserProfiles(localCached, cloudProfile, true);
+  } else {
+    user = cloudProfile || localCached;
+  }
+
   if (!user) {
     user = {
       id,
-      name: gUser.displayName || id,
+      uid: gUser.uid || "",
+      name: gUser.displayName || legacyId,
       email: gUser.email || "",
-      pin: "0000",
+      authProvider: "google",
+      isGuest: false,
       targetHours: 6,
       examTrack: activeExamTrack,
       webTheme: activeWebTheme,
@@ -3316,28 +3655,62 @@ async function handleGoogleUser(gUser) {
       activeSubject: "",
       createdAt: new Date().toISOString()
     };
-    await saveUserToCloud(user);
-  } else {
-    saveLocalUser(user);
   }
+
+  // Merge any work the user completed before signing in (like their 1st clock-out!)
+  const guestData = getPendingGuestProgress();
+  if (guestData) {
+    user = mergeUserProfiles(user, guestData, false);
+    clearPendingGuestProgress();
+  }
+
+  user.id = id;
+  user.uid = gUser.uid || user.uid || "";
+  user.email = gUser.email || user.email || "";
+  user.name = gUser.displayName || user.name || legacyId;
+  user.authProvider = "google";
+  user.isGuest = false;
+
+  await saveUserToCloud(user);
   loginSuccess(user);
+  startGoogleCloudSync(user);
 }
 
-listen("googleLoginBtn", "click", async () => {
+async function triggerGoogleSignInFlow() {
   clearAlert();
   await fbReady;
-  if (!auth || !googleProvider || !fbSignInWithPopup) return showAlert("Firebase Auth unavailable.");
+  if (!auth || !googleProvider || !fbSignInWithPopup) {
+    openOptionalAuthScreen("signin");
+    return showAlert("Firebase Auth is unavailable offline. Connect to the internet or use a local Student ID.");
+  }
+  const btn = byId("googleLoginBtn");
+  const origHtml = btn?.innerHTML;
+  if (btn) {
+    btn.disabled = true;
+    btn.textContent = "Connecting Google...";
+  }
   try {
     const result = await fbSignInWithPopup(auth, googleProvider);
     await handleGoogleUser(result.user);
   } catch (err) {
     if ((err?.code === "auth/popup-blocked" || err?.code === "auth/cancelled-popup-request") && fbSignInWithRedirect) {
       fbSignInWithRedirect(auth, googleProvider).catch(() => {});
-    } else {
-      showAlert("Google Sign-In error: " + (err.code || err.message));
+    } else if (err?.code !== "auth/popup-closed-by-user") {
+      openOptionalAuthScreen("signin");
+      const msg = err?.code === "auth/unauthorized-domain"
+        ? "Add this site domain in Firebase Console -> Authentication -> Authorized domains."
+        : ("Google Sign-In error: " + (err?.code || err?.message || "Unknown error"));
+      showAlert(msg);
+    }
+  } finally {
+    if (btn && origHtml) {
+      btn.disabled = false;
+      btn.innerHTML = origHtml;
     }
   }
-});
+}
+
+listen("googleLoginBtn", "click", triggerGoogleSignInFlow);
 
 // --- Retention & DOT Recommendations ---
 function ensureRetentionFields(user) {
@@ -3383,46 +3756,19 @@ function computeTopLeak() {
   return sorted.length ? `${sorted[0][0]} (${sorted[0][1]}x)` : "Balanced";
 }
 
-function buildGuestDemoUser() {
-  const now = Date.now();
-  const syllabus = getActiveSyllabus();
-  const checked = {};
-  const checkedAt = {};
-  const reasons = {};
-  const sampleAges = [1, 9, 19, 28, 3, 14];
-  const sampleTags = ["", "Formula Slip", "Concept Gap", "Forgot NCERT Line", "", "Concept Gap"];
-  let idxPick = 0;
-
-  syllabus.forEach((subj) => {
-    const firstCh = subj.units?.[0]?.chapters?.[0];
-    if (!firstCh) return;
-    firstCh.subtopics.slice(0, 2).forEach((_, subIdx) => {
-      const key = `${firstCh.id}_${subIdx}`;
-      checked[key] = true;
-      checkedAt[key] = now - sampleAges[idxPick % sampleAges.length] * DAY_MS;
-      const tag = sampleTags[idxPick % sampleTags.length];
-      if (tag) reasons[key] = tag;
-      idxPick++;
-    });
-  });
-
-  const subjNames = syllabus.map((s) => s.subject);
-  const demoSessions = [0, 1, 2, 3, 4].map((offset, i) => ({
-    date: toLocalYMD(new Date(now - offset * DAY_MS)),
-    subject: `${subjNames[i % subjNames.length]}: NCERT Core Practice`,
-    durationSeconds: [5400, 7200, 6300, 8100, 4800][i],
-    entryType: i === 0 ? "live" : "manual",
-    reasonTag: i === 2 ? "Formula Slip" : "",
-    timestamp: now - offset * DAY_MS
-  }));
-
-  const dayNames = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
-  const todayDay = dayNames[new Date().getDay()];
-  const tomorrowDay = dayNames[(new Date().getDay() + 1) % 7];
-
+function createLocalGuestUser() {
+  try {
+    const saved = JSON.parse(localStorage.getItem("studypunch_guest_user") || "null");
+    if (saved && saved.id === "local_guest") {
+      saved.authProvider = "guest";
+      saved.isGuest = true;
+      return saved;
+    }
+  } catch {}
   return {
-    id: "guest_preview",
-    name: "Guest Preview",
+    id: "local_guest",
+    name: "Guest Workspace",
+    authProvider: "guest",
     isGuest: true,
     targetHours: 6,
     examTrack: activeExamTrack,
@@ -3430,28 +3776,36 @@ function buildGuestDemoUser() {
     themeStyle: activeThemeStyle,
     focusWallpaper: currentFocusWallpaper,
     stampFormat: currentStampFormat,
-    sessions: demoSessions,
-    syllabusChecked: checked,
-    syllabusCheckedAt: checkedAt,
-    syllabusReason: reasons,
-    weeklySprint: [
-      { id: "gp1", day: todayDay, title: `${subjNames[0]}: Timed PYQ Drill (45 mins)`, done: false },
-      { id: "gp2", day: todayDay, title: `${subjNames[1]}: Mechanism & Formula Review`, done: true },
-      { id: "gp3", day: tomorrowDay, title: `${subjNames[2] || subjNames[0]}: Active Recall Revision`, done: false }
-    ],
+    sessions: [],
+    syllabusChecked: {},
+    syllabusCheckedAt: {},
+    syllabusReason: {},
+    weeklySprint: [],
     activePunchStart: null,
     activeSubject: "",
     createdAt: new Date().toISOString()
   };
 }
 
-listen("guestPreviewBtn", "click", () => {
+function openOptionalAuthScreen(tab = "signin") {
   clearAlert();
-  loginSuccess(buildGuestDemoUser());
-});
+  hidePostClockOutLoginBanner();
+  byId("settingsModal")?.classList.add("hidden");
+  appScreen.classList.add("hidden");
+  document.body.classList.remove("in-app");
+  authScreen.classList.remove("hidden");
+  if (tab === "create") {
+    byId("tabCreateId")?.click();
+    byId("regFullName")?.focus();
+  } else {
+    byId("tabSignIn")?.click();
+  }
+}
 
 function loginSuccess(user) {
   currentUser = user;
+  if (!user.authProvider) user.authProvider = user.isGuest ? "guest" : (user.email ? "google" : "local");
+  user.isGuest = user.authProvider === "guest";
   if (!Array.isArray(user.sessions)) user.sessions = [];
   ensureRetentionFields(user);
 
@@ -3480,8 +3834,8 @@ function loginSuccess(user) {
   }
   if (user.stampFormat) window.setStampFormat(user.stampFormat, true);
 
-  byId("guestPreviewBanner")?.classList.toggle("hidden", !user.isGuest);
-  if (byId("logoutBtn")) byId("logoutBtn").textContent = user.isGuest ? "Exit Preview" : "Exit";
+  saveLocalUser(user);
+  updateAccountSyncUi();
 
   authScreen.classList.add("hidden");
   document.body.classList.add("in-app");
@@ -3492,10 +3846,11 @@ function loginSuccess(user) {
   renderSyllabusTree();
   renderWeeklySprintBoard();
   slideToScreen(0);
-  if (!user.isGuest) maybeLaunchTour();
 }
 
-function exitAppSession(openCreateTab = false) {
+async function signOutToGuestWorkspace(showAuth = true) {
+  stopGoogleCloudSync();
+  try { await fbSignOut?.(auth); } catch {}
   if (timerInterval) clearInterval(timerInterval);
   if (qdRunning) {
     qdRunning = false;
@@ -3505,26 +3860,33 @@ function exitAppSession(openCreateTab = false) {
   }
   stopFocusSoundtrack();
   syncWallpaperCanvasLayer(false);
-  localStorage.removeItem("studypunch_current_user");
-  currentUser = null;
-  byId("guestPreviewBanner")?.classList.add("hidden");
-  if (byId("logoutBtn")) byId("logoutBtn").textContent = "Exit";
   byId("installNudgeBanner")?.classList.add("hidden");
+  hidePostClockOutLoginBanner();
   byId("settingsModal")?.classList.add("hidden");
   byId("appInstallModal")?.classList.add("hidden");
   byId("revisionReasonModal")?.classList.add("hidden");
   zeroDistractionOverlay.classList.add("hidden");
-  appScreen.classList.add("hidden");
-  document.body.classList.remove("in-app");
-  authScreen.classList.remove("hidden");
-  if (openCreateTab) {
-    byId("tabCreateId")?.click();
-    byId("regFullName")?.focus();
-  }
+
+  const guest = createLocalGuestUser();
+  loginSuccess(guest);
+  if (showAuth) openOptionalAuthScreen("signin");
 }
 
-listen("logoutBtn", "click", () => exitAppSession(false));
-listen("guestSignUpCtaBtn", "click", () => exitAppSession(true));
+listen("openAuthBtn", "click", () => openOptionalAuthScreen("signin"));
+listen("settingsSignInBtn", "click", () => openOptionalAuthScreen("signin"));
+listen("backToWorkspaceBtn", "click", () => {
+  if (!currentUser) loginSuccess(createLocalGuestUser());
+  else {
+    authScreen.classList.add("hidden");
+    document.body.classList.add("in-app");
+    appScreen.classList.remove("hidden");
+  }
+});
+listen("logoutBtn", "click", () => signOutToGuestWorkspace(true));
+listen("forceCloudSyncBtn", "click", async () => {
+  await syncGoogleUserNow(currentUser);
+  flashSettingsSaved();
+});
 
 const formatHMS = (sec) =>
   [Math.floor(sec / 3600), Math.floor((sec % 3600) / 60), Math.floor(sec % 60)]
@@ -3710,7 +4072,12 @@ listen("dotRefreshBtn", "click", renderDotRecommendations);
 // --- Dashboard Render & Focus Timer ---
 function renderDashboard() {
   if (!currentUser) return;
-  byId("welcomeUserText").textContent = currentUser.isGuest ? "Guest Preview · Demo Mode" : `${currentUser.name} (@${currentUser.id})`;
+  byId("welcomeUserText").textContent = currentUser.authProvider === "guest"
+    ? "Guest · Local Only"
+    : currentUser.authProvider === "google"
+      ? `${currentUser.name} · Google Sync`
+      : `${currentUser.name} (@${currentUser.id} · Local)`;
+  updateAccountSyncUi();
 
   const todayStr = toLocalYMD(new Date());
   let todaySeconds = 0;
@@ -3803,7 +4170,7 @@ async function triggerClockOut() {
   byId("sessionSubjectInput").value = "";
 
   try { if (document.fullscreenElement) document.exitFullscreen?.().catch(() => {}); } catch {}
-  maybeShowFirstClockOutInstallNudge();
+  maybeHandleFirstClockOutNudge();
   renderDashboard();
   await saveUserToCloud(currentUser);
 }
@@ -3838,7 +4205,10 @@ byId("manualEntryForm").addEventListener("submit", async (e) => {
 
 window.deleteStudySession = async (index) => {
   if (!currentUser) return;
-  currentUser.sessions.splice(index, 1);
+  const [removed] = currentUser.sessions.splice(index, 1);
+  if (removed) {
+    currentUser.deletedSessionKeys = [...(currentUser.deletedSessionKeys || []), getSessionDedupKey(removed)].slice(-200);
+  }
   renderDashboard();
   await saveUserToCloud(currentUser);
 };
@@ -6017,6 +6387,7 @@ listen("qdStopSaveBtn", "click", async () => {
     });
     renderDashboard();
     await saveUserToCloud(currentUser);
+    maybeHandleFirstClockOutNudge();
   }
 
   qdTotalElapsed = 0;
@@ -6027,22 +6398,17 @@ listen("qdStopSaveBtn", "click", async () => {
 
 updateQDrillUI();
 
-// --- Restore Session on Boot ---
+// --- Start Directly in Workspace (Optional Login) ---
 try {
   const cachedUser = JSON.parse(localStorage.getItem("studypunch_current_user") || "null");
   if (cachedUser?.id) {
     loginSuccess(cachedUser);
-    fetchUserFromCloud(cachedUser.id).then((cloudUser) => {
-      if (cloudUser) {
-        currentUser = cloudUser;
-        saveLocalUser(cloudUser);
-        renderDashboard();
-        renderSyllabusTree();
-        renderWeeklySprintBoard();
-      }
-    });
+  } else {
+    loginSuccess(createLocalGuestUser());
   }
-} catch {}
+} catch {
+  loginSuccess(createLocalGuestUser());
+}
 </script>
 </body>
 </html>
