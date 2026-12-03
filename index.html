@@ -1313,17 +1313,20 @@
               </div>
             </div>
 
-            <!-- Planner.AI Smart High-Marks Scheduler -->
+            <!-- Planner.AI Smart Sentence-to-NCERT Scheduler -->
             <div id="plannerAiPanel" class="mb-5 rounded-2xl bg-black/60 border border-white/15 p-3.5 sm:p-5 space-y-3">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <div class="flex items-center gap-2">
                   <span class="px-2 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider theme-btn-primary">Planner.AI</span>
-                  <span class="text-xs sm:text-sm font-bold text-white">High-Marks Chapter Order &amp; Full Schedule Builder</span>
+                  <span class="text-xs sm:text-sm font-bold text-white">Sentence Extractor, Study Order &amp; NCERT Sync</span>
                 </div>
-                <span id="plannerAiTrackPill" class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-white/10 text-zinc-300 border border-white/10">NEET PCB Weightage Engine</span>
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span id="plannerAiNcertSyncPill" class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-400/30">NCERT Sync Ready</span>
+                  <span id="plannerAiTrackPill" class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-white/10 text-zinc-300 border border-white/10">NEET PCB Weightage Engine</span>
+                </div>
               </div>
-              <div class="grid grid-cols-1 sm:grid-cols-12 gap-2">
-                <input id="plannerAiInput" type="text" placeholder="Enter chapter or topic names (e.g. Molecular Basis, Electrostatics, Thermodynamics, Optics)..." class="sm:col-span-6 px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-white/15 text-white text-xs" />
+              <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 items-stretch">
+                <textarea id="plannerAiInput" rows="2" placeholder="Write any sentence or chapter list (e.g. 'I have test in 5 days, I want to study biomolecules, cell cycle, electrostatics and current electricity from NCERT')..." class="sm:col-span-6 px-3.5 py-2 rounded-xl bg-zinc-950 border border-white/15 text-white text-xs resize-none leading-relaxed"></textarea>
                 <select id="plannerAiHorizonSelect" class="sm:col-span-2 px-2.5 py-2.5 rounded-xl bg-zinc-950 border border-white/15 text-white text-xs font-bold">
                   <option value="7">7-Day Week</option>
                   <option value="5">5-Day Sprint</option>
@@ -1334,25 +1337,32 @@
                   <option value="3">Intense (3/day)</option>
                   <option value="1">Light (1/day)</option>
                 </select>
-                <button type="button" id="plannerAiRunBtn" class="sm:col-span-2 clicky py-2.5 px-3 rounded-xl theme-btn-primary font-extrabold text-xs inline-flex items-center justify-center gap-1">✦ Plan Now</button>
+                <button type="button" id="plannerAiRunBtn" class="sm:col-span-2 clicky py-2.5 px-3 rounded-xl theme-btn-primary font-extrabold text-xs inline-flex items-center justify-center gap-1">✦ Analyze &amp; Plan</button>
               </div>
-              <div id="plannerAiPresets" class="flex flex-wrap items-center gap-1.5">
-                <span class="text-[10px] font-bold uppercase tracking-wider text-zinc-400 mr-1">Quick AI Fill:</span>
-                <button type="button" onclick="runPlannerAiPreset('highmarks')" class="clicky px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/15 text-[10px] font-bold text-zinc-200 border border-white/15">Top High-Marks Overall</button>
-                <button type="button" onclick="runPlannerAiPreset('bio_math')" id="plannerAiPresetSubj3" class="clicky px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/15 text-[10px] font-bold text-zinc-200 border border-white/15">High-Yield Biology</button>
-                <button type="button" onclick="runPlannerAiPreset('physics')" class="clicky px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/15 text-[10px] font-bold text-zinc-200 border border-white/15">High-Yield Physics</button>
-                <button type="button" onclick="runPlannerAiPreset('chemistry')" class="clicky px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/15 text-[10px] font-bold text-zinc-200 border border-white/15">High-Yield Chemistry</button>
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div id="plannerAiPresets" class="flex flex-wrap items-center gap-1.5">
+                  <span class="text-[10px] font-bold uppercase tracking-wider text-zinc-400 mr-1">Quick AI Fill:</span>
+                  <button type="button" onclick="runPlannerAiPreset('highmarks')" class="clicky px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/15 text-[10px] font-bold text-zinc-200 border border-white/15">Top High-Marks Overall</button>
+                  <button type="button" onclick="runPlannerAiPreset('bio_math')" id="plannerAiPresetSubj3" class="clicky px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/15 text-[10px] font-bold text-zinc-200 border border-white/15">High-Yield Biology</button>
+                  <button type="button" onclick="runPlannerAiPreset('physics')" class="clicky px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/15 text-[10px] font-bold text-zinc-200 border border-white/15">High-Yield Physics</button>
+                  <button type="button" onclick="runPlannerAiPreset('chemistry')" class="clicky px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/15 text-[10px] font-bold text-zinc-200 border border-white/15">High-Yield Chemistry</button>
+                </div>
+                <label class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-zinc-300 cursor-pointer select-none">
+                  <input id="plannerAiIncludePrereqs" type="checkbox" checked class="rounded border-zinc-700 bg-zinc-900 accent-amber-400" />
+                  <span>Auto-add unmastered NCERT foundations first</span>
+                </label>
               </div>
               <div id="plannerAiOutput" class="hidden pt-3 border-t border-white/10 space-y-3">
+                <div id="plannerAiExtracted" class="flex flex-wrap items-center gap-1.5"></div>
                 <div id="plannerAiStrategy" class="p-3 rounded-xl bg-white/5 border border-white/15 text-xs text-zinc-200"></div>
                 <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">
                   <div class="space-y-2">
-                    <p class="text-[10px] font-extrabold uppercase tracking-[0.18em] theme-gradient-text">1. Sorted By High Marks (Study Order)</p>
-                    <div id="plannerAiRanking" class="space-y-1.5 max-h-60 overflow-y-auto pr-1"></div>
+                    <p class="text-[10px] font-extrabold uppercase tracking-[0.18em] theme-gradient-text">1. What To Study First -> Next (High Marks + Dependency)</p>
+                    <div id="plannerAiRanking" class="space-y-1.5 max-h-64 overflow-y-auto pr-1"></div>
                   </div>
                   <div class="space-y-2">
-                    <p class="text-[10px] font-extrabold uppercase tracking-[0.18em] theme-gradient-text">2. Auto-Scheduled Week / Calendar Plan</p>
-                    <div id="plannerAiSchedulePreview" class="space-y-1.5 max-h-60 overflow-y-auto pr-1"></div>
+                    <p class="text-[10px] font-extrabold uppercase tracking-[0.18em] theme-gradient-text">2. NCERT-Synced Daily Schedule</p>
+                    <div id="plannerAiSchedulePreview" class="space-y-1.5 max-h-64 overflow-y-auto pr-1"></div>
                   </div>
                 </div>
                 <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-white/10">
@@ -4657,6 +4667,7 @@ window.toggleSubtopicCheck = async (topicKey) => {
   }
   renderSyllabusTree(byId("syllabusSearchInput").value.trim());
   renderDashboard();
+  if (typeof updatePlannerNcertSyncPill === "function") updatePlannerNcertSyncPill();
   await saveUserToCloud(currentUser);
 };
 
@@ -4685,6 +4696,7 @@ window.toggleWholeChapter = async (chapterId, shouldCheck) => {
   openFolders[chapterId] = true;
   renderSyllabusTree(byId("syllabusSearchInput").value.trim());
   renderDashboard();
+  if (typeof updatePlannerNcertSyncPill === "function") updatePlannerNcertSyncPill();
   await saveUserToCloud(currentUser);
 };
 
@@ -5502,8 +5514,9 @@ function renderSprintTaskCard(t) {
 
   const badges = [
     t.marks ? `<span class="px-1.5 py-0.5 rounded bg-white/10 text-[9px] font-extrabold text-amber-200 border border-white/10">+${Number(t.marks)}M</span>` : "",
+    t.ncertRef ? `<button type="button" onclick="jumpToNcertChapter('${escHtml(t.chapterId || "")}')" class="px-1.5 py-0.5 rounded bg-emerald-500/15 hover:bg-emerald-500/25 text-[9px] font-bold text-emerald-200 border border-emerald-400/25" title="Open chapter in NCERT Syllabus Tracker">${escHtml(t.ncertRef)} ↗</button>` : "",
     t.aiPlanned ? `<span class="px-1.5 py-0.5 rounded bg-white/10 text-[9px] font-bold text-zinc-300">AI</span>` : "",
-    st === "confirmed" ? `<span class="px-1.5 py-0.5 rounded bg-emerald-500/20 text-[9px] font-extrabold text-emerald-300">Confirmed</span>` : ""
+    st === "confirmed" ? `<span class="px-1.5 py-0.5 rounded bg-emerald-500/20 text-[9px] font-extrabold text-emerald-300">${t.ncertSynced ? "Confirmed · NCERT ✓" : "Confirmed"}</span>` : ""
   ].filter(Boolean).join("");
 
   const reconfirmRow =
@@ -5655,6 +5668,7 @@ function renderWeeklySprintBoard() {
   if (byId("sprintWeekRangeLabel")) {
     byId("sprintWeekRangeLabel").textContent = `Week: ${formatShortDate(plannerWeekMondayIso)} - ${formatShortDate(weekEndIso)}`;
   }
+  if (typeof updatePlannerNcertSyncPill === "function") updatePlannerNcertSyncPill();
 
   const isViewingCurrentWeek = plannerWeekMondayIso === getWeekMondayIso(todayIso);
   byId("weeklySprintGrid").innerHTML = SPRINT_DAYS.map((day, idx) => {
@@ -5718,7 +5732,107 @@ listen("togglePlannerAiBtn", "click", () => {
   byId("plannerAiPanel")?.classList.toggle("hidden");
 });
 
-// --- Planner.AI Chapter Weightage Database & High-Marks Scheduler ---
+// --- Planner.AI Sentence NLP, NCERT Mapping & Dependency Sequencer ---
+const NCERT_CHAPTER_REF = {
+  // Biology Class 11 & 12
+  b11_1: { ref: "NCERT Cl.11 Bio Ch 1", focus: "Taxonomic categories table & binomial rules" },
+  b11_2: { ref: "NCERT Cl.11 Bio Ch 2", focus: "5-Kingdom table 2.1, fungi classes & viroids" },
+  b11_3: { ref: "NCERT Cl.11 Bio Ch 3", focus: "Algae pigments table 3.1 & life cycles" },
+  b11_4: { ref: "NCERT Cl.11 Bio Ch 4", focus: "Phylum symmetry, coelom & examples tables" },
+  b11_5: { ref: "NCERT Cl.11 Bio Ch 5", focus: "Floral formulae, aestivation & placentation figs" },
+  b11_6: { ref: "NCERT Cl.11 Bio Ch 6", focus: "Dicot vs monocot stem/root TS diagrams" },
+  b11_7: { ref: "NCERT Cl.11 Bio Ch 7", focus: "Frog morphology, heart & digestive tract" },
+  b11_8: { ref: "NCERT Cl.11 Bio Ch 8", focus: "Organelle functions, 70S/80S & endomembrane system" },
+  b11_9: { ref: "NCERT Cl.11 Bio Ch 9", focus: "Enzyme graphs, amino acids & Table 9.5 metabolites" },
+  b11_10: { ref: "NCERT Cl.11 Bio Ch 10", focus: "Meiosis I Prophase-I 5 substages & ploidy count" },
+  b11_11: { ref: "NCERT Cl.11 Bio Ch 11", focus: "Z-scheme, chemiosmosis fig & C3 vs C4 table" },
+  b11_12: { ref: "NCERT Cl.11 Bio Ch 12", focus: "Glycolysis steps, Krebs enzymes & ATP/RQ summary" },
+  b11_13: { ref: "NCERT Cl.11 Bio Ch 13", focus: "Auxin/GA/ABA roles & arithmetic vs geometric growth" },
+  b11_14: { ref: "NCERT Cl.11 Bio Ch 14", focus: "Lung capacities Eq, O2 dissociation curve & disorders" },
+  b11_15: { ref: "NCERT Cl.11 Bio Ch 15", focus: "Blood group compatibility, ECG waves & double circ" },
+  b11_16: { ref: "NCERT Cl.11 Bio Ch 16", focus: "Nephron diagram, counter-current & RAAS pathway" },
+  b11_17: { ref: "NCERT Cl.11 Bio Ch 17", focus: "Sarcomere sliding filament & joint/bone types" },
+  b11_18: { ref: "NCERT Cl.11 Bio Ch 18", focus: "Action potential Na+/K+ & brain functional areas" },
+  b11_19: { ref: "NCERT Cl.11 Bio Ch 19", focus: "Pituitary, thyroid & steroid hormone mechanisms" },
+  b12_1: { ref: "NCERT Cl.12 Bio Ch 1", focus: "Anther layers, 7-cell 8-nucleate embryo sac & pollinators" },
+  b12_2: { ref: "NCERT Cl.12 Bio Ch 2", focus: "Spermatogenesis/oogenesis chart & LH/FSH day-14 curve" },
+  b12_3: { ref: "NCERT Cl.12 Bio Ch 3", focus: "IUD types, STI curable lines & GIFT/ZIFT/ICSI" },
+  b12_4: { ref: "NCERT Cl.12 Bio Ch 4", focus: "Dihybrid ratios, linkage crosses & Mendelian pedigree" },
+  b12_5: { ref: "NCERT Cl.12 Bio Ch 5", focus: "Hershey-Chase, transcription unit, Lac Operon & VNTR" },
+  b12_6: { ref: "NCERT Cl.12 Bio Ch 6", focus: "Hardy-Weinberg p+q=1, Miller exp & adaptive radiation" },
+  b12_7: { ref: "NCERT Cl.12 Bio Ch 7", focus: "Malaria lifecycle fig, Ab Y-diagram & ELISA/AIDS" },
+  b12_8: { ref: "NCERT Cl.12 Bio Ch 8", focus: "Microbes table (statins, cyclosporin, STP BOD)" },
+  b12_9: { ref: "NCERT Cl.12 Bio Ch 9", focus: "pBR322 ori/rop sites, EcoRI palindrome & PCR cycles" },
+  b12_10: { ref: "NCERT Cl.12 Bio Ch 10", focus: "Cry genes, Meloidegyne RNAi, pro-insulin & ADA" },
+  b12_11: { ref: "NCERT Cl.12 Bio Ch 11", focus: "Population interactions (+/-/0 table) & Verhulst Eq" },
+  b12_12: { ref: "NCERT Cl.12 Bio Ch 12", focus: "GPP/NPP formula, 10% flow & ecological pyramids" },
+  b12_13: { ref: "NCERT Cl.12 Bio Ch 13", focus: "Species-area log curve, Evil Quartet & biodiversity stats" },
+  // Physics Class 11 & 12
+  p11_1: { ref: "NCERT Cl.11 Phys Ch 1", focus: "Significant figures, dimensional homogeneity & Back-Ex" },
+  p11_2: { ref: "NCERT Cl.11 Phys Ch 2", focus: "v-t / x-t graph slopes, free fall & relative velocity" },
+  p11_3: { ref: "NCERT Cl.11 Phys Ch 3", focus: "Projectile trajectory, rain-man & centripetal accel" },
+  p11_4: { ref: "NCERT Cl.11 Phys Ch 4", focus: "FBD pulley systems, static friction & banked curves" },
+  p11_5: { ref: "NCERT Cl.11 Phys Ch 5", focus: "Work-energy theorem, spring PE & 1D/2D collisions" },
+  p11_6: { ref: "NCERT Cl.11 Phys Ch 6", focus: "MI Table 6.1, parallel axis & pure rolling eq" },
+  p11_7: { ref: "NCERT Cl.11 Phys Ch 7", focus: "Depth/altitude g, orbital/escape speed & Kepler III" },
+  p11_8: { ref: "NCERT Cl.11 Phys Ch 8", focus: "Stress-strain curve, Young modulus & elastic energy" },
+  p11_9: { ref: "NCERT Cl.11 Phys Ch 9", focus: "Bernoulli theorem, Torricelli, Stokes terminal vel & soap bubble" },
+  p11_10: { ref: "NCERT Cl.11 Phys Ch 10", focus: "Calorimetry mixing, conduction rods & Newton cooling" },
+  p11_11: { ref: "NCERT Cl.11 Phys Ch 11", focus: "First Law sign convention, PV work, Cp-Cv & Carnot" },
+  p11_12: { ref: "NCERT Cl.11 Phys Ch 12", focus: "v_rms ratios, degrees of freedom & mean free path" },
+  p11_13: { ref: "NCERT Cl.11 Phys Ch 13", focus: "SHM phase/PE-KE curves, series/parallel springs" },
+  p11_14: { ref: "NCERT Cl.11 Phys Ch 14", focus: "Organ pipe harmonics, beats & Doppler shift signs" },
+  p12_1: { ref: "NCERT Cl.12 Phys Ch 1", focus: "Dipole torque/field & Gauss Law flux Examples 1.11-1.13" },
+  p12_2: { ref: "NCERT Cl.12 Phys Ch 2", focus: "Equipotential surfaces, slab dielectric & RC energy" },
+  p12_3: { ref: "NCERT Cl.12 Phys Ch 3", focus: "Drift velocity eq, Kirchhoff loops & Wheatstone Examples" },
+  p12_4: { ref: "NCERT Cl.12 Phys Ch 4", focus: "Biot-Savart coil axis, Ampere solenoid & galvanometer" },
+  p12_5: { ref: "NCERT Cl.12 Phys Ch 5", focus: "Magnetic dipole axial/eq & dia/para/ferro table" },
+  p12_6: { ref: "NCERT Cl.12 Phys Ch 6", focus: "Faraday flux, Lenz polarity, motional EMF & mutual M" },
+  p12_7: { ref: "NCERT Cl.12 Phys Ch 7", focus: "LCR phasors, resonance Q-factor & transformer loss" },
+  p12_8: { ref: "NCERT Cl.12 Phys Ch 8", focus: "Displacement current & EM wave spectrum table" },
+  p12_9: { ref: "NCERT Cl.12 Phys Ch 9", focus: "TIR critical angle, Lensmaker, prism delta_min & telescope" },
+  p12_10: { ref: "NCERT Cl.12 Phys Ch 10", focus: "YDSE fringe width, single-slit diffraction & Brewster law" },
+  p12_11: { ref: "NCERT Cl.12 Phys Ch 11", focus: "Einstein photoelectric eq, stopping potential & de Broglie" },
+  p12_12: { ref: "NCERT Cl.12 Phys Ch 12", focus: "Bohr r_n/E_n formulas & Lyman/Balmer series ratios" },
+  p12_13: { ref: "NCERT Cl.12 Phys Ch 13", focus: "BE/nucleon graph, nuclear density & half-life decay" },
+  p12_14: { ref: "NCERT Cl.12 Phys Ch 14", focus: "Forward/reverse IV curve, Zener regulator & logic gates" },
+  // Chemistry Class 11 & 12
+  c11_1: { ref: "NCERT Cl.11 Chem Ch 1", focus: "Molarity/molality, empirical formula & limiting reagent" },
+  c11_2: { ref: "NCERT Cl.11 Chem Ch 2", focus: "Quantum numbers, radial nodes & Hund/Aufbau rules" },
+  c11_3: { ref: "NCERT Cl.11 Chem Ch 3", focus: "IE & electron gain enthalpy exceptions across Periods" },
+  c11_4: { ref: "NCERT Cl.11 Chem Ch 4", focus: "VSEPR shapes table, dipole moment & MOT bond order" },
+  c11_5: { ref: "NCERT Cl.11 Chem Ch 5", focus: "dH = dU + dn_gRT, Hess cycles & dG = dH - TdS" },
+  c11_6: { ref: "NCERT Cl.11 Chem Ch 6", focus: "Kp = Kc(RT)^dn, Henderson buffer pH & Ksp solubility" },
+  c11_7: { ref: "NCERT Cl.11 Chem Ch 7", focus: "Oxidation states (CrO5/H2SO5), disproportionation & Eq" },
+  c11_8: { ref: "NCERT Cl.11 Chem Ch 8", focus: "IUPAC priority, +I/-I/hyperconjugation & Lassaigne test" },
+  c11_9: { ref: "NCERT Cl.11 Chem Ch 9", focus: "Conformations, Markovnikov/ozonolysis & benzene EAS" },
+  c12_1: { ref: "NCERT Cl.12 Chem Ch 1", focus: "Raoult azeotropes, dTb/dTf/pi & Van't Hoff i factor" },
+  c12_2: { ref: "NCERT Cl.12 Chem Ch 2", focus: "Nernst eq at 298K, Kohlrausch Lambda_m & Faraday" },
+  c12_3: { ref: "NCERT Cl.12 Chem Ch 3", focus: "First-order t1/2 & log graphs + Arrhenius plot" },
+  c12_pblock: { ref: "NCERT Cl.12 Chem p-Block", focus: "Inert pair effect, Xe fluorides & oxoacid structures" },
+  c12_4: { ref: "NCERT Cl.12 Chem Ch 4", focus: "KMnO4/K2Cr2O7 reactions, E0 anomalies & lanthanoids" },
+  c12_5: { ref: "NCERT Cl.12 Chem Ch 5", focus: "IUPAC naming, geometrical/optical isomers & CFT t2g/eg" },
+  c12_6: { ref: "NCERT Cl.12 Chem Ch 6", focus: "SN1 vs SN2 reactivity order, Saytzeff & aryl halides" },
+  c12_7: { ref: "NCERT Cl.12 Chem Ch 7", focus: "Acidity of phenols, Lucas, Reimer-Tiemann & Williamson" },
+  c12_8: { ref: "NCERT Cl.12 Chem Ch 8", focus: "Aldol/Cannizzaro, Tollens/Fehling & pKa acid order" },
+  c12_9: { ref: "NCERT Cl.12 Chem Ch 9", focus: "Amine basicity (aq/gas phase), Hinsberg & diazonium" },
+  c12_10: { ref: "NCERT Cl.12 Chem Ch 10", focus: "Glucose/sucrose linkage, zwitterion & DNA/vitamins" },
+  // Mathematics Class 11 & 12
+  m11_1: { ref: "NCERT Cl.11/12 Math Ch 1", focus: "Equivalence relation checks & invertible functions" },
+  m11_2: { ref: "NCERT Cl.11 Math Ch 4", focus: "Euler/Argand geometry, omega roots & quadratic sign" },
+  m11_3: { ref: "NCERT Cl.11 Math Ch 6-8", focus: "AP/GP sums, Binomial general term & P&C distribution" },
+  m11_4: { ref: "NCERT Cl.11/12 Calc Ch 12/5", focus: "Standard limits, differentiability & chain rule" },
+  m11_5: { ref: "NCERT Cl.11 Math Ch 9-10", focus: "Line families, normal distance & circle tangent length" },
+  m11_6: { ref: "NCERT Cl.11 Math Ch 10", focus: "Parabola focal chord, ellipse/hyperbola eccentricity" },
+  m11_7: { ref: "NCERT Cl.11/12 Trig", focus: "Compound angles, trig equations & inverse domains" },
+  m12_1: { ref: "NCERT Cl.12 Math Ch 3-4", focus: "Adjoint/inverse identities & system consistency" },
+  m12_2: { ref: "NCERT Cl.12 Math Ch 13", focus: "Conditional probability, Bayes theorem & variance" },
+  m12_3: { ref: "NCERT Cl.12 Math Ch 6", focus: "Increasing/decreasing intervals & absolute max/min" },
+  m12_4: { ref: "NCERT Cl.12 Math Ch 7-8", focus: "Special integrals, King's property & Area curves" },
+  m12_5: { ref: "NCERT Cl.12 Math Ch 9", focus: "Order/degree, homogeneous & Linear IF dy/dx + Py = Q" },
+  m12_6: { ref: "NCERT Cl.12 Math Ch 10-11", focus: "Scalar triple product, skew lines shortest distance" }
+};
+
 const CHAPTER_WEIGHTAGE_META = {
   // Biology (NEET)
   b12_5: { marks: 20, tier: "Highest Yield", prereqs: ["b12_4", "b11_8"], tip: "Top NEET scorer (5 questions). Pair right after Genetics & Cell." },
@@ -5730,107 +5844,285 @@ const CHAPTER_WEIGHTAGE_META = {
   b12_10: { marks: 14, tier: "Highest Yield", prereqs: ["b12_9"], tip: "Bt Cotton, RNAi & insulin give 3-4 guaranteed direct questions." },
   b12_1: { marks: 12, tier: "Core Scorer", prereqs: ["b11_10"], tip: "Pollination & embryo sac diagrams are annual NCERT staples." },
   b12_2: { marks: 12, tier: "Core Scorer", prereqs: ["b11_10"], tip: "Gametogenesis & hormonal cycle charts score high cleanly." },
+  b12_3: { marks: 8, tier: "Quick Marks", prereqs: ["b12_2"], tip: "Quick 2-question NCERT chapter on contraceptives & ART." },
   b11_11: { marks: 12, tier: "Core Scorer", prereqs: ["b11_8"], tip: "Z-scheme, C3 vs C4 & chemiosmosis yield frequent numericals." },
-  b11_12: { marks: 12, tier: "Core Scorer", prereqs: [], tip: "Glycolysis steps, Krebs enzymes & ATP/RQ summary." },
+  b11_12: { marks: 12, tier: "Core Scorer", prereqs: ["b11_11"], tip: "Glycolysis steps, Krebs enzymes & ATP/RQ summary." },
+  b11_13: { marks: 8, tier: "Quick Marks", prereqs: [], tip: "PGR hormone functions give fast direct NCERT lines." },
   b12_7: { marks: 12, tier: "Core Scorer", prereqs: [], tip: "Immunity types, ELISA & drug mechanisms are crisp scorers." },
+  b12_8: { marks: 8, tier: "Quick Marks", prereqs: [], tip: "Single NCERT table covers antibiotics, bioactives & sewage STP." },
+  b11_1: { marks: 6, tier: "Foundation", prereqs: [], tip: "Fast 30-min taxonomy hierarchy & nomenclature check." },
   b11_4: { marks: 12, tier: "Core Scorer", prereqs: [], tip: "Memorize phylum symmetry & coelom table for fast recall." },
-  b11_5: { marks: 12, tier: "Core Scorer", prereqs: [], tip: "Floral formulae, placentation & aestivation examples." },
+  b11_5: { marks: 12, tier: "Core Scorer", prereqs: ["b11_3"], tip: "Floral formulae, placentation & aestivation examples." },
+  b11_6: { marks: 8, tier: "Core Scorer", prereqs: [], tip: "Stomatal apparatus, vascular bundles & monocot/dicot TS." },
+  b11_7: { marks: 8, tier: "Quick Marks", prereqs: [], tip: "Epithelial tissues + Frog NCERT anatomy diagrams." },
+  b11_14: { marks: 8, tier: "Core Scorer", prereqs: [], tip: "Respiratory volumes & O2 dissociation curve shifts." },
+  b11_17: { marks: 8, tier: "Core Scorer", prereqs: [], tip: "Sliding filament actin/myosin & joint classification." },
   b11_18: { marks: 12, tier: "Core Scorer", prereqs: [], tip: "Action potential & brain regions ask direct conceptual MCQs." },
   b11_19: { marks: 12, tier: "Core Scorer", prereqs: [], tip: "Pituitary, thyroid & adrenal hormone tables = pure marks." },
   b11_15: { marks: 10, tier: "Core Scorer", prereqs: [], tip: "ECG waves, blood groups & cardiac cycle timing." },
   b11_16: { marks: 10, tier: "Core Scorer", prereqs: [], tip: "Counter-current mechanism & RAAS regulation." },
   b12_11: { marks: 10, tier: "Quick Marks", prereqs: [], tip: "Population interactions (+/-/0 table) & sigmoid curves." },
-  b12_12: { marks: 10, tier: "Quick Marks", prereqs: [], tip: "10% energy law & ecological pyramids solve in seconds." },
+  b12_12: { marks: 10, tier: "Quick Marks", prereqs: ["b12_11"], tip: "10% energy law & ecological pyramids solve in seconds." },
   b12_13: { marks: 10, tier: "Quick Marks", prereqs: [], tip: "Species-area curve & biosphere reserves = easy 8-12 marks." },
-  b11_2: { marks: 10, tier: "Core Scorer", prereqs: [], tip: "Fungi classes & Monera traits appear every year." },
-  b11_3: { marks: 10, tier: "Core Scorer", prereqs: [], tip: "Algae pigments & Bryophyte/Pteridophyte life cycles." },
-  b12_6: { marks: 10, tier: "Quick Marks", prereqs: [], tip: "Hardy-Weinberg equilibrium & adaptive radiation examples." },
+  b11_2: { marks: 10, tier: "Core Scorer", prereqs: ["b11_1"], tip: "Fungi classes & Monera traits appear every year." },
+  b11_3: { marks: 10, tier: "Core Scorer", prereqs: ["b11_2"], tip: "Algae pigments & Bryophyte/Pteridophyte life cycles." },
+  b12_6: { marks: 10, tier: "Quick Marks", prereqs: ["b12_4"], tip: "Hardy-Weinberg equilibrium & adaptive radiation examples." },
 
   // Physics (NEET & JEE)
-  p12_3: { marks: 16, tier: "Highest Yield", prereqs: [], tip: "Highest-ROI Physics chapter: KVL, Wheatstone & meters." },
-  p12_9: { marks: 16, tier: "Highest Yield", prereqs: [], tip: "Lensmaker, TIR, prism & telescopes guarantee 3-4 questions." },
-  p12_14: { marks: 14, tier: "Highest Yield", prereqs: [], tip: "Logic gates & Zener diode give rapid guaranteed marks." },
-  p12_1: { marks: 12, tier: "Core Scorer", prereqs: [], tip: "Do before Capacitance for easy Gauss law symmetry wins." },
-  p12_4: { marks: 12, tier: "Core Scorer", prereqs: ["p12_3"], tip: "Biot-Savart loops & Lorentz trajectory patterns repeat." },
+  p11_1: { marks: 8, tier: "Quick Marks", prereqs: [], tip: "Easy guaranteed dimensions & error propagation question." },
+  p11_2: { marks: 8, tier: "Foundation", prereqs: ["p11_1"], tip: "Kinematics graphs & free-fall unlock Dynamics." },
+  p11_3: { marks: 8, tier: "Foundation", prereqs: ["p11_2"], tip: "Vector resolution, projectile & circular motion basics." },
+  p11_4: { marks: 10, tier: "Foundation", prereqs: ["p11_2"], tip: "FBD, pulleys & friction unlock all Mechanics chapters." },
+  p11_5: { marks: 10, tier: "Foundation", prereqs: ["p11_4"], tip: "Work-energy theorem & vertical circle conservation." },
   p11_6: { marks: 12, tier: "Core Scorer", prereqs: ["p11_5"], tip: "MI parallel/perpendicular axes & rolling acceleration." },
-  p11_11: { marks: 12, tier: "Highest Yield", prereqs: [], tip: "Carnot engine, PV graphs & Cp-Cv overlap Physics + Chem!" },
-  p12_6: { marks: 12, tier: "Core Scorer", prereqs: ["p12_4"], tip: "Motional EMF, Lenz direction & LCR phasor triangles." },
+  p11_7: { marks: 10, tier: "Quick Marks", prereqs: ["p11_5"], tip: "g variation, escape velocity & Kepler T^2 ~ r^3." },
+  p11_8: { marks: 6, tier: "Quick Marks", prereqs: [], tip: "Short formula chapter: Young modulus & elastic strain energy." },
+  p11_9: { marks: 8, tier: "Core Scorer", prereqs: [], tip: "Bernoulli pressure drop, terminal velocity & capillary rise." },
+  p11_10: { marks: 8, tier: "Quick Marks", prereqs: [], tip: "Heat transfer series/parallel thermal resistance & calorimetry." },
+  p11_11: { marks: 12, tier: "Highest Yield", prereqs: ["p11_10"], tip: "Carnot engine, PV graphs & Cp-Cv overlap Physics + Chem!" },
+  p11_12: { marks: 8, tier: "Quick Marks", prereqs: [], tip: "RMS speed ratios & degrees of freedom fR/2." },
+  p11_13: { marks: 10, tier: "Core Scorer", prereqs: ["p11_5"], tip: "Spring combinations & SHM energy ratios." },
+  p11_14: { marks: 8, tier: "Core Scorer", prereqs: ["p11_13"], tip: "Standing waves in organ pipes, beats & Doppler shift." },
+  p12_1: { marks: 12, tier: "Core Scorer", prereqs: [], tip: "Do before Capacitance for easy Gauss law symmetry wins." },
+  p12_2: { marks: 10, tier: "Core Scorer", prereqs: ["p12_1"], tip: "Dielectrics & energy stored in capacitor combinations." },
+  p12_3: { marks: 16, tier: "Highest Yield", prereqs: ["p12_1"], tip: "Highest-ROI Physics chapter: KVL, Wheatstone & meters." },
+  p12_4: { marks: 12, tier: "Core Scorer", prereqs: ["p12_3"], tip: "Biot-Savart loops & Lorentz trajectory patterns repeat." },
+  p12_5: { marks: 8, tier: "Quick Marks", prereqs: ["p12_4"], tip: "Short NCERT magnetism properties & Curie law check." },
+  p12_6: { marks: 12, tier: "Core Scorer", prereqs: ["p12_4"], tip: "Motional EMF, Lenz direction & self/mutual inductance." },
   p12_7: { marks: 12, tier: "Core Scorer", prereqs: ["p12_6"], tip: "LCR resonance & transformer efficiency = fast scoring." },
+  p12_8: { marks: 8, tier: "Quick Marks", prereqs: [], tip: "E/B = c, Poynting direction & EM wavelength table = 15 min win." },
+  p12_9: { marks: 16, tier: "Highest Yield", prereqs: [], tip: "Lensmaker, TIR, prism & telescopes guarantee 3-4 questions." },
   p12_10: { marks: 12, tier: "Core Scorer", prereqs: ["p12_9"], tip: "YDSE fringe shift & Malus law are direct formula marks." },
   p12_11: { marks: 12, tier: "Highest Yield", prereqs: [], tip: "Photoelectric & de Broglie formulas yield effortless marks." },
   p12_12: { marks: 12, tier: "Highest Yield", prereqs: ["p12_11"], tip: "Bohr radius/energy ratios & spectral series lines." },
-  p12_2: { marks: 10, tier: "Core Scorer", prereqs: ["p12_1"], tip: "Dielectrics & energy stored in capacitor combinations." },
-  p11_4: { marks: 10, tier: "Foundation", prereqs: ["p11_2"], tip: "FBD, pulleys & friction unlock all Mechanics chapters." },
-  p11_5: { marks: 10, tier: "Foundation", prereqs: ["p11_4"], tip: "Work-energy theorem & vertical circle conservation." },
-  p11_7: { marks: 10, tier: "Quick Marks", prereqs: [], tip: "g variation, escape velocity & Kepler T^2 ~ r^3." },
-  p11_13: { marks: 10, tier: "Core Scorer", prereqs: [], tip: "Spring combinations & beats/organ pipe harmonics." },
   p12_13: { marks: 10, tier: "Quick Marks", prereqs: ["p12_12"], tip: "Mass defect, binding energy & decay half-life formulas." },
+  p12_14: { marks: 14, tier: "Highest Yield", prereqs: [], tip: "Logic gates & Zener diode give rapid guaranteed marks." },
 
   // Chemistry (NEET & JEE)
-  c11_8: { marks: 16, tier: "Highest Yield", prereqs: [], tip: "Master GOC + stability order FIRST - powers all Organic." },
-  c11_4: { marks: 16, tier: "Highest Yield", prereqs: ["c11_2"], tip: "VSEPR, hybridization & MOT bond order give top Inorganic marks." },
-  c12_5: { marks: 14, tier: "Highest Yield", prereqs: ["c11_4"], tip: "Crystal Field Splitting (CFT) & isomerism ask 3+ Qs every exam." },
-  c12_8: { marks: 14, tier: "Highest Yield", prereqs: ["c11_8", "c12_7"], tip: "Aldol, Cannizzaro, Tollens & acidity order are top Organic scorers." },
-  c11_5: { marks: 12, tier: "Core Scorer", prereqs: [], tip: "Hess law, dG = dH - TdS & spontaneity signs." },
+  c11_1: { marks: 8, tier: "Foundation", prereqs: [], tip: "Mole concept & limiting reagent support all Physical Chem." },
+  c11_2: { marks: 10, tier: "Foundation", prereqs: [], tip: "Quantum numbers & Bohr transitions align with Modern Physics." },
+  c11_3: { marks: 8, tier: "Foundation", prereqs: ["c11_2"], tip: "IE/EA exception trends unlock entire Inorganic Chemistry." },
+  c11_4: { marks: 16, tier: "Highest Yield", prereqs: ["c11_2", "c11_3"], tip: "VSEPR, hybridization & MOT bond order give top Inorganic marks." },
+  c11_5: { marks: 12, tier: "Core Scorer", prereqs: ["c11_1"], tip: "Hess law, dG = dH - TdS & spontaneity signs." },
   c11_6: { marks: 12, tier: "Core Scorer", prereqs: ["c11_5"], tip: "Kp-Kc relation, buffer pH & Ksp precipitation." },
+  c11_7: { marks: 8, tier: "Foundation", prereqs: ["c11_1"], tip: "Oxidation number balancing required before Electrochemistry." },
+  c12_1: { marks: 10, tier: "Quick Marks", prereqs: ["c11_1"], tip: "Colligative properties & Van't Hoff i-factor." },
   c12_2: { marks: 12, tier: "Highest Yield", prereqs: ["c11_7"], tip: "Nernst equation & Kohlrausch law solve predictable numericals." },
   c12_3: { marks: 12, tier: "Highest Yield", prereqs: [], tip: "First-order t1/2 & Arrhenius slope are quick calculation marks." },
-  c12_1: { marks: 10, tier: "Quick Marks", prereqs: [], tip: "Colligative properties & Van't Hoff i-factor." },
+  c12_pblock: { marks: 12, tier: "Core Scorer", prereqs: ["c11_3", "c11_4"], tip: "Anomalous period-2 trends, inert pair & oxyacids." },
   c12_4: { marks: 10, tier: "Core Scorer", prereqs: ["c12_pblock"], tip: "KMnO4/K2Cr2O7 oxidizing medium & lanthanoid contraction." },
-  c12_pblock: { marks: 12, tier: "Core Scorer", prereqs: ["c11_3"], tip: "Anomalous period-2 trends, inert pair & oxyacids." },
+  c12_5: { marks: 14, tier: "Highest Yield", prereqs: ["c11_4"], tip: "Crystal Field Splitting (CFT) & isomerism ask 3+ Qs every exam." },
+  c11_8: { marks: 16, tier: "Highest Yield", prereqs: [], tip: "Master GOC + stability order FIRST - powers all Organic." },
   c11_9: { marks: 10, tier: "Foundation", prereqs: ["c11_8"], tip: "Markovnikov, ozonolysis & aromatic EAS directing effects." },
-  c12_7: { marks: 10, tier: "Core Scorer", prereqs: ["c11_9"], tip: "Lucas test, Reimer-Tiemann, Kolbe & Williamson ether." },
+  c12_6: { marks: 8, tier: "Core Scorer", prereqs: ["c11_8", "c11_9"], tip: "SN1 vs SN2 rates, optical inversion & elimination trends." },
+  c12_7: { marks: 10, tier: "Core Scorer", prereqs: ["c11_9", "c12_6"], tip: "Lucas test, Reimer-Tiemann, Kolbe & Williamson ether." },
+  c12_8: { marks: 14, tier: "Highest Yield", prereqs: ["c11_8", "c12_7"], tip: "Aldol, Cannizzaro, Tollens & acidity order are top Organic scorers." },
+  c12_9: { marks: 10, tier: "Core Scorer", prereqs: ["c11_8", "c12_8"], tip: "Amine basicity order, Gabriel phthalimide & diazonium coupling." },
   c12_10: { marks: 12, tier: "Quick Marks", prereqs: [], tip: "Vitamins, DNA bases, amino acids & reducing sugars = pure memory wins." },
-  c11_2: { marks: 10, tier: "Foundation", prereqs: [], tip: "Quantum numbers & Bohr transitions align with Modern Physics." },
 
   // Mathematics (JEE)
-  m12_6: { marks: 16, tier: "Highest Yield", prereqs: [], tip: "Top JEE Math scorer: shortest distance between skew lines & planes." },
-  m12_1: { marks: 14, tier: "Highest Yield", prereqs: [], tip: "Adjoint properties & Cramer consistency = deterministic high marks." },
-  m12_4: { marks: 14, tier: "Highest Yield", prereqs: ["m11_4", "m12_3"], tip: "King's property definite integrals & area between curves." },
-  m11_3: { marks: 12, tier: "Core Scorer", prereqs: [], tip: "Binomial general term, AM-GM & P&C distribution tricks." },
-  m12_2: { marks: 12, tier: "Core Scorer", prereqs: ["m11_3"], tip: "Bayes theorem + variance formula give 2-3 reliable JEE Qs." },
-  m12_3: { marks: 12, tier: "Core Scorer", prereqs: ["m11_4"], tip: "Monotonicity & maxima/minima directly support Integrals." },
-  m12_5: { marks: 12, tier: "Quick Marks", prereqs: ["m12_4"], tip: "Linear IF differential equations yield rapid JEE marks." },
-  m11_6: { marks: 12, tier: "Core Scorer", prereqs: ["m11_5"], tip: "Parabola focal chord & parametric ellipse/hyperbola tangents." },
-  m11_5: { marks: 10, tier: "Foundation", prereqs: [], tip: "Straight lines & circle tangents unlock Conic Sections." },
   m11_1: { marks: 10, tier: "Foundation", prereqs: [], tip: "Relations, equivalence & domain/range checks." },
   m11_2: { marks: 10, tier: "Core Scorer", prereqs: [], tip: "Cube roots of unity, Euler form & quadratic location." },
-  m11_4: { marks: 10, tier: "Foundation", prereqs: [], tip: "Standard expansions & L'Hopital unlock entire Calculus." }
+  m11_3: { marks: 12, tier: "Core Scorer", prereqs: [], tip: "Binomial general term, AM-GM & P&C distribution tricks." },
+  m11_4: { marks: 10, tier: "Foundation", prereqs: ["m11_1"], tip: "Standard expansions & L'Hopital unlock entire Calculus." },
+  m11_5: { marks: 10, tier: "Foundation", prereqs: [], tip: "Straight lines & circle tangents unlock Conic Sections." },
+  m11_6: { marks: 12, tier: "Core Scorer", prereqs: ["m11_5"], tip: "Parabola focal chord & parametric ellipse/hyperbola tangents." },
+  m11_7: { marks: 8, tier: "Foundation", prereqs: [], tip: "Trig identities & inverse domains support Integration." },
+  m12_1: { marks: 14, tier: "Highest Yield", prereqs: [], tip: "Adjoint properties & Cramer consistency = deterministic high marks." },
+  m12_2: { marks: 12, tier: "Core Scorer", prereqs: ["m11_3"], tip: "Bayes theorem + variance formula give 2-3 reliable JEE Qs." },
+  m12_3: { marks: 12, tier: "Core Scorer", prereqs: ["m11_4"], tip: "Monotonicity & maxima/minima directly support Integrals." },
+  m12_4: { marks: 14, tier: "Highest Yield", prereqs: ["m11_4", "m12_3"], tip: "King's property definite integrals & area between curves." },
+  m12_5: { marks: 12, tier: "Quick Marks", prereqs: ["m12_4"], tip: "Linear IF differential equations yield rapid JEE marks." },
+  m12_6: { marks: 16, tier: "Highest Yield", prereqs: [], tip: "Top JEE Math scorer: shortest distance between skew lines & planes." }
 };
 
 const PLANNER_AI_ALIASES = {
-  genetics: ["b12_4", "b12_5"],
-  molecular: ["b12_5"],
-  dna: ["b12_5"],
-  biotech: ["b12_9", "b12_10"],
-  human: ["b11_14", "b11_15", "b11_16", "b11_17", "b11_18", "b11_19", "b12_2"],
-  physiology: ["b11_11", "b11_12", "b11_15", "b11_16", "b11_18", "b11_19"],
-  plant: ["b11_3", "b11_5", "b11_11", "b11_12", "b12_1"],
-  ecology: ["b12_11", "b12_12", "b12_13"],
-  reproduction: ["b12_1", "b12_2", "b12_3"],
-  cell: ["b11_8", "b11_10"],
-  goc: ["c11_8"],
-  organic: ["c11_8", "c11_9", "c12_7", "c12_8", "c12_9", "c12_10"],
-  inorganic: ["c11_4", "c12_pblock", "c12_4", "c12_5"],
-  physical: ["c11_5", "c11_6", "c12_1", "c12_2", "c12_3"],
-  electro: ["p12_1", "p12_2", "c12_2"],
-  electrostatics: ["p12_1", "p12_2"],
-  current: ["p12_3"],
-  magnetism: ["p12_4", "p12_5"],
-  emi: ["p12_6", "p12_7"],
-  optics: ["p12_9", "p12_10"],
-  modern: ["p12_11", "p12_12", "p12_13", "p12_14"],
-  thermo: ["p11_11", "c11_5"],
-  thermodynamics: ["p11_11", "c11_5"],
-  mechanics: ["p11_4", "p11_5", "p11_6", "p11_7"],
-  rotation: ["p11_6"],
-  calculus: ["m11_4", "m12_3", "m12_4", "m12_5"],
-  integrals: ["m12_4"],
-  vectors: ["m12_6"],
-  matrices: ["m12_1"],
-  probability: ["m12_2"],
-  conics: ["m11_6"]
+  "molecular basis": ["b12_5"],
+  "dna replication": ["b12_5"],
+  "lac operon": ["b12_5"],
+  "inheritance and variation": ["b12_4"],
+  "mendel": ["b12_4"],
+  "pedigree": ["b12_4"],
+  "genetics": ["b12_4", "b12_5"],
+  "dna": ["b12_5"],
+  "biotech applications": ["b12_10"],
+  "biotechnology principles": ["b12_9"],
+  "biotechnology": ["b12_9", "b12_10"],
+  "biotech": ["b12_9", "b12_10"],
+  "restriction enzyme": ["b12_9"],
+  "pcr": ["b12_9"],
+  "human physiology": ["b11_14", "b11_15", "b11_16", "b11_17", "b11_18", "b11_19"],
+  "plant physiology": ["b11_11", "b11_12", "b11_13"],
+  "human reproduction": ["b12_2"],
+  "reproductive health": ["b12_3"],
+  "flowering plants": ["b12_1", "b11_5", "b11_6"],
+  "sexual reproduction": ["b12_1", "b12_2"],
+  "reproduction": ["b12_1", "b12_2", "b12_3"],
+  "cell cycle": ["b11_10"],
+  "cell division": ["b11_10"],
+  "mitosis": ["b11_10"],
+  "meiosis": ["b11_10"],
+  "cell unit of life": ["b11_8"],
+  "cell biology": ["b11_8", "b11_10"],
+  "photosynthesis": ["b11_11"],
+  "chemiosmosis": ["b11_11"],
+  "respiration in plants": ["b11_12"],
+  "glycolysis": ["b11_12"],
+  "krebs": ["b11_12"],
+  "plant growth": ["b11_13"],
+  "animal kingdom": ["b11_4"],
+  "plant kingdom": ["b11_3"],
+  "biological classification": ["b11_2"],
+  "living world": ["b11_1"],
+  "morphology": ["b11_5"],
+  "anatomy": ["b11_6"],
+  "breathing": ["b11_14"],
+  "body fluids": ["b11_15"],
+  "circulation": ["b11_15"],
+  "ecg": ["b11_15"],
+  "excretory": ["b11_16"],
+  "nephron": ["b11_16"],
+  "kidney": ["b11_16"],
+  "locomotion": ["b11_17"],
+  "neural control": ["b11_18"],
+  "human brain": ["b11_18"],
+  "chemical coordination": ["b11_19"],
+  "endocrine": ["b11_19"],
+  "hormones": ["b11_19"],
+  "evolution": ["b12_6"],
+  "hardy weinberg": ["b12_6"],
+  "human health": ["b12_7"],
+  "immunity": ["b12_7"],
+  "microbes": ["b12_8"],
+  "ecology": ["b12_11", "b12_12", "b12_13"],
+  "organisms and populations": ["b12_11"],
+  "ecosystem": ["b12_12"],
+  "biodiversity": ["b12_13"],
+  "biomolecules": ["b11_9", "c12_10"],
+  "enzymes": ["b11_9"],
+  "general organic chemistry": ["c11_8"],
+  "goc": ["c11_8"],
+  "isomerism": ["c11_8", "c12_5"],
+  "organic chemistry": ["c11_8", "c11_9", "c12_7", "c12_8", "c12_9"],
+  "inorganic chemistry": ["c11_4", "c12_pblock", "c12_4", "c12_5"],
+  "physical chemistry": ["c11_5", "c11_6", "c12_1", "c12_2", "c12_3"],
+  "mole concept": ["c11_1"],
+  "stoichiometry": ["c11_1"],
+  "atomic structure": ["c11_2"],
+  "structure of atom": ["c11_2"],
+  "periodicity": ["c11_3"],
+  "chemical bonding": ["c11_4"],
+  "vsepr": ["c11_4"],
+  "hybridization": ["c11_4"],
+  "equilibrium": ["c11_6"],
+  "ionic equilibrium": ["c11_6"],
+  "redox": ["c11_7"],
+  "solutions": ["c12_1"],
+  "colligative": ["c12_1"],
+  "electrochemistry": ["c12_2"],
+  "nernst": ["c12_2"],
+  "kohlrausch": ["c12_2"],
+  "chemical kinetics": ["c12_3"],
+  "kinetics": ["c12_3"],
+  "p block": ["c12_pblock"],
+  "d and f block": ["c12_4"],
+  "coordination compounds": ["c12_5"],
+  "haloalkanes": ["c12_6"],
+  "alcohols": ["c12_7"],
+  "phenols": ["c12_7"],
+  "ethers": ["c12_7"],
+  "aldehydes": ["c12_8"],
+  "ketones": ["c12_8"],
+  "aldol": ["c12_8"],
+  "cannizzaro": ["c12_8"],
+  "carboxylic": ["c12_8"],
+  "amines": ["c12_9"],
+  "units and measurements": ["p11_1"],
+  "kinematics": ["p11_2", "p11_3"],
+  "projectile": ["p11_3"],
+  "laws of motion": ["p11_4"],
+  "nlm": ["p11_4"],
+  "friction": ["p11_4"],
+  "work energy": ["p11_5"],
+  "rotational motion": ["p11_6"],
+  "rotation": ["p11_6"],
+  "moment of inertia": ["p11_6"],
+  "gravitation": ["p11_7"],
+  "fluids": ["p11_9"],
+  "bernoulli": ["p11_9"],
+  "thermodynamics": ["p11_11", "c11_5"],
+  "thermo": ["p11_11", "c11_5"],
+  "ktg": ["p11_12"],
+  "oscillations": ["p11_13"],
+  "shm": ["p11_13"],
+  "waves": ["p11_14", "p12_10"],
+  "electric charges": ["p12_1"],
+  "gauss law": ["p12_1"],
+  "electrostatics": ["p12_1", "p12_2"],
+  "capacitance": ["p12_2"],
+  "capacitor": ["p12_2"],
+  "current electricity": ["p12_3"],
+  "wheatstone": ["p12_3"],
+  "kirchhoff": ["p12_3"],
+  "moving charges": ["p12_4"],
+  "magnetism": ["p12_4", "p12_5"],
+  "electromagnetic induction": ["p12_6"],
+  "emi": ["p12_6"],
+  "alternating current": ["p12_7"],
+  "lcr": ["p12_7"],
+  "electromagnetic waves": ["p12_8"],
+  "ray optics": ["p12_9"],
+  "wave optics": ["p12_10"],
+  "ydse": ["p12_10"],
+  "optics": ["p12_9", "p12_10"],
+  "dual nature": ["p12_11"],
+  "photoelectric": ["p12_11"],
+  "atoms": ["p12_12"],
+  "bohr": ["p12_12"],
+  "nuclei": ["p12_13"],
+  "semiconductor": ["p12_14"],
+  "logic gates": ["p12_14"],
+  "modern physics": ["p12_11", "p12_12", "p12_13", "p12_14"],
+  "mechanics": ["p11_4", "p11_5", "p11_6", "p11_7"],
+  "calculus": ["m11_4", "m12_3", "m12_4", "m12_5"],
+  "definite integrals": ["m12_4"],
+  "integrals": ["m12_4"],
+  "integration": ["m12_4"],
+  "differential equations": ["m12_5"],
+  "applications of derivatives": ["m12_3"],
+  "limits": ["m11_4"],
+  "vectors": ["m12_6"],
+  "3d geometry": ["m12_6"],
+  "matrices": ["m12_1"],
+  "determinants": ["m12_1"],
+  "probability": ["m12_2"],
+  "bayes": ["m12_2"],
+  "conic sections": ["m11_6"],
+  "conics": ["m11_6"],
+  "parabola": ["m11_6"],
+  "straight lines": ["m11_5"],
+  "circles": ["m11_5"],
+  "complex numbers": ["m11_2"],
+  "quadratic": ["m11_2"],
+  "binomial": ["m11_3"],
+  "permutations": ["m11_3"],
+  "trigonometry": ["m11_7"]
 };
+
+const PLANNER_NOISE_WORDS = new Set([
+  "i", "me", "my", "we", "our", "you", "your", "want", "need", "have", "had", "has",
+  "study", "revise", "revision", "cover", "finish", "complete", "prepare", "prep", "learn",
+  "make", "create", "build", "give", "plan", "planner", "schedule", "weekly", "week", "weeks",
+  "day", "days", "today", "tomorrow", "next", "this", "before", "after", "first", "second",
+  "third", "then", "also", "plus", "with", "from", "for", "about", "into", "onto", "over",
+  "and", "or", "the", "a", "an", "of", "in", "on", "to", "at", "by", "as", "is", "are",
+  "be", "should", "can", "will", "would", "could", "how", "which", "what", "when", "all",
+  "some", "more", "best", "good", "fast", "quick", "full", "whole", "entire", "high", "marks",
+  "weightage", "order", "sequence", "chapter", "chapters", "topic", "topics", "syllabus",
+  "ncert", "book", "books", "exam", "test", "mock", "pyq", "pyqs", "please", "pls", "help",
+  "neet", "jee", "pcm", "pcb", "class", "11", "11th", "12", "12th", "balanced", "intense", "light",
+  "sort", "sorted", "take", "out", "properly", "very", "well", "sync", "synced"
+]);
 
 function getAllSyllabusChapterEntries() {
   const list = [];
@@ -5844,19 +6136,60 @@ function getAllSyllabusChapterEntries() {
           prereqs: [],
           tip: ch.hy ? "High-yield NCERT/exam weightage chapter." : "Fast revision chapter for extra buffer marks."
         };
-        const masteredCnt = ch.subtopics.filter((_, idx) => checked[`${ch.id}__${idx}`]).length;
+        const nRef = NCERT_CHAPTER_REF[ch.id] || {
+          ref: `NCERT ${subj.subject}`,
+          focus: "Core NCERT lines, solved examples & end exercises"
+        };
+        const totalSubtopics = ch.subtopics.length;
+        let masteredCount = 0;
+        let dueRevisionCount = 0;
+        let nextSubtopicIdx = -1;
+        let nextFadingIdx = -1;
+        const subtopicStates = ch.subtopics.map((name, idx) => {
+          const key = `${ch.id}_${idx}`;
+          const isDone = Boolean(checked[key]);
+          const ret = typeof getRetention === "function" ? getRetention(key) : { status: isDone ? "fresh" : "unlearned", days: 0 };
+          if (isDone) {
+            masteredCount++;
+            if (ret.status === "fading" || ret.status === "urgent" || ret.status === "decay") {
+              dueRevisionCount++;
+              if (nextFadingIdx === -1) nextFadingIdx = idx;
+            }
+          } else if (nextSubtopicIdx === -1) {
+            nextSubtopicIdx = idx;
+          }
+          return { idx, name, key, isDone, ret };
+        });
+
+        const targetSubtopicIdx = nextSubtopicIdx !== -1 ? nextSubtopicIdx : (nextFadingIdx !== -1 ? nextFadingIdx : 0);
+        const altSubtopicIdx = totalSubtopics > 1
+          ? ((subtopicStates.find((s) => !s.isDone && s.idx !== targetSubtopicIdx)?.idx) ?? (targetSubtopicIdx + 1) % totalSubtopics)
+          : 0;
+        const masteredPct = totalSubtopics ? Math.round((masteredCount / totalSubtopics) * 100) : 0;
+
         list.push({
           id: ch.id,
           name: ch.name,
           subject: subj.subject,
+          subjectId: subj.id,
+          unitId: unit.id,
           shortUnit: unit.short,
           subtopics: ch.subtopics,
+          subtopicStates,
+          targetSubtopicIdx,
+          altSubtopicIdx,
+          targetSubtopicName: ch.subtopics[targetSubtopicIdx] || ch.name,
           hy: ch.hy,
           marks: meta.marks,
           tier: meta.tier,
           prereqs: meta.prereqs || [],
           tip: meta.tip,
-          masteredPct: ch.subtopics.length ? Math.round((masteredCnt / ch.subtopics.length) * 100) : 0
+          ncertRef: nRef.ref,
+          ncertFocus: nRef.focus,
+          masteredCount,
+          totalSubtopics,
+          dueRevisionCount,
+          masteredPct
         });
       });
     });
@@ -5864,135 +6197,445 @@ function getAllSyllabusChapterEntries() {
   return list;
 }
 
-function buildHighMarksStudyOrder(selectedItems) {
-  const byId = new Map(selectedItems.map((it) => [it.id, it]));
-  // Sort primarily by highest marks descending, with incomplete chapters prioritized
-  const baseSorted = [...selectedItems].sort((a, b) => (b.marks - a.marks) || (a.masteredPct - b.masteredPct));
+function updatePlannerNcertSyncPill() {
+  const pill = byId("plannerAiNcertSyncPill");
+  if (!pill || !currentUser) return;
+  const catalog = getAllSyllabusChapterEntries();
+  const totalSubs = catalog.reduce((sum, ch) => sum + ch.totalSubtopics, 0);
+  const doneSubs = catalog.reduce((sum, ch) => sum + ch.masteredCount, 0);
+  const dueSubs = catalog.reduce((sum, ch) => sum + ch.dueRevisionCount, 0);
+  pill.textContent = dueSubs
+    ? `NCERT Sync: ${doneSubs}/${totalSubs} · ${dueSubs} Due`
+    : `NCERT Sync: ${doneSubs}/${totalSubs} Topics`;
+}
+
+window.jumpToNcertChapter = (chapterId) => {
+  if (!chapterId) {
+    slideToScreen(1);
+    return;
+  }
+  let foundTarget = false;
+  getActiveSyllabus().forEach((subj) => {
+    subj.units.forEach((unit) => {
+      unit.chapters.forEach((ch) => {
+        if (ch.id === chapterId) {
+          openFolders[subj.id] = true;
+          openFolders[unit.id] = true;
+          openFolders[ch.id] = true;
+          foundTarget = true;
+        }
+      });
+    });
+  });
+  if (foundTarget && typeof renderSyllabusTree === "function") {
+    const inp = byId("syllabusSearchInput");
+    if (inp) inp.value = "";
+    renderSyllabusTree("");
+  }
+  slideToScreen(1);
+};
+
+async function syncTaskCompletionToNcert(item) {
+  if (!currentUser || !item?.chapterId) return false;
+  ensureRetentionFields(currentUser);
+  let targetCh = null;
+  getActiveSyllabus().forEach((subj) => {
+    subj.units.forEach((unit) => {
+      unit.chapters.forEach((ch) => {
+        if (ch.id === item.chapterId) targetCh = ch;
+      });
+    });
+  });
+  if (!targetCh || !targetCh.subtopics?.length) return false;
+
+  const now = Date.now();
+  let idxToMark = Number.isInteger(item.subtopicIdx) ? item.subtopicIdx : -1;
+  if (idxToMark < 0 || idxToMark >= targetCh.subtopics.length || currentUser.syllabusChecked[`${targetCh.id}_${idxToMark}`]) {
+    const firstUnchecked = targetCh.subtopics.findIndex((_, i) => !currentUser.syllabusChecked[`${targetCh.id}_${i}`]);
+    idxToMark = firstUnchecked !== -1 ? firstUnchecked : Math.max(0, Math.min(targetCh.subtopics.length - 1, idxToMark));
+  }
+  const key = `${targetCh.id}_${idxToMark}`;
+  currentUser.syllabusChecked[key] = true;
+  currentUser.syllabusCheckedAt[key] = now;
+  item.ncertSynced = true;
+
+  if (typeof renderSyllabusTree === "function") {
+    renderSyllabusTree(byId("syllabusSearchInput")?.value.trim() || "");
+  }
+  if (typeof renderDashboard === "function") renderDashboard();
+  return true;
+}
+
+function normalizePlannerSentenceText(str) {
+  return String(str || "")
+    .toLowerCase()
+    .replace(/&/g, " and ")
+    .replace(/['’]/g, "")
+    .replace(/[^a-z0-9\s-]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function parsePlannerAiSentence(rawInput) {
+  const catalog = getAllSyllabusChapterEntries();
+  const byIdMap = new Map(catalog.map((c) => [c.id, c]));
+  const rawStr = String(rawInput || "").trim();
+  const normFull = normalizePlannerSentenceText(rawStr);
+
+  // Detect horizon & pace hints embedded in natural sentences
+  let detectedHorizon = null;
+  let detectedPace = null;
+  const daysMatch = normFull.match(/\b(\d+)\s*(?:day|days)\b/);
+  if (daysMatch) {
+    const n = Number(daysMatch[1]);
+    if (n <= 5) detectedHorizon = 5;
+    else if (n <= 10) detectedHorizon = 7;
+    else detectedHorizon = 14;
+  } else if (/\b2\s*weeks?\b|\bfortnight\b/.test(normFull)) {
+    detectedHorizon = 14;
+  } else if (/\bsprint\b|\bfew days\b/.test(normFull)) {
+    detectedHorizon = 5;
+  }
+  if (/\bintense\b|\b3\s*(?:per|a|\/)\s*day\b|\bfast\b|\bheavy\b/.test(normFull)) detectedPace = 3;
+  else if (/\blight\b|\b1\s*(?:per|a|\/)\s*day\b|\bslow\b/.test(normFull)) detectedPace = 1;
+
+  // Detect explicit subject context so ambiguous names (Biomolecules, Thermodynamics) stay smart
+  const mentionsBio = /\b(biology|bio|botany|zoology)\b/.test(normFull);
+  const mentionsPhys = /\b(physics|phys)\b/.test(normFull);
+  const mentionsChem = /\b(chemistry|chem)\b/.test(normFull);
+
+  if (!normFull || /^(full|all|high|highmarks|top|auto|exam|recommended)$/.test(normFull)) {
+    const unmasteredFirst = [...catalog]
+      .sort((a, b) => (a.masteredPct === 100 ? 1 : 0) - (b.masteredPct === 100 ? 1 : 0) || (b.marks - a.marks));
+    return {
+      matched: unmasteredFirst.slice(0, 8),
+      customTopics: [],
+      extractedChips: unmasteredFirst.slice(0, 8).map((c) => ({ label: c.name, kind: "chapter", marks: c.marks })),
+      detectedHorizon,
+      detectedPace
+    };
+  }
+
+  // Build sorted phrase lexicon (longest phrases first) from aliases, chapter names, and NCERT subtopics
+  const phraseEntries = [];
+  Object.entries(PLANNER_AI_ALIASES).forEach(([phrase, ids]) => {
+    phraseEntries.push({ phrase: normalizePlannerSentenceText(phrase), ids, weight: 3 });
+  });
+  catalog.forEach((ch) => {
+    const normName = normalizePlannerSentenceText(ch.name);
+    if (normName.length >= 4) phraseEntries.push({ phrase: normName, ids: [ch.id], weight: 4 });
+    const coreWords = normName.split(" ").filter((w) => w.length >= 4 && !PLANNER_NOISE_WORDS.has(w));
+    if (coreWords.length >= 2) {
+      phraseEntries.push({ phrase: coreWords.join(" "), ids: [ch.id], weight: 3 });
+    }
+    ch.subtopics.forEach((sub) => {
+      const cleanSub = normalizePlannerSentenceText(sub);
+      if (cleanSub.length >= 5) phraseEntries.push({ phrase: cleanSub, ids: [ch.id], weight: 2 });
+    });
+  });
+
+  // Deduplicate phrases & sort longest first so "molecular basis of inheritance" masks before shorter hits
+  const phraseMap = new Map();
+  phraseEntries.forEach((e) => {
+    if (!e.phrase || e.phrase.length < 3) return;
+    const prev = phraseMap.get(e.phrase);
+    if (!prev || e.weight > prev.weight) phraseMap.set(e.phrase, e);
+  });
+  const sortedPhrases = Array.from(phraseMap.values()).sort((a, b) => (b.phrase.length - a.phrase.length) || (b.weight - a.weight));
+
+  let working = ` ${normFull} `;
+  const matchedMap = new Map();
+  const extractedChips = [];
+
+  const filterAmbiguousIds = (ids) => {
+    if (ids.length <= 1) return ids;
+    const picked = ids.filter((id) => {
+      const ch = byIdMap.get(id);
+      if (!ch) return false;
+      if (mentionsBio && !mentionsChem && ch.subject === "Chemistry") return false;
+      if (mentionsChem && !mentionsBio && ch.subject === "Biology") return false;
+      if (mentionsPhys && !mentionsChem && ch.subject === "Chemistry") return false;
+      if (mentionsChem && !mentionsPhys && ch.subject === "Physics") return false;
+      return true;
+    });
+    return picked.length ? picked : ids;
+  };
+
+  sortedPhrases.forEach((entry) => {
+    const escaped = entry.phrase.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    const re = new RegExp(`(?:^|\\s)(${escaped})(?=\\s|$)`, "g");
+    if (re.test(working)) {
+      const targetIds = filterAmbiguousIds(entry.ids);
+      let hitCountForPhrase = 0;
+      targetIds.forEach((id) => {
+        const ch = byIdMap.get(id);
+        if (ch && !matchedMap.has(ch.id)) {
+          matchedMap.set(ch.id, { ...ch, matchedFrom: entry.phrase });
+          hitCountForPhrase++;
+        }
+      });
+      if (hitCountForPhrase > 0) {
+        extractedChips.push({ label: entry.phrase.replace(/\b\w/g, (c) => c.toUpperCase()), kind: "matched" });
+      }
+      working = working.replace(new RegExp(`(?:^|\\s)${escaped}(?=\\s|$)`, "g"), " ");
+    }
+  });
+
+  // Extract genuine leftover custom topics ONLY from clauses not consumed by matched chapters & noise words
+  const customTopics = [];
+  if (matchedMap.size === 0) {
+    const cleanedWords = working
+      .trim()
+      .split(/\s+/)
+      .filter((w) => w.length >= 3 && !PLANNER_NOISE_WORDS.has(w) && !/^\d+$/.test(w));
+    if (cleanedWords.length) {
+      const customName = cleanedWords.slice(0, 6).join(" ").replace(/\b\w/g, (c) => c.toUpperCase());
+      customTopics.push({
+        id: "custom_0",
+        name: customName,
+        subject: activeExamTrack === "jee" ? "JEE Focus" : "NEET Focus",
+        subjectId: "custom",
+        unitId: "custom",
+        shortUnit: "Custom Topic",
+        marks: 10,
+        tier: "Custom Topic",
+        prereqs: [],
+        tip: "Custom extracted topic from your sentence - scheduled with NCERT & PYQ drills.",
+        ncertRef: "NCERT Reference",
+        ncertFocus: "Read core NCERT concepts & solve exemplar questions",
+        subtopics: [customName],
+        targetSubtopicIdx: 0,
+        altSubtopicIdx: 0,
+        targetSubtopicName: customName,
+        masteredCount: 0,
+        totalSubtopics: 1,
+        dueRevisionCount: 0,
+        masteredPct: 0
+      });
+      extractedChips.push({ label: customName, kind: "custom" });
+    }
+  } else {
+    // Also check if user wrote comma-separated topics where one comma item wasn't in our syllabus at all
+    rawStr.split(/[,;\n/|]+/).forEach((seg) => {
+      const leftover = normalizePlannerSentenceText(seg)
+        .split(/\s+/)
+        .filter((w) => w.length >= 3 && !PLANNER_NOISE_WORDS.has(w) && !/^\d+$/.test(w));
+      if (!leftover.length || leftover.length > 4) return;
+      const segNorm = leftover.join(" ");
+      const alreadyCovered = Array.from(matchedMap.values()).some((ch) => {
+        const hay = normalizePlannerSentenceText(`${ch.matchedFrom || ""} ${ch.name} ${ch.subtopics.join(" ")}`);
+        return hay.includes(segNorm) || leftover.every((w) => hay.includes(w));
+      });
+      if (!alreadyCovered && working.includes(segNorm)) {
+        const customName = segNorm.replace(/\b\w/g, (c) => c.toUpperCase());
+        customTopics.push({
+          id: "custom_" + customTopics.length,
+          name: customName,
+          subject: activeExamTrack === "jee" ? "JEE Focus" : "NEET Focus",
+          subjectId: "custom",
+          unitId: "custom",
+          shortUnit: "Custom Topic",
+          marks: 8,
+          tier: "Custom Topic",
+          prereqs: [],
+          tip: "Additional topic extracted from your sentence.",
+          ncertRef: "NCERT Reference",
+          ncertFocus: "Review NCERT theory & solved examples",
+          subtopics: [customName],
+          targetSubtopicIdx: 0,
+          altSubtopicIdx: 0,
+          targetSubtopicName: customName,
+          masteredCount: 0,
+          totalSubtopics: 1,
+          dueRevisionCount: 0,
+          masteredPct: 0
+        });
+        extractedChips.push({ label: customName, kind: "custom" });
+      }
+    });
+  }
+
+  return {
+    matched: Array.from(matchedMap.values()),
+    customTopics,
+    extractedChips,
+    detectedHorizon,
+    detectedPace
+  };
+}
+
+function buildHighMarksStudyOrder(selectedItems, includeNcertPrereqs = true) {
+  const catalogById = new Map(getAllSyllabusChapterEntries().map((c) => [c.id, c]));
+  const workingMap = new Map(selectedItems.map((it) => [it.id, { ...it, autoPrereq: false }]));
+
+  // Pull in immediate unmastered (< 50% NCERT complete) prerequisite foundations when helpful
+  if (includeNcertPrereqs) {
+    Array.from(workingMap.values()).forEach((item) => {
+      (item.prereqs || []).forEach((preId) => {
+        if (workingMap.has(preId)) return;
+        const preCh = catalogById.get(preId);
+        if (preCh && preCh.masteredPct < 50 && workingMap.size < 12) {
+          workingMap.set(preId, {
+            ...preCh,
+            autoPrereq: true,
+            unlocksName: item.name
+          });
+        }
+      });
+    });
+  }
+
+  // Count downstream dependents inside working set
+  const dependentsOf = new Map();
+  Array.from(workingMap.values()).forEach((ch) => {
+    (ch.prereqs || []).forEach((preId) => {
+      if (workingMap.has(preId)) {
+        if (!dependentsOf.has(preId)) dependentsOf.set(preId, []);
+        dependentsOf.get(preId).push(ch.name);
+      }
+    });
+  });
+
+  // Sort ready candidates: unmastered/due revision + high marks + unlocks others
+  const scoreChapter = (ch) => {
+    const unlockBonus = (dependentsOf.get(ch.id)?.length || 0) * 6;
+    const dueBonus = ch.dueRevisionCount > 0 ? 5 : 0;
+    const incompleteBonus = ch.masteredPct < 100 ? 4 : -8;
+    const prereqBonus = ch.autoPrereq ? 10 : 0;
+    return ch.marks + unlockBonus + dueBonus + incompleteBonus + prereqBonus;
+  };
+
+  const baseSorted = Array.from(workingMap.values()).sort((a, b) => scoreChapter(b) - scoreChapter(a));
   const ordered = [];
   const added = new Set();
 
   const visit = (item) => {
     if (added.has(item.id)) return;
-    (item.prereqs || []).forEach((preId) => {
-      const preItem = byId.get(preId);
-      if (preItem && !added.has(preId)) visit(preItem);
+    const activePrereqs = (item.prereqs || [])
+      .map((pid) => workingMap.get(pid))
+      .filter(Boolean)
+      .sort((a, b) => scoreChapter(b) - scoreChapter(a));
+    activePrereqs.forEach((preItem) => {
+      if (!added.has(preItem.id)) visit(preItem);
     });
     if (!added.has(item.id)) {
       added.add(item.id);
-      ordered.push(item);
+      const unlocksList = dependentsOf.get(item.id) || [];
+      const donePrereqNames = (item.prereqs || [])
+        .map((pid) => catalogById.get(pid))
+        .filter((p) => p && p.masteredPct >= 50)
+        .map((p) => p.name);
+
+      let phaseLabel = "Core High-Yield";
+      let whyOrder = item.tip;
+      if (item.autoPrereq) {
+        phaseLabel = "Do First · NCERT Prereq";
+        whyOrder = `Added from NCERT (<50% done) to unlock ${item.unlocksName || unlocksList[0]}.`;
+      } else if (unlocksList.length) {
+        phaseLabel = "Foundation -> Unlocks Next";
+        whyOrder = `Study before ${unlocksList[0]} so downstream concepts & numericals click fast.`;
+      } else if (item.dueRevisionCount > 0) {
+        phaseLabel = "NCERT Retention Rescue";
+        whyOrder = `${item.dueRevisionCount} subtopic${item.dueRevisionCount > 1 ? "s" : ""} fading in NCERT Tracker - refresh for +${item.marks}M.`;
+      } else if (item.masteredPct === 100) {
+        phaseLabel = "Mastered · Fast Mock Drill";
+        whyOrder = `100% done in NCERT (${item.masteredCount}/${item.totalSubtopics}). Quick PYQ polish only.`;
+      } else if (donePrereqNames.length) {
+        phaseLabel = "Ready · Prereq Cleared";
+        whyOrder = `NCERT prereq (${donePrereqNames[0]}) already active - jump straight into +${item.marks}M scoring.`;
+      } else if (item.marks >= 14) {
+        phaseLabel = "Highest Marks Priority";
+        whyOrder = `Standalone +${item.marks}M heavyweight - zero blockers, high exam ROI.`;
+      }
+
+      ordered.push({ ...item, phaseLabel, whyOrder });
     }
   };
+
   baseSorted.forEach(visit);
-  return ordered;
-}
-
-function matchPlannerAiChapters(rawInput) {
-  const catalog = getAllSyllabusChapterEntries();
-  const cleanRaw = String(rawInput || "").trim().toLowerCase();
-
-  if (!cleanRaw || /^(full|all|high|highmarks|top|auto|exam)$/i.test(cleanRaw)) {
-    const unmasteredFirst = [...catalog].sort((a, b) => (b.marks - a.marks) || (a.masteredPct - b.masteredPct));
-    return { matched: unmasteredFirst.slice(0, 10), customTopics: [] };
-  }
-
-  const tokens = cleanRaw.split(/[,;\n/|]+|\band\b/i).map((s) => s.trim()).filter(Boolean);
-  const matchedMap = new Map();
-  const customTopics = [];
-
-  tokens.forEach((tok) => {
-    const words = tok.split(/\s+/).filter((w) => w.length >= 3);
-    let hitAny = false;
-
-    // 1. Check alias keywords
-    Object.entries(PLANNER_AI_ALIASES).forEach(([alias, ids]) => {
-      if (tok.includes(alias)) {
-        ids.forEach((id) => {
-          const found = catalog.find((c) => c.id === id);
-          if (found) {
-            matchedMap.set(found.id, found);
-            hitAny = true;
-          }
-        });
-      }
-    });
-
-    // 2. Direct fuzzy match against chapter names, subject, unit, and subtopics
-    catalog.forEach((ch) => {
-      const hay = `${ch.name} ${ch.subject} ${ch.shortUnit} ${ch.subtopics.join(" ")}`.toLowerCase();
-      if (hay.includes(tok) || (words.length && words.every((w) => hay.includes(w)))) {
-        matchedMap.set(ch.id, ch);
-        hitAny = true;
-      }
-    });
-
-    // 3. Fallback partial word match (>=4 chars) if still nothing matched
-    if (!hitAny && words.length) {
-      catalog.forEach((ch) => {
-        const hay = `${ch.name} ${ch.subtopics.join(" ")}`.toLowerCase();
-        if (words.some((w) => w.length >= 4 && hay.includes(w))) {
-          matchedMap.set(ch.id, ch);
-          hitAny = true;
-        }
-      });
-    }
-
-    if (!hitAny) {
-      customTopics.push({
-        id: "custom_" + customTopics.length,
-        name: tok.replace(/\b\w/g, (c) => c.toUpperCase()),
-        subject: activeExamTrack === "jee" ? "JEE Focus" : "NEET Focus",
-        marks: 8,
-        tier: "Custom Topic",
-        prereqs: [],
-        tip: "Custom priority topic requested by you - scheduled with PYQ drills.",
-        subtopics: [tok]
-      });
-    }
-  });
-
-  return { matched: Array.from(matchedMap.values()), customTopics };
+  return ordered.map((ch, idx) => ({ ...ch, orderStep: idx + 1 }));
 }
 
 window.runPlannerAiPreset = (presetKey) => {
   const inp = byId("plannerAiInput");
   if (!inp) return;
-  if (presetKey === "highmarks") inp.value = "";
-  else if (presetKey === "bio_math") inp.value = activeExamTrack === "jee" ? "Vectors, Matrices, Integrals, Probability" : "Molecular Basis, Inheritance, Biotech, Cell Cycle";
-  else if (presetKey === "physics") inp.value = "Current Electricity, Ray Optics, Semiconductor Electronics, Electrostatics, Thermodynamics";
-  else if (presetKey === "chemistry") inp.value = "GOC, Chemical Bonding, Coordination Compounds, Aldehydes, Electrochemistry";
+  if (presetKey === "highmarks") inp.value = "Make a balanced plan for my top high-marks NCERT chapters";
+  else if (presetKey === "bio_math") {
+    inp.value = activeExamTrack === "jee"
+      ? "Plan my week for vectors 3d, matrices, definite integrals and probability from ncert"
+      : "I need to study cell cycle, biomolecules, genetics and molecular basis from ncert";
+  } else if (presetKey === "physics") {
+    inp.value = "Help me revise electrostatics, current electricity, ray optics and semiconductors in order";
+  } else if (presetKey === "chemistry") {
+    inp.value = "Plan GOC, chemical bonding, coordination compounds, aldehydes and electrochemistry";
+  }
   generatePlannerAiPlan();
 };
 
 function generatePlannerAiPlan() {
   const rawInput = byId("plannerAiInput")?.value || "";
+  const { matched, customTopics, extractedChips, detectedHorizon, detectedPace } = parsePlannerAiSentence(rawInput);
+
+  if (detectedHorizon && byId("plannerAiHorizonSelect")) {
+    byId("plannerAiHorizonSelect").value = String(detectedHorizon);
+  }
+  if (detectedPace && byId("plannerAiPaceSelect")) {
+    byId("plannerAiPaceSelect").value = String(detectedPace);
+  }
+
   const horizon = Math.max(3, Math.min(21, Number(byId("plannerAiHorizonSelect")?.value || 7)));
   const pace = Math.max(1, Math.min(4, Number(byId("plannerAiPaceSelect")?.value || 2)));
+  const includePrereqs = Boolean(byId("plannerAiIncludePrereqs")?.checked);
 
-  const { matched, customTopics } = matchPlannerAiChapters(rawInput);
   const combined = [...matched, ...customTopics];
   if (!combined.length) return;
 
-  const sortedByMarks = buildHighMarksStudyOrder(combined);
+  const sortedStudyPlan = buildHighMarksStudyOrder(combined, includePrereqs);
   const maxItems = horizon * pace;
-  const activeChapters = sortedByMarks.slice(0, maxItems);
+  const activeChapters = sortedStudyPlan.slice(0, maxItems);
 
-  // Build executable study tasks (Concept + High-Yield PYQs / Active Recall)
+  // Build executable NCERT-synced study tasks targeting unmastered/fading NCERT subtopics
   const taskPool = [];
   activeChapters.forEach((ch, idx) => {
-    const coreSub = (ch.subtopics && ch.subtopics[0]) ? ` (${ch.subtopics[0]})` : "";
-    taskPool.push({
-      title: `${ch.name}${coreSub} · NCERT & Concepts`,
-      marks: ch.marks,
-      subject: ch.subject,
-      rank: idx + 1
-    });
-    if (taskPool.length < maxItems && (activeChapters.length * 2 <= maxItems || idx < Math.ceil(activeChapters.length / 2))) {
+    const isRealSyllabusCh = ch.subjectId !== "custom";
+    const subName = ch.targetSubtopicName || ch.name;
+    const altSubName = (ch.subtopics && ch.subtopics[ch.altSubtopicIdx]) || subName;
+
+    if (ch.masteredPct === 100 && ch.dueRevisionCount === 0) {
       taskPool.push({
-        title: `${ch.name} · High-Marks PYQs & Formulas`,
+        title: `${ch.name} (${subName}) · NCERT Mastery Speed-Drill`,
         marks: ch.marks,
         subject: ch.subject,
+        chapterId: isRealSyllabusCh ? ch.id : "",
+        subtopicIdx: ch.targetSubtopicIdx,
+        ncertRef: ch.ncertRef,
+        taskStage: "ncert_revise",
         rank: idx + 1
       });
+    } else {
+      const readLabel = ch.dueRevisionCount > 0 ? "NCERT Revision" : "NCERT Read & Notes";
+      taskPool.push({
+        title: `${ch.name} (${subName}) · ${readLabel}`,
+        marks: ch.marks,
+        subject: ch.subject,
+        chapterId: isRealSyllabusCh ? ch.id : "",
+        subtopicIdx: ch.targetSubtopicIdx,
+        ncertRef: ch.ncertRef,
+        taskStage: "ncert_read",
+        rank: idx + 1
+      });
+      if (taskPool.length < maxItems && (activeChapters.length * 2 <= maxItems || idx < Math.ceil(activeChapters.length / 2))) {
+        taskPool.push({
+          title: `${ch.name} (${altSubName}) · NCERT Exemplar & PYQs`,
+          marks: ch.marks,
+          subject: ch.subject,
+          chapterId: isRealSyllabusCh ? ch.id : "",
+          subtopicIdx: ch.altSubtopicIdx,
+          ncertRef: ch.ncertRef,
+          taskStage: "ncert_pyq",
+          rank: idx + 1
+        });
+      }
     }
   });
 
@@ -6008,6 +6651,10 @@ function generatePlannerAiPlan() {
       date: dateIso,
       title: item.title,
       marks: item.marks,
+      chapterId: item.chapterId || "",
+      subtopicIdx: Number.isInteger(item.subtopicIdx) ? item.subtopicIdx : null,
+      ncertRef: item.ncertRef || "",
+      taskStage: item.taskStage || "",
       aiPlanned: true,
       confirmState: "pending",
       done: false
@@ -6016,35 +6663,60 @@ function generatePlannerAiPlan() {
 
   latestPlannerAiDraft = { ranked: activeChapters, schedule, horizon, pace, startIso };
   const totalEstMarks = activeChapters.reduce((sum, ch) => sum + Number(ch.marks || 0), 0);
+  const totalRemainingSubs = activeChapters.reduce((sum, ch) => sum + Math.max(0, ch.totalSubtopics - ch.masteredCount), 0);
   const firstCh = activeChapters[0];
+  const secondCh = activeChapters[1];
 
   const out = byId("plannerAiOutput");
   if (out) out.classList.remove("hidden");
 
+  if (byId("plannerAiExtracted")) {
+    const autoAdded = activeChapters.filter((c) => c.autoPrereq);
+    byId("plannerAiExtracted").innerHTML = [
+      `<span class="text-[10px] font-bold uppercase tracking-wider text-zinc-400">Extracted (${activeChapters.length - autoAdded.length}):</span>`,
+      ...extractedChips.map((chip) => `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${chip.kind === "custom" ? "bg-amber-500/15 text-amber-200 border border-amber-400/30" : "bg-white/10 text-zinc-100 border border-white/15"}">${escHtml(chip.label)}</span>`),
+      ...autoAdded.map((c) => `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/15 text-emerald-200 border border-emerald-400/35">+ Prereq: ${escHtml(c.name)}</span>`),
+      detectedHorizon ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-sky-500/15 text-sky-200 border border-sky-400/30">${horizon}-Day Window Detected</span>` : ""
+    ].filter(Boolean).join("");
+  }
+
   if (byId("plannerAiStrategy")) {
+    const seqHeadline = secondCh
+      ? `Study Order: 1st ${escHtml(firstCh.name)} -> 2nd ${escHtml(secondCh.name)}${activeChapters[2] ? ` -> 3rd ${escHtml(activeChapters[2].name)}` : ""}`
+      : `Start With #1: ${escHtml(firstCh.name)} (~+${firstCh.marks} Marks)`;
     byId("plannerAiStrategy").innerHTML = `
       <div class="flex flex-wrap items-center justify-between gap-2">
-        <div>
-          <span class="font-extrabold text-white">Start With #1: ${escHtml(firstCh.name)} (~+${firstCh.marks} Marks)</span>
-          <p class="text-[11px] text-zinc-300 mt-0.5">${escHtml(firstCh.tip)} Sorted highest-marks first with prerequisites ordered before dependent chapters.</p>
+        <div class="min-w-0 flex-1">
+          <span class="font-extrabold text-white">${seqHeadline}</span>
+          <p class="text-[11px] text-zinc-300 mt-0.5">${escHtml(firstCh.whyOrder)} Confirming tasks in Planner automatically checks off those subtopics in NCERT Syllabus.</p>
         </div>
-        <span class="px-2.5 py-1 rounded-full text-[11px] font-black theme-btn-soft mono-nums">~${totalEstMarks} Total Marks</span>
+        <div class="flex flex-wrap items-center gap-1.5 shrink-0">
+          <span class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-emerald-500/15 text-emerald-200 border border-emerald-400/30 mono-nums">${totalRemainingSubs} NCERT Left</span>
+          <span class="px-2.5 py-1 rounded-full text-[11px] font-black theme-btn-soft mono-nums">~${totalEstMarks} Marks</span>
+        </div>
       </div>
     `;
   }
 
   if (byId("plannerAiRanking")) {
     byId("plannerAiRanking").innerHTML = activeChapters.map((ch, i) => `
-      <div class="p-2.5 rounded-xl bg-zinc-950/90 border border-white/10 flex items-start justify-between gap-2">
-        <div class="min-w-0">
-          <div class="flex flex-wrap items-center gap-1.5">
-            <span class="px-1.5 py-0.5 rounded text-[9px] font-black ${i === 0 ? "theme-btn-primary" : "bg-white/10 text-zinc-200"}">#${i + 1}</span>
-            <span class="text-xs font-extrabold text-white">${escHtml(ch.name)}</span>
-            <span class="text-[10px] text-zinc-400">· ${escHtml(ch.subject)}</span>
+      <div class="p-2.5 rounded-xl bg-zinc-950/90 border border-white/10 space-y-1.5">
+        <div class="flex items-start justify-between gap-2">
+          <div class="min-w-0">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="px-1.5 py-0.5 rounded text-[9px] font-black ${i === 0 ? "theme-btn-primary" : "bg-white/10 text-zinc-200"}">Step ${ch.orderStep}</span>
+              <span class="text-xs font-extrabold text-white">${escHtml(ch.name)}</span>
+              <span class="text-[10px] text-zinc-400">· ${escHtml(ch.subject)}</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5 mt-1">
+              <span class="px-1.5 py-0.5 rounded text-[9px] font-bold bg-white/10 text-zinc-200">${escHtml(ch.phaseLabel)}</span>
+              <span class="px-1.5 py-0.5 rounded text-[9px] font-bold bg-emerald-500/15 text-emerald-200 border border-emerald-400/25">${escHtml(ch.ncertRef)} · ${ch.masteredCount}/${ch.totalSubtopics} done</span>
+            </div>
           </div>
-          <p class="text-[10px] text-zinc-400 mt-1">${escHtml(ch.tip)}</p>
+          <span class="px-2 py-0.5 rounded-lg bg-amber-500/15 border border-amber-400/35 text-amber-200 text-[10px] font-extrabold shrink-0 mono-nums">+${ch.marks}M</span>
         </div>
-        <span class="px-2 py-0.5 rounded-lg bg-amber-500/15 border border-amber-400/35 text-amber-200 text-[10px] font-extrabold shrink-0 mono-nums">+${ch.marks}M · ${escHtml(ch.tier)}</span>
+        <p class="text-[10px] text-zinc-300 leading-relaxed">${escHtml(ch.whyOrder)} <span class="text-zinc-500">NCERT: ${escHtml(ch.ncertFocus)}.</span></p>
+        ${ch.subjectId !== "custom" ? `<div class="flex justify-end"><button type="button" onclick="jumpToNcertChapter('${escHtml(ch.id)}')" class="clicky px-2 py-0.5 rounded text-[9px] font-bold bg-white/5 hover:bg-white/15 text-emerald-300 border border-emerald-400/25">Open in NCERT Syllabus ↗</button></div>` : ""}
       </div>
     `).join("");
   }
@@ -6053,7 +6725,10 @@ function generatePlannerAiPlan() {
     byId("plannerAiSchedulePreview").innerHTML = schedule.map((s) => `
       <div class="p-2 rounded-xl bg-zinc-950/85 border border-zinc-800 flex items-center justify-between gap-2">
         <div class="min-w-0">
-          <span class="text-[10px] font-extrabold theme-gradient-text uppercase">${escHtml(s.day)} · ${formatShortDate(s.date)}</span>
+          <div class="flex items-center gap-1.5">
+            <span class="text-[10px] font-extrabold theme-gradient-text uppercase">${escHtml(s.day)} · ${formatShortDate(s.date)}</span>
+            ${s.ncertRef ? `<span class="text-[9px] font-bold text-emerald-300">${escHtml(s.ncertRef)}</span>` : ""}
+          </div>
           <p class="text-[11px] text-zinc-200 truncate">${escHtml(s.title)}</p>
         </div>
         <span class="text-[10px] font-bold text-amber-200 shrink-0 mono-nums">+${s.marks}M</span>
@@ -6062,13 +6737,17 @@ function generatePlannerAiPlan() {
   }
 
   if (byId("plannerAiSummaryNote")) {
-    byId("plannerAiSummaryNote").textContent = `${schedule.length} scheduled sessions from ${formatShortDate(startIso)} across ${horizon} days`;
+    byId("plannerAiSummaryNote").textContent = `${schedule.length} NCERT-synced sessions from ${formatShortDate(startIso)} across ${horizon} days`;
   }
+  updatePlannerNcertSyncPill();
 }
 
 listen("plannerAiRunBtn", "click", generatePlannerAiPlan);
+listen("plannerAiIncludePrereqs", "change", () => {
+  if (!byId("plannerAiOutput")?.classList.contains("hidden")) generatePlannerAiPlan();
+});
 byId("plannerAiInput")?.addEventListener("keydown", (e) => {
-  if (e.key === "Enter") {
+  if (e.key === "Enter" && !e.shiftKey) {
     e.preventDefault();
     generatePlannerAiPlan();
   }
@@ -6094,7 +6773,7 @@ listen("plannerAiApplyBtn", "click", async () => {
   await saveUserToCloud(currentUser);
   flashSettingsSaved();
   if (byId("plannerAiSummaryNote")) {
-    byId("plannerAiSummaryNote").textContent = added ? `Added ${added} high-marks tasks to your Week & Calendar!` : "All tasks from this plan are already scheduled.";
+    byId("plannerAiSummaryNote").textContent = added ? `Added ${added} NCERT-synced tasks to your Week & Calendar!` : "All tasks from this plan are already scheduled.";
   }
 });
 
@@ -6131,6 +6810,7 @@ window.tickSprintTask = async (id) => {
     item.confirmState = "confirmed";
     item.done = true;
     item.confirmedAt = Date.now();
+    await syncTaskCompletionToNcert(item);
   } else {
     item.confirmState = "pending";
     item.done = false;
@@ -6147,6 +6827,7 @@ window.reconfirmSprintTask = async (id) => {
   item.confirmState = "confirmed";
   item.done = true;
   item.confirmedAt = Date.now();
+  await syncTaskCompletionToNcert(item);
   renderWeeklySprintBoard();
   await saveUserToCloud(currentUser);
 };
