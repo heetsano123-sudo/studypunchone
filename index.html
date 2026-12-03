@@ -1293,21 +1293,81 @@
       <section id="sprintView" class="phone-screen-slide p-3 sm:p-5 lg:p-6">
         <div class="max-w-7xl mx-auto space-y-4 sm:space-y-6">
           <div class="luxury-card p-4 sm:p-6 lg:p-7">
-            <div class="flex flex-wrap items-center justify-between gap-3 sm:gap-4 pb-4 sm:pb-5 mb-4 sm:mb-5 border-b border-white/10">
+            <div class="flex flex-wrap items-center justify-between gap-3 sm:gap-4 pb-4 sm:pb-5 mb-4 border-b border-white/10">
               <div>
-                <div class="flex items-center gap-2">
-                  <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-[0.2em] bg-white/10 text-zinc-200 border border-white/15">7-Day Schedule</span>
-                  <span id="sprintProgressBadge" class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold theme-btn-soft mono-nums">0 / 0 Done</span>
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-[0.2em] bg-white/10 text-zinc-200 border border-white/15">Week &amp; Calendar</span>
+                  <span id="sprintProgressBadge" class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold theme-btn-soft mono-nums">0 / 0 Confirmed</span>
+                  <span id="sprintVerifyBadge" class="hidden px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-amber-500/20 text-amber-200 border border-amber-400/40 mono-nums">0 Need Re-Confirm</span>
                 </div>
-                <h2 class="font-serif-luxury text-xl sm:text-2xl lg:text-3xl font-bold text-white mt-1.5">7-Day Study &amp; Revision Planner</h2>
+                <h2 class="font-serif-luxury text-xl sm:text-2xl lg:text-3xl font-bold text-white mt-1.5">Study Calendar &amp; Planner.AI</h2>
               </div>
-              <div class="flex flex-wrap items-center gap-2">
-                <button type="button" id="autoFillSprintBtn" class="clicky px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-xl text-xs font-extrabold theme-btn-primary inline-flex items-center gap-1.5"><svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg> Auto-Populate Weak Topics</button>
-                <button type="button" id="clearDoneSprintBtn" class="clicky px-3 sm:px-3.5 py-2 sm:py-2.5 rounded-xl text-xs font-semibold bg-black/80 text-zinc-300 border border-zinc-800">Clear Done</button>
+              <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+                <div class="inline-flex rounded-xl bg-black/70 border border-white/15 p-0.5">
+                  <button type="button" id="sprintModeWeekBtn" onclick="setPlannerViewMode('week')" class="clicky px-2.5 sm:px-3 py-1.5 rounded-lg text-[11px] font-extrabold theme-btn-primary">7-Day Week</button>
+                  <button type="button" id="sprintModeCalBtn" onclick="setPlannerViewMode('calendar')" class="clicky px-2.5 sm:px-3 py-1.5 rounded-lg text-[11px] font-bold text-zinc-300">Calendar</button>
+                </div>
+                <button type="button" id="togglePlannerAiBtn" class="clicky px-3 sm:px-3.5 py-2 rounded-xl text-xs font-extrabold theme-btn-soft inline-flex items-center gap-1.5"><svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg> Planner.AI</button>
+                <button type="button" id="autoFillSprintBtn" class="clicky px-3 sm:px-3.5 py-2 rounded-xl text-xs font-extrabold theme-btn-primary inline-flex items-center gap-1.5"><svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg> Weak Topics</button>
+                <button type="button" id="clearDoneSprintBtn" class="clicky px-3 py-2 rounded-xl text-xs font-semibold bg-black/80 text-zinc-300 border border-zinc-800">Clear Confirmed</button>
               </div>
             </div>
-            <form id="addSprintTaskForm" class="grid grid-cols-1 sm:grid-cols-4 gap-2.5 mb-5 sm:mb-6 bg-black/60 p-3 sm:p-3.5 rounded-2xl border border-zinc-800">
-              <select id="sprintDaySelect" class="px-3 py-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-white text-xs font-bold">
+
+            <!-- Planner.AI Smart High-Marks Scheduler -->
+            <div id="plannerAiPanel" class="mb-5 rounded-2xl bg-black/60 border border-white/15 p-3.5 sm:p-5 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                  <span class="px-2 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider theme-btn-primary">Planner.AI</span>
+                  <span class="text-xs sm:text-sm font-bold text-white">High-Marks Chapter Order &amp; Full Schedule Builder</span>
+                </div>
+                <span id="plannerAiTrackPill" class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-white/10 text-zinc-300 border border-white/10">NEET PCB Weightage Engine</span>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-12 gap-2">
+                <input id="plannerAiInput" type="text" placeholder="Enter chapter or topic names (e.g. Molecular Basis, Electrostatics, Thermodynamics, Optics)..." class="sm:col-span-6 px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-white/15 text-white text-xs" />
+                <select id="plannerAiHorizonSelect" class="sm:col-span-2 px-2.5 py-2.5 rounded-xl bg-zinc-950 border border-white/15 text-white text-xs font-bold">
+                  <option value="7">7-Day Week</option>
+                  <option value="5">5-Day Sprint</option>
+                  <option value="14">14-Day Plan</option>
+                </select>
+                <select id="plannerAiPaceSelect" class="sm:col-span-2 px-2.5 py-2.5 rounded-xl bg-zinc-950 border border-white/15 text-white text-xs font-bold">
+                  <option value="2">Balanced (2/day)</option>
+                  <option value="3">Intense (3/day)</option>
+                  <option value="1">Light (1/day)</option>
+                </select>
+                <button type="button" id="plannerAiRunBtn" class="sm:col-span-2 clicky py-2.5 px-3 rounded-xl theme-btn-primary font-extrabold text-xs inline-flex items-center justify-center gap-1">✦ Plan Now</button>
+              </div>
+              <div id="plannerAiPresets" class="flex flex-wrap items-center gap-1.5">
+                <span class="text-[10px] font-bold uppercase tracking-wider text-zinc-400 mr-1">Quick AI Fill:</span>
+                <button type="button" onclick="runPlannerAiPreset('highmarks')" class="clicky px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/15 text-[10px] font-bold text-zinc-200 border border-white/15">Top High-Marks Overall</button>
+                <button type="button" onclick="runPlannerAiPreset('bio_math')" id="plannerAiPresetSubj3" class="clicky px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/15 text-[10px] font-bold text-zinc-200 border border-white/15">High-Yield Biology</button>
+                <button type="button" onclick="runPlannerAiPreset('physics')" class="clicky px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/15 text-[10px] font-bold text-zinc-200 border border-white/15">High-Yield Physics</button>
+                <button type="button" onclick="runPlannerAiPreset('chemistry')" class="clicky px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/15 text-[10px] font-bold text-zinc-200 border border-white/15">High-Yield Chemistry</button>
+              </div>
+              <div id="plannerAiOutput" class="hidden pt-3 border-t border-white/10 space-y-3">
+                <div id="plannerAiStrategy" class="p-3 rounded-xl bg-white/5 border border-white/15 text-xs text-zinc-200"></div>
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">
+                  <div class="space-y-2">
+                    <p class="text-[10px] font-extrabold uppercase tracking-[0.18em] theme-gradient-text">1. Sorted By High Marks (Study Order)</p>
+                    <div id="plannerAiRanking" class="space-y-1.5 max-h-60 overflow-y-auto pr-1"></div>
+                  </div>
+                  <div class="space-y-2">
+                    <p class="text-[10px] font-extrabold uppercase tracking-[0.18em] theme-gradient-text">2. Auto-Scheduled Week / Calendar Plan</p>
+                    <div id="plannerAiSchedulePreview" class="space-y-1.5 max-h-60 overflow-y-auto pr-1"></div>
+                  </div>
+                </div>
+                <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-white/10">
+                  <span id="plannerAiSummaryNote" class="text-[11px] text-zinc-400"></span>
+                  <div class="flex items-center gap-2">
+                    <button type="button" id="plannerAiClearBtn" class="clicky px-3 py-1.5 rounded-xl text-xs font-semibold bg-zinc-900 text-zinc-300 border border-zinc-800">Close Preview</button>
+                    <button type="button" id="plannerAiApplyBtn" class="clicky px-4 py-2 rounded-xl text-xs font-extrabold theme-btn-primary">+ Apply Plan to Calendar</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Add Task Form (Synced Day + Calendar Date) -->
+            <form id="addSprintTaskForm" class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 mb-5 bg-black/60 p-3 sm:p-3.5 rounded-2xl border border-zinc-800">
+              <select id="sprintDaySelect" class="sm:col-span-2 px-3 py-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-white text-xs font-bold">
                 <option value="Mon">Monday</option>
                 <option value="Tue">Tuesday</option>
                 <option value="Wed">Wednesday</option>
@@ -1316,10 +1376,53 @@
                 <option value="Sat">Saturday</option>
                 <option value="Sun">Sunday</option>
               </select>
-              <input id="sprintTaskInput" type="text" required placeholder="Add sprint goal (e.g. Revise Organic Chem: Aldol)..." class="sm:col-span-2 px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-white text-xs" />
-              <button type="submit" class="clicky py-2.5 px-4 rounded-xl theme-btn-primary font-extrabold text-xs uppercase tracking-wider">+ Add</button>
+              <input id="sprintDateInput" type="date" class="sm:col-span-3 px-3 py-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-white text-xs mono-nums" title="Pick Calendar Date" />
+              <input id="sprintTaskInput" type="text" required placeholder="Add sprint / date task (Tick once to mark, tick again to re-confirm)..." class="sm:col-span-5 px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-white text-xs" />
+              <button type="submit" class="sm:col-span-2 clicky py-2.5 px-4 rounded-xl theme-btn-primary font-extrabold text-xs uppercase tracking-wider">+ Add</button>
             </form>
+
+            <!-- Active Week Switcher -->
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3.5 px-1">
+              <div class="flex items-center gap-1.5">
+                <button type="button" id="sprintPrevWeekBtn" class="clicky px-2.5 py-1 rounded-lg bg-black/70 text-zinc-300 border border-zinc-800 text-[11px] font-bold">← Prev Week</button>
+                <button type="button" id="sprintTodayWeekBtn" class="clicky px-2.5 py-1 rounded-lg bg-white/10 text-white border border-white/15 text-[11px] font-bold">This Week</button>
+                <button type="button" id="sprintNextWeekBtn" class="clicky px-2.5 py-1 rounded-lg bg-black/70 text-zinc-300 border border-zinc-800 text-[11px] font-bold">Next Week →</button>
+              </div>
+              <span id="sprintWeekRangeLabel" class="text-[11px] font-bold text-zinc-400 mono-nums"></span>
+            </div>
+
+            <!-- 7-Day Sprint Grid View -->
             <div id="weeklySprintGrid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3 sm:gap-4"></div>
+
+            <!-- Calendar Month & Day-Plan View -->
+            <div id="sprintCalendarWrap" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-4">
+              <div class="lg:col-span-7 bg-black/65 rounded-2xl p-3.5 sm:p-4 border border-zinc-800">
+                <div class="flex items-center justify-between gap-2 mb-3 pb-2.5 border-b border-zinc-800">
+                  <button type="button" id="calPrevMonthBtn" class="clicky px-2.5 py-1 rounded-lg bg-zinc-900 text-zinc-200 border border-zinc-700 text-xs font-bold">←</button>
+                  <div class="text-center">
+                    <span id="calMonthTitle" class="text-sm font-extrabold text-white tracking-wide"></span>
+                  </div>
+                  <div class="flex items-center gap-1.5">
+                    <button type="button" id="calTodayBtn" class="clicky px-2.5 py-1 rounded-lg bg-white/10 text-white border border-white/15 text-[10px] font-bold">Today</button>
+                    <button type="button" id="calNextMonthBtn" class="clicky px-2.5 py-1 rounded-lg bg-zinc-900 text-zinc-200 border border-zinc-700 text-xs font-bold">→</button>
+                  </div>
+                </div>
+                <div class="grid grid-cols-7 gap-1 text-center text-[10px] font-extrabold uppercase tracking-wider text-zinc-400 mb-1.5">
+                  <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
+                </div>
+                <div id="sprintCalendarGrid" class="grid grid-cols-7 gap-1"></div>
+              </div>
+              <div class="lg:col-span-5 bg-black/65 rounded-2xl p-3.5 sm:p-4 border border-zinc-800 flex flex-col">
+                <div class="flex items-center justify-between gap-2 mb-3 pb-2.5 border-b border-zinc-800">
+                  <div>
+                    <span class="text-[9px] font-extrabold uppercase tracking-[0.18em] theme-gradient-text">Selected Calendar Day</span>
+                    <h3 id="calSelectedDayTitle" class="text-sm font-extrabold text-white mt-0.5"></h3>
+                  </div>
+                  <span id="calSelectedDayCount" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-white/10 text-zinc-200 border border-white/15">0 tasks</span>
+                </div>
+                <div id="calSelectedDayTasks" class="space-y-2 flex-1 min-h-[180px] max-h-80 overflow-y-auto"></div>
+              </div>
+            </div>
           </div>
           <div class="pt-3 text-center">
             <p class="text-xs text-zinc-500"><span class="exam-footer-brand">StudyPunch NEET 2027 Study Workspace</span> · Crafted by <i class="font-serif-luxury italic font-bold theme-gradient-text tracking-widest text-base">heet</i></p>
@@ -2163,6 +2266,8 @@ function applyExamTrackLabels() {
   if (byId("syllabusHeaderTitle")) byId("syllabusHeaderTitle").textContent = cfg.branchTitle;
   if (byId("navSyllabusLabel")) byId("navSyllabusLabel").textContent = cfg.navTab;
   if (byId("spider3dFocusTitle")) byId("spider3dFocusTitle").textContent = `${cfg.short} 9 Domains`;
+  if (byId("plannerAiTrackPill")) byId("plannerAiTrackPill").textContent = activeExamTrack === "jee" ? "JEE PCM Weightage Engine" : "NEET PCB Weightage Engine";
+  if (byId("plannerAiPresetSubj3")) byId("plannerAiPresetSubj3").textContent = activeExamTrack === "jee" ? "High-Yield Math" : "High-Yield Biology";
 
   document.querySelectorAll(".exam-footer-brand").forEach((el) => {
     el.textContent = `StudyPunch ${cfg.label} Study Workspace`;
@@ -5286,7 +5391,7 @@ function render3dFrame(now = performance.now()) {
   s3dAnimId = requestAnimationFrame(render3dFrame);
 }
 
-// --- Weekly Revision Sprint Board ---
+// --- Weekly Revision Sprint Board, Calendar View, 2-Step Tick & Planner.AI ---
 const SPRINT_DAYS = [
   { key: "Mon", label: "Monday" },
   { key: "Tue", label: "Tuesday" },
@@ -5296,66 +5401,768 @@ const SPRINT_DAYS = [
   { key: "Sat", label: "Saturday" },
   { key: "Sun", label: "Sunday" }
 ];
-const getTodayDayKey = () => ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"][new Date().getDay()] || "Mon";
-byId("sprintDaySelect").value = getTodayDayKey();
+const DAY_KEYS_BY_GETDAY = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+const MONTH_NAMES = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+const SHORT_MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+const toLocalDateIso = (d) => {
+  const dt = d instanceof Date ? d : new Date();
+  return `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, "0")}-${String(dt.getDate()).padStart(2, "0")}`;
+};
+const parseLocalDateIso = (iso) => {
+  const parts = String(iso || "").split("-").map(Number);
+  if (parts.length === 3 && parts[0] && parts[1] && parts[2]) {
+    return new Date(parts[0], parts[1] - 1, parts[2], 12, 0, 0);
+  }
+  const now = new Date();
+  return new Date(now.getFullYear(), now.getMonth(), now.getDate(), 12, 0, 0);
+};
+const addDaysToIso = (iso, delta) => {
+  const d = parseLocalDateIso(iso);
+  d.setDate(d.getDate() + delta);
+  return toLocalDateIso(d);
+};
+const getWeekMondayIso = (iso) => {
+  const d = parseLocalDateIso(iso);
+  const offset = (d.getDay() + 6) % 7;
+  d.setDate(d.getDate() - offset);
+  return toLocalDateIso(d);
+};
+const formatShortDate = (iso) => {
+  const d = parseLocalDateIso(iso);
+  return `${String(d.getDate()).padStart(2, "0")} ${SHORT_MONTHS[d.getMonth()]}`;
+};
+const getTodayDayKey = () => DAY_KEYS_BY_GETDAY[new Date().getDay()] || "Mon";
+
+const todayIso = toLocalDateIso(new Date());
+let plannerViewMode = localStorage.getItem("studypunch_planner_mode") === "calendar" ? "calendar" : "week";
+let plannerWeekMondayIso = getWeekMondayIso(todayIso);
+let plannerSelectedDateIso = todayIso;
+let plannerCalYear = new Date().getFullYear();
+let plannerCalMonth = new Date().getMonth();
+let latestPlannerAiDraft = null;
+
+if (byId("sprintDaySelect")) byId("sprintDaySelect").value = getTodayDayKey();
+if (byId("sprintDateInput")) byId("sprintDateInput").value = plannerSelectedDateIso;
+
+function syncFormDayAndDate(source) {
+  const daySel = byId("sprintDaySelect");
+  const dateInp = byId("sprintDateInput");
+  if (!daySel || !dateInp) return;
+
+  if (source === "date" && dateInp.value) {
+    plannerSelectedDateIso = dateInp.value;
+    const picked = parseLocalDateIso(plannerSelectedDateIso);
+    daySel.value = DAY_KEYS_BY_GETDAY[picked.getDay()] || "Mon";
+    plannerWeekMondayIso = getWeekMondayIso(plannerSelectedDateIso);
+    plannerCalYear = picked.getFullYear();
+    plannerCalMonth = picked.getMonth();
+  } else {
+    const idx = SPRINT_DAYS.findIndex((d) => d.key === daySel.value);
+    const targetIso = addDaysToIso(plannerWeekMondayIso, idx >= 0 ? idx : 0);
+    plannerSelectedDateIso = targetIso;
+    dateInp.value = targetIso;
+  }
+  renderWeeklySprintBoard();
+}
+
+listen("sprintDateInput", "change", () => syncFormDayAndDate("date"));
+listen("sprintDaySelect", "change", () => syncFormDayAndDate("day"));
+
+function getSprintTaskState(t) {
+  if (!t) return "pending";
+  if (t.confirmState === "confirmed" || (t.done === true && !t.confirmState)) return "confirmed";
+  if (t.confirmState === "ticked") return "ticked";
+  return "pending";
+}
+
+function getTasksForDateIso(tasks, dateIso, dayKey, isCurrentWeek) {
+  return tasks.filter((t) => {
+    if (t.date) return t.date === dateIso;
+    return isCurrentWeek && t.day === dayKey;
+  });
+}
+
+function renderSprintTaskCard(t) {
+  const st = getSprintTaskState(t);
+  const safeId = escHtml(t.id);
+  const cardBorder =
+    st === "confirmed"
+      ? "border-emerald-500/35 bg-emerald-950/20 opacity-80"
+      : st === "ticked"
+        ? "border-amber-400/60 bg-amber-500/10"
+        : "border-zinc-800 bg-zinc-950/90";
+
+  const tickBtn =
+    st === "confirmed"
+      ? `<button type="button" onclick="tickSprintTask('${safeId}')" title="Confirmed (Click to reset)" class="mt-0.5 w-5 h-5 rounded-md bg-emerald-500 text-black font-black text-[10px] flex items-center justify-center shrink-0">✓✓</button>`
+      : st === "ticked"
+        ? `<button type="button" onclick="tickSprintTask('${safeId}')" title="Ticked once · Click to re-confirm" class="mt-0.5 w-5 h-5 rounded-md bg-amber-400 text-black font-black text-[11px] flex items-center justify-center shrink-0">✓</button>`
+        : `<button type="button" onclick="tickSprintTask('${safeId}')" title="Tick done (Step 1 of 2)" class="mt-0.5 w-5 h-5 rounded-md border border-zinc-600 hover:border-amber-300 bg-black/60 text-transparent flex items-center justify-center shrink-0">·</button>`;
+
+  const badges = [
+    t.marks ? `<span class="px-1.5 py-0.5 rounded bg-white/10 text-[9px] font-extrabold text-amber-200 border border-white/10">+${Number(t.marks)}M</span>` : "",
+    t.aiPlanned ? `<span class="px-1.5 py-0.5 rounded bg-white/10 text-[9px] font-bold text-zinc-300">AI</span>` : "",
+    st === "confirmed" ? `<span class="px-1.5 py-0.5 rounded bg-emerald-500/20 text-[9px] font-extrabold text-emerald-300">Confirmed</span>` : ""
+  ].filter(Boolean).join("");
+
+  const reconfirmRow =
+    st === "ticked"
+      ? `<div class="mt-2 pt-1.5 border-t border-amber-400/25 flex flex-wrap items-center justify-between gap-1.5">
+          <span class="text-[10px] font-bold text-amber-200">1/2 Ticked · Re-confirm done?</span>
+          <div class="flex items-center gap-1">
+            <button type="button" onclick="reconfirmSprintTask('${safeId}')" class="clicky px-2 py-0.5 rounded-md bg-emerald-500 text-black text-[10px] font-extrabold">✓ Confirm</button>
+            <button type="button" onclick="undoTickSprintTask('${safeId}')" class="clicky px-2 py-0.5 rounded-md bg-zinc-800 text-zinc-200 text-[10px] font-bold">Undo</button>
+          </div>
+        </div>`
+      : "";
+
+  return `
+    <div class="p-2.5 rounded-xl border ${cardBorder} transition-colors">
+      <div class="flex items-start justify-between gap-2">
+        <div class="flex items-start gap-2 flex-1 min-w-0">
+          ${tickBtn}
+          <div class="min-w-0 flex-1">
+            <span class="text-xs leading-snug block break-words ${st === "confirmed" ? "line-through text-zinc-400" : "text-zinc-100"}">${escHtml(t.title)}</span>
+            ${badges ? `<div class="flex flex-wrap items-center gap-1 mt-1">${badges}</div>` : ""}
+          </div>
+        </div>
+        <div class="flex items-center gap-1 shrink-0">
+          ${st !== "confirmed" ? `<button type="button" data-sprint-clock="${escHtml(t.title)}" onclick="startDotRecommendedClockIn(this.dataset.sprintClock)" class="px-1.5 py-0.5 rounded bg-white/10 hover:bg-white/20 text-[10px] font-bold" title="Start Focus Timer on This Task">▶</button>` : ""}
+          <button type="button" onclick="deleteSprintTask('${safeId}')" class="text-zinc-500 hover:text-rose-400 text-xs px-1" title="Delete Task">✕</button>
+        </div>
+      </div>
+      ${reconfirmRow}
+    </div>
+  `;
+}
+
+window.setPlannerViewMode = (mode) => {
+  plannerViewMode = mode === "calendar" ? "calendar" : "week";
+  localStorage.setItem("studypunch_planner_mode", plannerViewMode);
+  const weekBtn = byId("sprintModeWeekBtn");
+  const calBtn = byId("sprintModeCalBtn");
+  if (weekBtn && calBtn) {
+    weekBtn.className = plannerViewMode === "week"
+      ? "clicky px-2.5 sm:px-3 py-1.5 rounded-lg text-[11px] font-extrabold theme-btn-primary"
+      : "clicky px-2.5 sm:px-3 py-1.5 rounded-lg text-[11px] font-bold text-zinc-300";
+    calBtn.className = plannerViewMode === "calendar"
+      ? "clicky px-2.5 sm:px-3 py-1.5 rounded-lg text-[11px] font-extrabold theme-btn-primary"
+      : "clicky px-2.5 sm:px-3 py-1.5 rounded-lg text-[11px] font-bold text-zinc-300";
+  }
+  byId("weeklySprintGrid")?.classList.toggle("hidden", plannerViewMode !== "week");
+  byId("sprintCalendarWrap")?.classList.toggle("hidden", plannerViewMode !== "calendar");
+  renderWeeklySprintBoard();
+};
+
+function renderSprintCalendar(tasks) {
+  const calGrid = byId("sprintCalendarGrid");
+  const monthTitle = byId("calMonthTitle");
+  const selTitle = byId("calSelectedDayTitle");
+  const selCount = byId("calSelectedDayCount");
+  const selList = byId("calSelectedDayTasks");
+  if (!calGrid || !monthTitle) return;
+
+  monthTitle.textContent = `${MONTH_NAMES[plannerCalMonth]} ${plannerCalYear}`;
+  const firstDay = new Date(plannerCalYear, plannerCalMonth, 1, 12, 0, 0);
+  const startOffset = (firstDay.getDay() + 6) % 7;
+  const daysInMonth = new Date(plannerCalYear, plannerCalMonth + 1, 0).getDate();
+  const currentWeekStart = getWeekMondayIso(todayIso);
+
+  const cells = [];
+  for (let i = 0; i < startOffset; i++) {
+    cells.push(`<div class="h-12 sm:h-14 rounded-xl bg-black/25 border border-zinc-900/60"></div>`);
+  }
+  for (let dayNum = 1; dayNum <= daysInMonth; dayNum++) {
+    const dt = new Date(plannerCalYear, plannerCalMonth, dayNum, 12, 0, 0);
+    const iso = toLocalDateIso(dt);
+    const dKey = DAY_KEYS_BY_GETDAY[dt.getDay()];
+    const inCurrentWeek = getWeekMondayIso(iso) === currentWeekStart;
+    const dTasks = getTasksForDateIso(tasks, iso, dKey, inCurrentWeek);
+    const isSel = iso === plannerSelectedDateIso;
+    const isTod = iso === todayIso;
+    const inSelWeek = getWeekMondayIso(iso) === plannerWeekMondayIso;
+    const pendingCnt = dTasks.filter((t) => getSprintTaskState(t) === "pending").length;
+    const tickedCnt = dTasks.filter((t) => getSprintTaskState(t) === "ticked").length;
+    const confCnt = dTasks.filter((t) => getSprintTaskState(t) === "confirmed").length;
+
+    const ringClass = isSel
+      ? "border-white/75 bg-white/15 ring-1 ring-white/40"
+      : isTod
+        ? "border-amber-400/60 bg-amber-500/10"
+        : inSelWeek
+          ? "border-white/20 bg-white/5"
+          : "border-zinc-800/80 bg-zinc-950/70 hover:border-white/30";
+
+    const dotsHtml = [
+      pendingCnt ? `<span class="w-1.5 h-1.5 rounded-full bg-sky-400"></span>` : "",
+      tickedCnt ? `<span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>` : "",
+      confCnt ? `<span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>` : ""
+    ].filter(Boolean).join("");
+
+    cells.push(`
+      <button type="button" onclick="selectCalendarDate('${iso}')" class="clicky h-12 sm:h-14 rounded-xl border p-1.5 flex flex-col items-center justify-between ${ringClass}">
+        <span class="text-xs font-extrabold mono-nums ${isTod ? "theme-gradient-text" : "text-zinc-200"}">${dayNum}</span>
+        <div class="flex items-center gap-1 min-h-[8px]">${dotsHtml || `<span class="text-[9px] text-zinc-700">${dTasks.length || ""}</span>`}</div>
+      </button>
+    `);
+  }
+  calGrid.innerHTML = cells.join("");
+
+  const selDt = parseLocalDateIso(plannerSelectedDateIso);
+  const selDayKey = DAY_KEYS_BY_GETDAY[selDt.getDay()];
+  const selInCurWeek = getWeekMondayIso(plannerSelectedDateIso) === currentWeekStart;
+  const selTasks = getTasksForDateIso(tasks, plannerSelectedDateIso, selDayKey, selInCurWeek);
+
+  if (selTitle) {
+    const dayObj = SPRINT_DAYS.find((d) => d.key === selDayKey);
+    selTitle.textContent = `${dayObj ? dayObj.label : selDayKey} · ${formatShortDate(plannerSelectedDateIso)} ${selDt.getFullYear()}`;
+  }
+  if (selCount) selCount.textContent = `${selTasks.length} ${selTasks.length === 1 ? "task" : "tasks"}`;
+  if (selList) {
+    selList.innerHTML = selTasks.length
+      ? selTasks.map((t) => renderSprintTaskCard(t)).join("")
+      : `<div class="text-center py-8 px-3 border border-dashed border-zinc-800 rounded-xl"><p class="text-xs text-zinc-400">No tasks on ${formatShortDate(plannerSelectedDateIso)} yet.</p><p class="text-[10px] text-zinc-500 mt-1">Add a goal above or use Planner.AI to auto-schedule your week here.</p></div>`;
+  }
+}
+
+window.selectCalendarDate = (iso) => {
+  plannerSelectedDateIso = iso;
+  const dt = parseLocalDateIso(iso);
+  plannerCalYear = dt.getFullYear();
+  plannerCalMonth = dt.getMonth();
+  plannerWeekMondayIso = getWeekMondayIso(iso);
+  if (byId("sprintDateInput")) byId("sprintDateInput").value = iso;
+  if (byId("sprintDaySelect")) byId("sprintDaySelect").value = DAY_KEYS_BY_GETDAY[dt.getDay()] || "Mon";
+  renderWeeklySprintBoard();
+};
 
 function renderWeeklySprintBoard() {
   if (!currentUser) return;
   if (!Array.isArray(currentUser.weeklySprint)) currentUser.weeklySprint = [];
   const tasks = currentUser.weeklySprint;
-  const todayKey = getTodayDayKey();
-  byId("sprintProgressBadge").textContent = `${tasks.filter((t) => t.done).length} / ${tasks.length} Done`;
 
-  byId("weeklySprintGrid").innerHTML = SPRINT_DAYS.map((day) => {
-    const dayTasks = tasks.filter((t) => t.day === day.key);
-    const isToday = day.key === todayKey;
+  const confirmedCount = tasks.filter((t) => getSprintTaskState(t) === "confirmed").length;
+  const tickedCount = tasks.filter((t) => getSprintTaskState(t) === "ticked").length;
+  if (byId("sprintProgressBadge")) byId("sprintProgressBadge").textContent = `${confirmedCount} / ${tasks.length} Confirmed`;
+  const verifyBadge = byId("sprintVerifyBadge");
+  if (verifyBadge) {
+    verifyBadge.classList.toggle("hidden", tickedCount === 0);
+    verifyBadge.textContent = `${tickedCount} Need Re-Confirm`;
+  }
+
+  const weekEndIso = addDaysToIso(plannerWeekMondayIso, 6);
+  if (byId("sprintWeekRangeLabel")) {
+    byId("sprintWeekRangeLabel").textContent = `Week: ${formatShortDate(plannerWeekMondayIso)} - ${formatShortDate(weekEndIso)}`;
+  }
+
+  const isViewingCurrentWeek = plannerWeekMondayIso === getWeekMondayIso(todayIso);
+  byId("weeklySprintGrid").innerHTML = SPRINT_DAYS.map((day, idx) => {
+    const colIso = addDaysToIso(plannerWeekMondayIso, idx);
+    const dayTasks = getTasksForDateIso(tasks, colIso, day.key, isViewingCurrentWeek);
+    const isToday = colIso === todayIso;
+    const isSel = colIso === plannerSelectedDateIso;
 
     const tasksHtml = dayTasks.length
-      ? dayTasks.map((t) => `
-          <div class="p-2.5 rounded-xl bg-zinc-950/90 border ${t.done ? "border-emerald-500/25 opacity-60" : "border-zinc-800"} flex items-start justify-between gap-2">
-            <label class="flex items-start gap-2 cursor-pointer flex-1">
-              <input type="checkbox" ${t.done ? "checked" : ""} onchange="toggleSprintTask('${escHtml(t.id)}')" class="mt-0.5 w-3.5 h-3.5 accent-amber-400" />
-              <span class="text-xs ${t.done ? "line-through text-zinc-500" : "text-zinc-200"}">${escHtml(t.title)}</span>
-            </label>
-            <div class="flex items-center gap-1">
-              ${!t.done ? `<button type="button" data-sprint-clock="${escHtml(t.title)}" onclick="startDotRecommendedClockIn(this.dataset.sprintClock)" class="px-1.5 py-0.5 rounded bg-white/10 text-[10px] font-bold">▶</button>` : ""}
-              <button type="button" onclick="deleteSprintTask('${escHtml(t.id)}')" class="text-zinc-500 hover:text-rose-400 text-xs px-1">✕</button>
-            </div>
-          </div>
-        `).join("")
+      ? dayTasks.map((t) => renderSprintTaskCard(t)).join("")
       : `<p class="text-[11px] text-zinc-600 italic py-4 text-center">No targets</p>`;
 
     return `
-      <div class="bg-black/70 rounded-2xl p-4 border ${isToday ? "border-amber-400/50" : "border-zinc-800"}">
-        <div class="flex items-center justify-between mb-3 pb-2 border-b border-zinc-800/80">
-          <span class="text-xs font-extrabold uppercase ${isToday ? "theme-gradient-text" : "text-zinc-300"}">${day.label}</span>
+      <div class="bg-black/70 rounded-2xl p-4 border ${isToday ? "border-amber-400/50" : isSel ? "border-white/30" : "border-zinc-800"}">
+        <div class="flex items-center justify-between mb-3 pb-2 border-b border-zinc-800/80 gap-2">
+          <div>
+            <span class="text-xs font-extrabold uppercase ${isToday ? "theme-gradient-text" : "text-zinc-300"}">${day.label}</span>
+            <span class="block text-[10px] text-zinc-500 mono-nums">${formatShortDate(colIso)}</span>
+          </div>
           ${isToday
             ? `<span class="px-2 py-0.5 rounded-full text-[9px] font-black theme-btn-primary">TODAY</span>`
-            : `<span class="text-[10px] text-zinc-500">${dayTasks.length}</span>`}
+            : `<button type="button" onclick="selectCalendarDate('${colIso}')" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-white/5 hover:bg-white/15 text-zinc-400">${dayTasks.length}</button>`}
         </div>
-        <div class="space-y-2 max-h-56 overflow-y-auto">${tasksHtml}</div>
+        <div class="space-y-2 max-h-64 overflow-y-auto">${tasksHtml}</div>
       </div>
     `;
   }).join("");
+
+  renderSprintCalendar(tasks);
 }
+
+listen("sprintPrevWeekBtn", "click", () => {
+  plannerWeekMondayIso = addDaysToIso(plannerWeekMondayIso, -7);
+  plannerSelectedDateIso = plannerWeekMondayIso;
+  if (byId("sprintDateInput")) byId("sprintDateInput").value = plannerSelectedDateIso;
+  if (byId("sprintDaySelect")) byId("sprintDaySelect").value = "Mon";
+  renderWeeklySprintBoard();
+});
+listen("sprintNextWeekBtn", "click", () => {
+  plannerWeekMondayIso = addDaysToIso(plannerWeekMondayIso, 7);
+  plannerSelectedDateIso = plannerWeekMondayIso;
+  if (byId("sprintDateInput")) byId("sprintDateInput").value = plannerSelectedDateIso;
+  if (byId("sprintDaySelect")) byId("sprintDaySelect").value = "Mon";
+  renderWeeklySprintBoard();
+});
+listen("sprintTodayWeekBtn", "click", () => selectCalendarDate(todayIso));
+
+listen("calPrevMonthBtn", "click", () => {
+  plannerCalMonth -= 1;
+  if (plannerCalMonth < 0) { plannerCalMonth = 11; plannerCalYear -= 1; }
+  renderWeeklySprintBoard();
+});
+listen("calNextMonthBtn", "click", () => {
+  plannerCalMonth += 1;
+  if (plannerCalMonth > 11) { plannerCalMonth = 0; plannerCalYear += 1; }
+  renderWeeklySprintBoard();
+});
+listen("calTodayBtn", "click", () => selectCalendarDate(todayIso));
+
+listen("togglePlannerAiBtn", "click", () => {
+  byId("plannerAiPanel")?.classList.toggle("hidden");
+});
+
+// --- Planner.AI Chapter Weightage Database & High-Marks Scheduler ---
+const CHAPTER_WEIGHTAGE_META = {
+  // Biology (NEET)
+  b12_5: { marks: 20, tier: "Highest Yield", prereqs: ["b12_4", "b11_8"], tip: "Top NEET scorer (5 questions). Pair right after Genetics & Cell." },
+  b12_4: { marks: 16, tier: "Highest Yield", prereqs: ["b11_10"], tip: "Master Mendel ratios & pedigree before DNA molecular basis." },
+  b12_9: { marks: 16, tier: "Highest Yield", prereqs: ["b12_5"], tip: "Direct NCERT restriction enzyme, PCR & cloning PYQs every year." },
+  b11_10: { marks: 14, tier: "Highest Yield", prereqs: ["b11_8"], tip: "Fast high-marks chapter. Unlocks Genetics & Sexual Reproduction." },
+  b11_8: { marks: 14, tier: "Highest Yield", prereqs: [], tip: "Core foundation for Biotech, Genetics & Cell Division." },
+  b11_9: { marks: 14, tier: "Highest Yield", prereqs: [], tip: "Enzyme graphs & biomolecule tables give reliable direct marks." },
+  b12_10: { marks: 14, tier: "Highest Yield", prereqs: ["b12_9"], tip: "Bt Cotton, RNAi & insulin give 3-4 guaranteed direct questions." },
+  b12_1: { marks: 12, tier: "Core Scorer", prereqs: ["b11_10"], tip: "Pollination & embryo sac diagrams are annual NCERT staples." },
+  b12_2: { marks: 12, tier: "Core Scorer", prereqs: ["b11_10"], tip: "Gametogenesis & hormonal cycle charts score high cleanly." },
+  b11_11: { marks: 12, tier: "Core Scorer", prereqs: ["b11_8"], tip: "Z-scheme, C3 vs C4 & chemiosmosis yield frequent numericals." },
+  b11_12: { marks: 12, tier: "Core Scorer", prereqs: [], tip: "Glycolysis steps, Krebs enzymes & ATP/RQ summary." },
+  b12_7: { marks: 12, tier: "Core Scorer", prereqs: [], tip: "Immunity types, ELISA & drug mechanisms are crisp scorers." },
+  b11_4: { marks: 12, tier: "Core Scorer", prereqs: [], tip: "Memorize phylum symmetry & coelom table for fast recall." },
+  b11_5: { marks: 12, tier: "Core Scorer", prereqs: [], tip: "Floral formulae, placentation & aestivation examples." },
+  b11_18: { marks: 12, tier: "Core Scorer", prereqs: [], tip: "Action potential & brain regions ask direct conceptual MCQs." },
+  b11_19: { marks: 12, tier: "Core Scorer", prereqs: [], tip: "Pituitary, thyroid & adrenal hormone tables = pure marks." },
+  b11_15: { marks: 10, tier: "Core Scorer", prereqs: [], tip: "ECG waves, blood groups & cardiac cycle timing." },
+  b11_16: { marks: 10, tier: "Core Scorer", prereqs: [], tip: "Counter-current mechanism & RAAS regulation." },
+  b12_11: { marks: 10, tier: "Quick Marks", prereqs: [], tip: "Population interactions (+/-/0 table) & sigmoid curves." },
+  b12_12: { marks: 10, tier: "Quick Marks", prereqs: [], tip: "10% energy law & ecological pyramids solve in seconds." },
+  b12_13: { marks: 10, tier: "Quick Marks", prereqs: [], tip: "Species-area curve & biosphere reserves = easy 8-12 marks." },
+  b11_2: { marks: 10, tier: "Core Scorer", prereqs: [], tip: "Fungi classes & Monera traits appear every year." },
+  b11_3: { marks: 10, tier: "Core Scorer", prereqs: [], tip: "Algae pigments & Bryophyte/Pteridophyte life cycles." },
+  b12_6: { marks: 10, tier: "Quick Marks", prereqs: [], tip: "Hardy-Weinberg equilibrium & adaptive radiation examples." },
+
+  // Physics (NEET & JEE)
+  p12_3: { marks: 16, tier: "Highest Yield", prereqs: [], tip: "Highest-ROI Physics chapter: KVL, Wheatstone & meters." },
+  p12_9: { marks: 16, tier: "Highest Yield", prereqs: [], tip: "Lensmaker, TIR, prism & telescopes guarantee 3-4 questions." },
+  p12_14: { marks: 14, tier: "Highest Yield", prereqs: [], tip: "Logic gates & Zener diode give rapid guaranteed marks." },
+  p12_1: { marks: 12, tier: "Core Scorer", prereqs: [], tip: "Do before Capacitance for easy Gauss law symmetry wins." },
+  p12_4: { marks: 12, tier: "Core Scorer", prereqs: ["p12_3"], tip: "Biot-Savart loops & Lorentz trajectory patterns repeat." },
+  p11_6: { marks: 12, tier: "Core Scorer", prereqs: ["p11_5"], tip: "MI parallel/perpendicular axes & rolling acceleration." },
+  p11_11: { marks: 12, tier: "Highest Yield", prereqs: [], tip: "Carnot engine, PV graphs & Cp-Cv overlap Physics + Chem!" },
+  p12_6: { marks: 12, tier: "Core Scorer", prereqs: ["p12_4"], tip: "Motional EMF, Lenz direction & LCR phasor triangles." },
+  p12_7: { marks: 12, tier: "Core Scorer", prereqs: ["p12_6"], tip: "LCR resonance & transformer efficiency = fast scoring." },
+  p12_10: { marks: 12, tier: "Core Scorer", prereqs: ["p12_9"], tip: "YDSE fringe shift & Malus law are direct formula marks." },
+  p12_11: { marks: 12, tier: "Highest Yield", prereqs: [], tip: "Photoelectric & de Broglie formulas yield effortless marks." },
+  p12_12: { marks: 12, tier: "Highest Yield", prereqs: ["p12_11"], tip: "Bohr radius/energy ratios & spectral series lines." },
+  p12_2: { marks: 10, tier: "Core Scorer", prereqs: ["p12_1"], tip: "Dielectrics & energy stored in capacitor combinations." },
+  p11_4: { marks: 10, tier: "Foundation", prereqs: ["p11_2"], tip: "FBD, pulleys & friction unlock all Mechanics chapters." },
+  p11_5: { marks: 10, tier: "Foundation", prereqs: ["p11_4"], tip: "Work-energy theorem & vertical circle conservation." },
+  p11_7: { marks: 10, tier: "Quick Marks", prereqs: [], tip: "g variation, escape velocity & Kepler T^2 ~ r^3." },
+  p11_13: { marks: 10, tier: "Core Scorer", prereqs: [], tip: "Spring combinations & beats/organ pipe harmonics." },
+  p12_13: { marks: 10, tier: "Quick Marks", prereqs: ["p12_12"], tip: "Mass defect, binding energy & decay half-life formulas." },
+
+  // Chemistry (NEET & JEE)
+  c11_8: { marks: 16, tier: "Highest Yield", prereqs: [], tip: "Master GOC + stability order FIRST - powers all Organic." },
+  c11_4: { marks: 16, tier: "Highest Yield", prereqs: ["c11_2"], tip: "VSEPR, hybridization & MOT bond order give top Inorganic marks." },
+  c12_5: { marks: 14, tier: "Highest Yield", prereqs: ["c11_4"], tip: "Crystal Field Splitting (CFT) & isomerism ask 3+ Qs every exam." },
+  c12_8: { marks: 14, tier: "Highest Yield", prereqs: ["c11_8", "c12_7"], tip: "Aldol, Cannizzaro, Tollens & acidity order are top Organic scorers." },
+  c11_5: { marks: 12, tier: "Core Scorer", prereqs: [], tip: "Hess law, dG = dH - TdS & spontaneity signs." },
+  c11_6: { marks: 12, tier: "Core Scorer", prereqs: ["c11_5"], tip: "Kp-Kc relation, buffer pH & Ksp precipitation." },
+  c12_2: { marks: 12, tier: "Highest Yield", prereqs: ["c11_7"], tip: "Nernst equation & Kohlrausch law solve predictable numericals." },
+  c12_3: { marks: 12, tier: "Highest Yield", prereqs: [], tip: "First-order t1/2 & Arrhenius slope are quick calculation marks." },
+  c12_1: { marks: 10, tier: "Quick Marks", prereqs: [], tip: "Colligative properties & Van't Hoff i-factor." },
+  c12_4: { marks: 10, tier: "Core Scorer", prereqs: ["c12_pblock"], tip: "KMnO4/K2Cr2O7 oxidizing medium & lanthanoid contraction." },
+  c12_pblock: { marks: 12, tier: "Core Scorer", prereqs: ["c11_3"], tip: "Anomalous period-2 trends, inert pair & oxyacids." },
+  c11_9: { marks: 10, tier: "Foundation", prereqs: ["c11_8"], tip: "Markovnikov, ozonolysis & aromatic EAS directing effects." },
+  c12_7: { marks: 10, tier: "Core Scorer", prereqs: ["c11_9"], tip: "Lucas test, Reimer-Tiemann, Kolbe & Williamson ether." },
+  c12_10: { marks: 12, tier: "Quick Marks", prereqs: [], tip: "Vitamins, DNA bases, amino acids & reducing sugars = pure memory wins." },
+  c11_2: { marks: 10, tier: "Foundation", prereqs: [], tip: "Quantum numbers & Bohr transitions align with Modern Physics." },
+
+  // Mathematics (JEE)
+  m12_6: { marks: 16, tier: "Highest Yield", prereqs: [], tip: "Top JEE Math scorer: shortest distance between skew lines & planes." },
+  m12_1: { marks: 14, tier: "Highest Yield", prereqs: [], tip: "Adjoint properties & Cramer consistency = deterministic high marks." },
+  m12_4: { marks: 14, tier: "Highest Yield", prereqs: ["m11_4", "m12_3"], tip: "King's property definite integrals & area between curves." },
+  m11_3: { marks: 12, tier: "Core Scorer", prereqs: [], tip: "Binomial general term, AM-GM & P&C distribution tricks." },
+  m12_2: { marks: 12, tier: "Core Scorer", prereqs: ["m11_3"], tip: "Bayes theorem + variance formula give 2-3 reliable JEE Qs." },
+  m12_3: { marks: 12, tier: "Core Scorer", prereqs: ["m11_4"], tip: "Monotonicity & maxima/minima directly support Integrals." },
+  m12_5: { marks: 12, tier: "Quick Marks", prereqs: ["m12_4"], tip: "Linear IF differential equations yield rapid JEE marks." },
+  m11_6: { marks: 12, tier: "Core Scorer", prereqs: ["m11_5"], tip: "Parabola focal chord & parametric ellipse/hyperbola tangents." },
+  m11_5: { marks: 10, tier: "Foundation", prereqs: [], tip: "Straight lines & circle tangents unlock Conic Sections." },
+  m11_1: { marks: 10, tier: "Foundation", prereqs: [], tip: "Relations, equivalence & domain/range checks." },
+  m11_2: { marks: 10, tier: "Core Scorer", prereqs: [], tip: "Cube roots of unity, Euler form & quadratic location." },
+  m11_4: { marks: 10, tier: "Foundation", prereqs: [], tip: "Standard expansions & L'Hopital unlock entire Calculus." }
+};
+
+const PLANNER_AI_ALIASES = {
+  genetics: ["b12_4", "b12_5"],
+  molecular: ["b12_5"],
+  dna: ["b12_5"],
+  biotech: ["b12_9", "b12_10"],
+  human: ["b11_14", "b11_15", "b11_16", "b11_17", "b11_18", "b11_19", "b12_2"],
+  physiology: ["b11_11", "b11_12", "b11_15", "b11_16", "b11_18", "b11_19"],
+  plant: ["b11_3", "b11_5", "b11_11", "b11_12", "b12_1"],
+  ecology: ["b12_11", "b12_12", "b12_13"],
+  reproduction: ["b12_1", "b12_2", "b12_3"],
+  cell: ["b11_8", "b11_10"],
+  goc: ["c11_8"],
+  organic: ["c11_8", "c11_9", "c12_7", "c12_8", "c12_9", "c12_10"],
+  inorganic: ["c11_4", "c12_pblock", "c12_4", "c12_5"],
+  physical: ["c11_5", "c11_6", "c12_1", "c12_2", "c12_3"],
+  electro: ["p12_1", "p12_2", "c12_2"],
+  electrostatics: ["p12_1", "p12_2"],
+  current: ["p12_3"],
+  magnetism: ["p12_4", "p12_5"],
+  emi: ["p12_6", "p12_7"],
+  optics: ["p12_9", "p12_10"],
+  modern: ["p12_11", "p12_12", "p12_13", "p12_14"],
+  thermo: ["p11_11", "c11_5"],
+  thermodynamics: ["p11_11", "c11_5"],
+  mechanics: ["p11_4", "p11_5", "p11_6", "p11_7"],
+  rotation: ["p11_6"],
+  calculus: ["m11_4", "m12_3", "m12_4", "m12_5"],
+  integrals: ["m12_4"],
+  vectors: ["m12_6"],
+  matrices: ["m12_1"],
+  probability: ["m12_2"],
+  conics: ["m11_6"]
+};
+
+function getAllSyllabusChapterEntries() {
+  const list = [];
+  const checked = currentUser?.syllabusChecked || {};
+  getActiveSyllabus().forEach((subj) => {
+    subj.units.forEach((unit) => {
+      unit.chapters.forEach((ch) => {
+        const meta = CHAPTER_WEIGHTAGE_META[ch.id] || {
+          marks: ch.hy ? 10 : 6,
+          tier: ch.hy ? "Core Scorer" : "Foundation",
+          prereqs: [],
+          tip: ch.hy ? "High-yield NCERT/exam weightage chapter." : "Fast revision chapter for extra buffer marks."
+        };
+        const masteredCnt = ch.subtopics.filter((_, idx) => checked[`${ch.id}__${idx}`]).length;
+        list.push({
+          id: ch.id,
+          name: ch.name,
+          subject: subj.subject,
+          shortUnit: unit.short,
+          subtopics: ch.subtopics,
+          hy: ch.hy,
+          marks: meta.marks,
+          tier: meta.tier,
+          prereqs: meta.prereqs || [],
+          tip: meta.tip,
+          masteredPct: ch.subtopics.length ? Math.round((masteredCnt / ch.subtopics.length) * 100) : 0
+        });
+      });
+    });
+  });
+  return list;
+}
+
+function buildHighMarksStudyOrder(selectedItems) {
+  const byId = new Map(selectedItems.map((it) => [it.id, it]));
+  // Sort primarily by highest marks descending, with incomplete chapters prioritized
+  const baseSorted = [...selectedItems].sort((a, b) => (b.marks - a.marks) || (a.masteredPct - b.masteredPct));
+  const ordered = [];
+  const added = new Set();
+
+  const visit = (item) => {
+    if (added.has(item.id)) return;
+    (item.prereqs || []).forEach((preId) => {
+      const preItem = byId.get(preId);
+      if (preItem && !added.has(preId)) visit(preItem);
+    });
+    if (!added.has(item.id)) {
+      added.add(item.id);
+      ordered.push(item);
+    }
+  };
+  baseSorted.forEach(visit);
+  return ordered;
+}
+
+function matchPlannerAiChapters(rawInput) {
+  const catalog = getAllSyllabusChapterEntries();
+  const cleanRaw = String(rawInput || "").trim().toLowerCase();
+
+  if (!cleanRaw || /^(full|all|high|highmarks|top|auto|exam)$/i.test(cleanRaw)) {
+    const unmasteredFirst = [...catalog].sort((a, b) => (b.marks - a.marks) || (a.masteredPct - b.masteredPct));
+    return { matched: unmasteredFirst.slice(0, 10), customTopics: [] };
+  }
+
+  const tokens = cleanRaw.split(/[,;\n/|]+|\band\b/i).map((s) => s.trim()).filter(Boolean);
+  const matchedMap = new Map();
+  const customTopics = [];
+
+  tokens.forEach((tok) => {
+    const words = tok.split(/\s+/).filter((w) => w.length >= 3);
+    let hitAny = false;
+
+    // 1. Check alias keywords
+    Object.entries(PLANNER_AI_ALIASES).forEach(([alias, ids]) => {
+      if (tok.includes(alias)) {
+        ids.forEach((id) => {
+          const found = catalog.find((c) => c.id === id);
+          if (found) {
+            matchedMap.set(found.id, found);
+            hitAny = true;
+          }
+        });
+      }
+    });
+
+    // 2. Direct fuzzy match against chapter names, subject, unit, and subtopics
+    catalog.forEach((ch) => {
+      const hay = `${ch.name} ${ch.subject} ${ch.shortUnit} ${ch.subtopics.join(" ")}`.toLowerCase();
+      if (hay.includes(tok) || (words.length && words.every((w) => hay.includes(w)))) {
+        matchedMap.set(ch.id, ch);
+        hitAny = true;
+      }
+    });
+
+    // 3. Fallback partial word match (>=4 chars) if still nothing matched
+    if (!hitAny && words.length) {
+      catalog.forEach((ch) => {
+        const hay = `${ch.name} ${ch.subtopics.join(" ")}`.toLowerCase();
+        if (words.some((w) => w.length >= 4 && hay.includes(w))) {
+          matchedMap.set(ch.id, ch);
+          hitAny = true;
+        }
+      });
+    }
+
+    if (!hitAny) {
+      customTopics.push({
+        id: "custom_" + customTopics.length,
+        name: tok.replace(/\b\w/g, (c) => c.toUpperCase()),
+        subject: activeExamTrack === "jee" ? "JEE Focus" : "NEET Focus",
+        marks: 8,
+        tier: "Custom Topic",
+        prereqs: [],
+        tip: "Custom priority topic requested by you - scheduled with PYQ drills.",
+        subtopics: [tok]
+      });
+    }
+  });
+
+  return { matched: Array.from(matchedMap.values()), customTopics };
+}
+
+window.runPlannerAiPreset = (presetKey) => {
+  const inp = byId("plannerAiInput");
+  if (!inp) return;
+  if (presetKey === "highmarks") inp.value = "";
+  else if (presetKey === "bio_math") inp.value = activeExamTrack === "jee" ? "Vectors, Matrices, Integrals, Probability" : "Molecular Basis, Inheritance, Biotech, Cell Cycle";
+  else if (presetKey === "physics") inp.value = "Current Electricity, Ray Optics, Semiconductor Electronics, Electrostatics, Thermodynamics";
+  else if (presetKey === "chemistry") inp.value = "GOC, Chemical Bonding, Coordination Compounds, Aldehydes, Electrochemistry";
+  generatePlannerAiPlan();
+};
+
+function generatePlannerAiPlan() {
+  const rawInput = byId("plannerAiInput")?.value || "";
+  const horizon = Math.max(3, Math.min(21, Number(byId("plannerAiHorizonSelect")?.value || 7)));
+  const pace = Math.max(1, Math.min(4, Number(byId("plannerAiPaceSelect")?.value || 2)));
+
+  const { matched, customTopics } = matchPlannerAiChapters(rawInput);
+  const combined = [...matched, ...customTopics];
+  if (!combined.length) return;
+
+  const sortedByMarks = buildHighMarksStudyOrder(combined);
+  const maxItems = horizon * pace;
+  const activeChapters = sortedByMarks.slice(0, maxItems);
+
+  // Build executable study tasks (Concept + High-Yield PYQs / Active Recall)
+  const taskPool = [];
+  activeChapters.forEach((ch, idx) => {
+    const coreSub = (ch.subtopics && ch.subtopics[0]) ? ` (${ch.subtopics[0]})` : "";
+    taskPool.push({
+      title: `${ch.name}${coreSub} · NCERT & Concepts`,
+      marks: ch.marks,
+      subject: ch.subject,
+      rank: idx + 1
+    });
+    if (taskPool.length < maxItems && (activeChapters.length * 2 <= maxItems || idx < Math.ceil(activeChapters.length / 2))) {
+      taskPool.push({
+        title: `${ch.name} · High-Marks PYQs & Formulas`,
+        marks: ch.marks,
+        subject: ch.subject,
+        rank: idx + 1
+      });
+    }
+  });
+
+  const startIso = plannerSelectedDateIso || todayIso;
+  const schedule = taskPool.slice(0, maxItems).map((item, i) => {
+    const dayOffset = Math.floor(i / pace) % horizon;
+    const dateIso = addDaysToIso(startIso, dayOffset);
+    const dObj = parseLocalDateIso(dateIso);
+    const dayKey = DAY_KEYS_BY_GETDAY[dObj.getDay()] || "Mon";
+    return {
+      id: `sp_ai_${Date.now()}_${i}`,
+      day: dayKey,
+      date: dateIso,
+      title: item.title,
+      marks: item.marks,
+      aiPlanned: true,
+      confirmState: "pending",
+      done: false
+    };
+  });
+
+  latestPlannerAiDraft = { ranked: activeChapters, schedule, horizon, pace, startIso };
+  const totalEstMarks = activeChapters.reduce((sum, ch) => sum + Number(ch.marks || 0), 0);
+  const firstCh = activeChapters[0];
+
+  const out = byId("plannerAiOutput");
+  if (out) out.classList.remove("hidden");
+
+  if (byId("plannerAiStrategy")) {
+    byId("plannerAiStrategy").innerHTML = `
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <span class="font-extrabold text-white">Start With #1: ${escHtml(firstCh.name)} (~+${firstCh.marks} Marks)</span>
+          <p class="text-[11px] text-zinc-300 mt-0.5">${escHtml(firstCh.tip)} Sorted highest-marks first with prerequisites ordered before dependent chapters.</p>
+        </div>
+        <span class="px-2.5 py-1 rounded-full text-[11px] font-black theme-btn-soft mono-nums">~${totalEstMarks} Total Marks</span>
+      </div>
+    `;
+  }
+
+  if (byId("plannerAiRanking")) {
+    byId("plannerAiRanking").innerHTML = activeChapters.map((ch, i) => `
+      <div class="p-2.5 rounded-xl bg-zinc-950/90 border border-white/10 flex items-start justify-between gap-2">
+        <div class="min-w-0">
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span class="px-1.5 py-0.5 rounded text-[9px] font-black ${i === 0 ? "theme-btn-primary" : "bg-white/10 text-zinc-200"}">#${i + 1}</span>
+            <span class="text-xs font-extrabold text-white">${escHtml(ch.name)}</span>
+            <span class="text-[10px] text-zinc-400">· ${escHtml(ch.subject)}</span>
+          </div>
+          <p class="text-[10px] text-zinc-400 mt-1">${escHtml(ch.tip)}</p>
+        </div>
+        <span class="px-2 py-0.5 rounded-lg bg-amber-500/15 border border-amber-400/35 text-amber-200 text-[10px] font-extrabold shrink-0 mono-nums">+${ch.marks}M · ${escHtml(ch.tier)}</span>
+      </div>
+    `).join("");
+  }
+
+  if (byId("plannerAiSchedulePreview")) {
+    byId("plannerAiSchedulePreview").innerHTML = schedule.map((s) => `
+      <div class="p-2 rounded-xl bg-zinc-950/85 border border-zinc-800 flex items-center justify-between gap-2">
+        <div class="min-w-0">
+          <span class="text-[10px] font-extrabold theme-gradient-text uppercase">${escHtml(s.day)} · ${formatShortDate(s.date)}</span>
+          <p class="text-[11px] text-zinc-200 truncate">${escHtml(s.title)}</p>
+        </div>
+        <span class="text-[10px] font-bold text-amber-200 shrink-0 mono-nums">+${s.marks}M</span>
+      </div>
+    `).join("");
+  }
+
+  if (byId("plannerAiSummaryNote")) {
+    byId("plannerAiSummaryNote").textContent = `${schedule.length} scheduled sessions from ${formatShortDate(startIso)} across ${horizon} days`;
+  }
+}
+
+listen("plannerAiRunBtn", "click", generatePlannerAiPlan);
+byId("plannerAiInput")?.addEventListener("keydown", (e) => {
+  if (e.key === "Enter") {
+    e.preventDefault();
+    generatePlannerAiPlan();
+  }
+});
+listen("plannerAiClearBtn", "click", () => {
+  latestPlannerAiDraft = null;
+  byId("plannerAiOutput")?.classList.add("hidden");
+});
+listen("plannerAiApplyBtn", "click", async () => {
+  if (!currentUser || !latestPlannerAiDraft?.schedule?.length) return;
+  if (!Array.isArray(currentUser.weeklySprint)) currentUser.weeklySprint = [];
+  const existingKey = new Set(currentUser.weeklySprint.map((t) => `${t.date || t.day}::${t.title}`));
+  let added = 0;
+  latestPlannerAiDraft.schedule.forEach((s) => {
+    const key = `${s.date || s.day}::${s.title}`;
+    if (!existingKey.has(key)) {
+      currentUser.weeklySprint.push({ ...s });
+      existingKey.add(key);
+      added++;
+    }
+  });
+  renderWeeklySprintBoard();
+  await saveUserToCloud(currentUser);
+  flashSettingsSaved();
+  if (byId("plannerAiSummaryNote")) {
+    byId("plannerAiSummaryNote").textContent = added ? `Added ${added} high-marks tasks to your Week & Calendar!` : "All tasks from this plan are already scheduled.";
+  }
+});
 
 byId("addSprintTaskForm").addEventListener("submit", async (e) => {
   e.preventDefault();
   if (!currentUser) return;
   const title = byId("sprintTaskInput").value.trim();
   if (!title) return;
-  currentUser.weeklySprint.push({ id: "sp_" + Date.now(), day: byId("sprintDaySelect").value, title, done: false });
+  const pickedDate = byId("sprintDateInput")?.value || plannerSelectedDateIso || todayIso;
+  const dObj = parseLocalDateIso(pickedDate);
+  const dayKey = DAY_KEYS_BY_GETDAY[dObj.getDay()] || byId("sprintDaySelect").value;
+  currentUser.weeklySprint.push({
+    id: "sp_" + Date.now(),
+    day: dayKey,
+    date: pickedDate,
+    title,
+    confirmState: "pending",
+    done: false
+  });
   byId("sprintTaskInput").value = "";
   renderWeeklySprintBoard();
   await saveUserToCloud(currentUser);
 });
 
-window.toggleSprintTask = async (id) => {
+window.tickSprintTask = async (id) => {
   const item = currentUser?.weeklySprint?.find((t) => t.id === id);
-  if (item) item.done = !item.done;
+  if (!item) return;
+  const cur = getSprintTaskState(item);
+  if (cur === "pending") {
+    item.confirmState = "ticked";
+    item.done = false;
+    item.tickedAt = Date.now();
+  } else if (cur === "ticked") {
+    item.confirmState = "confirmed";
+    item.done = true;
+    item.confirmedAt = Date.now();
+  } else {
+    item.confirmState = "pending";
+    item.done = false;
+    delete item.confirmedAt;
+    delete item.tickedAt;
+  }
   renderWeeklySprintBoard();
   await saveUserToCloud(currentUser);
 };
+
+window.reconfirmSprintTask = async (id) => {
+  const item = currentUser?.weeklySprint?.find((t) => t.id === id);
+  if (!item) return;
+  item.confirmState = "confirmed";
+  item.done = true;
+  item.confirmedAt = Date.now();
+  renderWeeklySprintBoard();
+  await saveUserToCloud(currentUser);
+};
+
+window.undoTickSprintTask = async (id) => {
+  const item = currentUser?.weeklySprint?.find((t) => t.id === id);
+  if (!item) return;
+  item.confirmState = "pending";
+  item.done = false;
+  delete item.tickedAt;
+  delete item.confirmedAt;
+  renderWeeklySprintBoard();
+  await saveUserToCloud(currentUser);
+};
+
+window.toggleSprintTask = window.tickSprintTask;
 
 window.deleteSprintTask = async (id) => {
   if (!currentUser) return;
@@ -5369,13 +6176,16 @@ listen("autoFillSprintBtn", "click", async () => {
   const queue = getDotQueue();
   if (!queue.length) return alert("All nodes mastered!");
   const existingTitles = new Set(currentUser.weeklySprint.map((t) => t.title));
+  const weekMon = plannerWeekMondayIso || getWeekMondayIso(todayIso);
   queue.slice(0, 7).forEach((item, idx) => {
     const title = `${item.isRevision ? "Revise" : "High-Yield"} ${item.branch}: ${item.subtopicName}`;
     if (!existingTitles.has(title)) {
       currentUser.weeklySprint.push({
         id: "sp_" + Date.now() + "_" + idx,
         day: SPRINT_DAYS[idx % 7].key,
+        date: addDaysToIso(weekMon, idx % 7),
         title,
+        confirmState: "pending",
         done: false
       });
     }
@@ -5386,10 +6196,12 @@ listen("autoFillSprintBtn", "click", async () => {
 
 listen("clearDoneSprintBtn", "click", async () => {
   if (!currentUser) return;
-  currentUser.weeklySprint = currentUser.weeklySprint.filter((t) => !t.done);
+  currentUser.weeklySprint = currentUser.weeklySprint.filter((t) => getSprintTaskState(t) !== "confirmed");
   renderWeeklySprintBoard();
   await saveUserToCloud(currentUser);
 });
+
+window.setPlannerViewMode(plannerViewMode);
 
 // --- Slide Navigation & Scroll Routing ---
 const viewport = byId("phoneSliderViewport");
