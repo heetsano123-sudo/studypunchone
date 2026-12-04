@@ -806,15 +806,29 @@
           <circle id="zdProgressRing" cx="130" cy="130" r="118" fill="none" stroke="var(--accent-main)" stroke-width="5" stroke-linecap="round" stroke-dasharray="741.4" stroke-dashoffset="741.4" style="transition:stroke-dashoffset .9s linear" />
         </svg>
         <div class="absolute inset-0 flex flex-col items-center justify-center px-5">
+          <span id="zdBreakModePill" class="hidden mb-1.5 px-2.5 py-0.5 rounded-full text-[9px] sm:text-[10px] font-black uppercase tracking-wider bg-amber-500/20 text-amber-200 border border-amber-400/40">On Break</span>
           <div id="zdTimerDisplay" class="mono-nums text-3xl sm:text-4xl md:text-5xl font-black text-white">00:00:00</div>
           <p id="zdSubjectDisplay" class="font-serif-luxury italic text-xs sm:text-sm text-zinc-300 mt-1.5 sm:mt-2 line-clamp-1 max-w-[180px] sm:max-w-[220px]">NEET 2027 Deep Study</p>
-          <p id="zdClockInStampLine" class="mono-nums text-[9px] sm:text-[10px] theme-gradient-text font-bold mt-1.5 sm:mt-2">IN: --:--:--</p>
+          <p id="zdFocusPausedLine" class="hidden mono-nums text-[9px] sm:text-[10px] font-bold text-emerald-300 mt-1">Focus Paused: 00:00:00</p>
+          <p id="zdClockInStampLine" class="mono-nums text-[9px] sm:text-[10px] theme-gradient-text font-bold mt-1 sm:mt-1.5">IN: --:--:--</p>
         </div>
       </div>
     </div>
-    <div class="relative z-[108] flex items-center justify-center gap-3 pb-2">
-      <button id="zdZenToggleBtn" type="button" class="clicky px-4 py-2.5 sm:py-3 rounded-2xl bg-black text-zinc-300 text-xs font-bold border border-white/15 inline-flex items-center gap-1.5"><svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg> <span>Hide</span></button>
-      <button id="zdClockOutBtn" type="button" class="clicky px-6 sm:px-8 py-2.5 sm:py-3 rounded-2xl bg-gradient-to-r from-rose-700 to-rose-600 text-white font-extrabold text-xs tracking-[0.16em] uppercase border border-rose-400/30 inline-flex items-center gap-1.5"><svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/></svg> End Session</button>
+    <div class="relative z-[108] flex flex-col items-center justify-center gap-2 pb-2 w-full max-w-xl">
+      <div id="zdBreakPresetBar" class="hidden flex-wrap items-center justify-center gap-1.5 p-1.5 rounded-2xl bg-black/85 border border-amber-400/25">
+        <span class="text-[9px] font-extrabold uppercase tracking-wider text-amber-200 px-1.5">Break:</span>
+        <button type="button" onclick="startSessionBreak(300, '5m Refresh')" class="clicky px-2.5 py-1 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 text-amber-100 text-[10px] font-extrabold border border-amber-400/35">5m Refresh</button>
+        <button type="button" onclick="startSessionBreak(600, '10m Walk')" class="clicky px-2.5 py-1 rounded-xl bg-white/10 hover:bg-white/20 text-zinc-100 text-[10px] font-bold border border-white/15">10m Walk</button>
+        <button type="button" onclick="startSessionBreak(900, '15m Recharge')" class="clicky px-2.5 py-1 rounded-xl bg-white/10 hover:bg-white/20 text-zinc-100 text-[10px] font-bold border border-white/15">15m Recharge</button>
+        <button type="button" onclick="startSessionBreak(0, 'Open Break')" class="clicky px-2.5 py-1 rounded-xl bg-white/10 hover:bg-white/20 text-zinc-300 text-[10px] font-bold border border-white/15">Open</button>
+      </div>
+      <div class="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
+        <button id="zdZenToggleBtn" type="button" class="clicky px-4 py-2.5 sm:py-3 rounded-2xl bg-black text-zinc-300 text-xs font-bold border border-white/15 inline-flex items-center gap-1.5"><svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg> <span>Hide</span></button>
+        <button id="zdTakeBreakToggleBtn" type="button" class="clicky px-4 sm:px-5 py-2.5 sm:py-3 rounded-2xl bg-amber-500/20 hover:bg-amber-500/30 text-amber-100 text-xs font-extrabold border border-amber-400/40 inline-flex items-center gap-1.5">☕ Take Break</button>
+        <button id="zdAddBreakMinBtn" type="button" class="hidden clicky px-3.5 py-2.5 sm:py-3 rounded-2xl bg-white/10 hover:bg-white/20 text-amber-200 text-xs font-extrabold border border-amber-400/30">+2m</button>
+        <button id="zdResumeFocusBtn" type="button" class="hidden clicky px-5 sm:px-6 py-2.5 sm:py-3 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 text-black text-xs font-black tracking-[0.12em] uppercase border border-emerald-300/40">▶ Resume Focus</button>
+        <button id="zdClockOutBtn" type="button" class="clicky px-6 sm:px-8 py-2.5 sm:py-3 rounded-2xl bg-gradient-to-r from-rose-700 to-rose-600 text-white font-extrabold text-xs tracking-[0.16em] uppercase border border-rose-400/30 inline-flex items-center gap-1.5"><svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/></svg> End Session</button>
+      </div>
     </div>
   </div>
 
@@ -1042,11 +1056,25 @@
               <span id="punchStatusTag" class="px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full text-[10px] sm:text-[11px] font-semibold bg-black/80 text-zinc-300 border border-white/10 shrink-0">Standby</span>
             </div>
             <div id="liveTimerDisplay" class="mono-nums text-4xl sm:text-6xl lg:text-7xl font-black text-white my-3 sm:my-4">00:00:00</div>
+            <p id="clockBreakSummaryLine" class="hidden text-[11px] font-bold text-amber-200 mb-3 mono-nums"></p>
             <div class="max-w-md mx-auto mb-4 sm:mb-5">
               <input id="sessionSubjectInput" type="text" placeholder="Specify NCERT topic (e.g. Aldol)" class="sp-inp text-center" />
             </div>
-            <div class="max-w-md mx-auto">
+            <div class="max-w-md mx-auto space-y-2.5">
               <button id="clockInBtn" type="button" class="clicky w-full theme-btn-primary font-extrabold py-3.5 sm:py-4 px-5 rounded-2xl text-xs uppercase tracking-[0.16em]">▶ Start Deep Focus Session</button>
+              <div id="clockStandbyBreakRow" class="flex flex-wrap items-center justify-center gap-1.5 pt-1">
+                <span class="text-[10px] font-bold uppercase tracking-wider text-zinc-400 mr-1">Rest Break:</span>
+                <button type="button" onclick="startRestBreak(300, '5m Rest Break')" class="clicky px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-[10px] font-bold text-amber-200 border border-amber-400/25">☕ 5m</button>
+                <button type="button" onclick="startRestBreak(600, '10m Rest Break')" class="clicky px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-[10px] font-bold text-zinc-200 border border-white/15">🚶 10m</button>
+                <button type="button" onclick="startRestBreak(900, '15m Rest Break')" class="clicky px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-[10px] font-bold text-zinc-200 border border-white/15">🍽️ 15m</button>
+                <button id="clockStopRestBreakBtn" type="button" onclick="stopRestBreak()" class="hidden clicky px-2.5 py-1 rounded-lg bg-rose-500/20 text-[10px] font-bold text-rose-200 border border-rose-400/35">Stop Break</button>
+              </div>
+              <div id="clockActiveBreakControls" class="hidden flex-wrap items-center justify-center gap-2 pt-1">
+                <button id="clockOpenFocusBtn" type="button" onclick="zeroDistractionOverlay.classList.remove('hidden')" class="clicky px-3 py-2 rounded-xl bg-white/10 text-white text-[11px] font-bold border border-white/15">Open Focus Clock</button>
+                <button id="clockCardBreakBtn" type="button" onclick="startSessionBreak(300, '5m Refresh')" class="clicky px-3 py-2 rounded-xl bg-amber-500/20 text-amber-100 text-[11px] font-extrabold border border-amber-400/35">☕ 5m Break</button>
+                <button id="clockCardResumeBtn" type="button" onclick="resumeSessionFromBreak()" class="hidden clicky px-3 py-2 rounded-xl bg-emerald-500 text-black text-[11px] font-black">▶ Resume Focus</button>
+                <button type="button" onclick="triggerClockOut()" class="clicky px-3 py-2 rounded-xl bg-rose-600/80 text-white text-[11px] font-bold">End Session</button>
+              </div>
             </div>
           </div>
 
@@ -2460,6 +2488,11 @@ function mergeUserProfiles(baseUser, incomingUser, preferIncomingMeta = false) {
     activePunchStart: primary.activePunchStart || (!preferIncomingMeta ? secondary.activePunchStart || null : null),
     activeSubject: primary.activeSubject || (!preferIncomingMeta ? secondary.activeSubject || "" : ""),
     activeStampText: primary.activeStampText || (!preferIncomingMeta ? secondary.activeStampText || "" : ""),
+    activeBreakStart: primary.activeBreakStart || (!preferIncomingMeta ? secondary.activeBreakStart || null : null),
+    activeBreakTargetSec: primary.activeBreakTargetSec ?? (!preferIncomingMeta ? secondary.activeBreakTargetSec || 0 : 0),
+    activeBreakAccumMs: Math.max(Number(primary.activeBreakAccumMs || 0), !preferIncomingMeta ? Number(secondary.activeBreakAccumMs || 0) : 0),
+    activeBreakCount: Math.max(Number(primary.activeBreakCount || 0), !preferIncomingMeta ? Number(secondary.activeBreakCount || 0) : 0),
+    activeBreakReason: primary.activeBreakReason || (!preferIncomingMeta ? secondary.activeBreakReason || "" : ""),
     lastSeenAt: Math.max(Number(baseUser.lastSeenAt || 0), Number(incomingUser.lastSeenAt || 0), Date.now())
   };
 }
@@ -4329,6 +4362,9 @@ window.confirmRevisionWithReason = async (reason) => {
 listen("dotRefreshBtn", "click", renderDotRecommendations);
 
 // --- Dashboard Render & Focus Timer ---
+let standbyRestBreak = null;
+let breakChimePlayed = false;
+
 function renderDashboard() {
   if (!currentUser) return;
   byId("welcomeUserText").textContent = currentUser.authProvider === "guest"
@@ -4363,8 +4399,35 @@ function renderDashboard() {
   byId("statSyllabusCount").textContent = `${checkedCount}/${TOTAL_SYLLABUS_TOPICS} 3D nodes →`;
 
   if (timerInterval) clearInterval(timerInterval);
+  ensureBreakFields(currentUser);
+
+  const ring = byId("zdProgressRing");
+  const zdBreakPill = byId("zdBreakModePill");
+  const zdPausedLine = byId("zdFocusPausedLine");
+  const zdPresetBar = byId("zdBreakPresetBar");
+  const zdTakeBtn = byId("zdTakeBreakToggleBtn");
+  const zdAddMinBtn = byId("zdAddBreakMinBtn");
+  const zdResumeBtn = byId("zdResumeFocusBtn");
+  const clockSummaryLine = byId("clockBreakSummaryLine");
+  const standbyBreakRow = byId("clockStandbyBreakRow");
+  const stopRestBtn = byId("clockStopRestBreakBtn");
+  const activeBreakControls = byId("clockActiveBreakControls");
+  const cardBreakBtn = byId("clockCardBreakBtn");
+  const cardResumeBtn = byId("clockCardResumeBtn");
+  const clockInBtnEl = byId("clockInBtn");
+
   if (currentUser.activePunchStart) {
-    byId("punchStatusTag").innerHTML = `<span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-emerald-400"></span> Live Focus</span>`;
+    standbyRestBreak = null;
+    if (clockInBtnEl) clockInBtnEl.classList.add("hidden");
+    if (standbyBreakRow) {
+      standbyBreakRow.classList.add("hidden");
+      standbyBreakRow.classList.remove("flex");
+    }
+    if (activeBreakControls) {
+      activeBreakControls.classList.remove("hidden");
+      activeBreakControls.classList.add("flex");
+    }
+
     zeroDistractionOverlay.classList.remove("hidden");
     syncWallpaperCanvasLayer(true);
     resumeMixerIfNeeded();
@@ -4373,22 +4436,140 @@ function renderDashboard() {
     byId("zdSubjectDisplay").textContent = currentUser.activeSubject || defaultTitle;
     byId("zdClockInStampLine").textContent = `IN: ${formatClockInStamp(currentUser.activePunchStart, currentStampFormat)}`;
 
-    const ring = byId("zdProgressRing");
+    const onBreak = Boolean(currentUser.activeBreakStart);
+    if (zdBreakPill) zdBreakPill.classList.toggle("hidden", !onBreak);
+    if (zdTakeBtn) zdTakeBtn.classList.toggle("hidden", onBreak);
+    if (zdResumeBtn) zdResumeBtn.classList.toggle("hidden", !onBreak);
+    if (zdAddMinBtn) zdAddMinBtn.classList.toggle("hidden", !onBreak || !currentUser.activeBreakTargetSec);
+    if (onBreak && zdPresetBar) {
+      zdPresetBar.classList.add("hidden");
+      zdPresetBar.classList.remove("flex");
+    }
+    if (cardBreakBtn) cardBreakBtn.classList.toggle("hidden", onBreak);
+    if (cardResumeBtn) cardResumeBtn.classList.toggle("hidden", !onBreak);
+
     const updateLiveTick = () => {
-      const elapsedSec = Math.max(0, Math.floor((Date.now() - currentUser.activePunchStart) / 1000));
-      const formatted = formatHMS(elapsedSec);
-      byId("liveTimerDisplay").textContent = formatted;
-      byId("zdTimerDisplay").textContent = formatted;
-      if (ring) ring.style.strokeDashoffset = String(741.4 * (1 - ((elapsedSec % 60) / 60)));
+      const now = Date.now();
+      const focusSec = getLiveFocusElapsedSec(currentUser, now);
+      if (currentUser.activeBreakStart) {
+        const breakElapsedSec = Math.max(0, Math.floor((now - currentUser.activeBreakStart) / 1000));
+        const targetSec = Number(currentUser.activeBreakTargetSec || 0);
+        const label = currentUser.activeBreakReason || "Break";
+        let displayStr = "";
+        let isOvertime = false;
+        let ringRatio = (breakElapsedSec % 60) / 60;
+
+        if (targetSec > 0) {
+          const rem = targetSec - breakElapsedSec;
+          if (rem >= 0) {
+            displayStr = formatHMS(rem);
+            ringRatio = rem / Math.max(1, targetSec);
+          } else {
+            isOvertime = true;
+            displayStr = `+${formatHMS(Math.abs(rem))}`;
+            ringRatio = 1;
+            if (!breakChimePlayed) {
+              breakChimePlayed = true;
+              playBreakFinishChime();
+            }
+          }
+        } else {
+          displayStr = formatHMS(breakElapsedSec);
+        }
+
+        byId("liveTimerDisplay").textContent = displayStr;
+        byId("zdTimerDisplay").textContent = displayStr;
+        if (ring) {
+          ring.setAttribute("stroke", isOvertime ? "#fbbf24" : "#38bdf8");
+          ring.style.strokeDashoffset = String(741.4 * (1 - Math.max(0, Math.min(1, ringRatio))));
+        }
+        if (zdBreakPill) {
+          zdBreakPill.textContent = isOvertime ? `BREAK OVER · READY TO STUDY` : `ON BREAK · ${label.toUpperCase()}`;
+        }
+        if (zdPausedLine) {
+          zdPausedLine.classList.remove("hidden");
+          zdPausedLine.textContent = `Focus Paused: ${formatHMS(focusSec)} · Break #${currentUser.activeBreakCount || 1}`;
+        }
+        if (clockSummaryLine) {
+          clockSummaryLine.classList.remove("hidden");
+          clockSummaryLine.textContent = `${label} · Focus paused at ${formatHMS(focusSec)}`;
+        }
+        byId("punchStatusTag").innerHTML = `<span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-amber-400"></span> On Break</span>`;
+      } else {
+        const formatted = formatHMS(focusSec);
+        byId("liveTimerDisplay").textContent = formatted;
+        byId("zdTimerDisplay").textContent = formatted;
+        if (ring) {
+          ring.setAttribute("stroke", "var(--accent-main)");
+          ring.style.strokeDashoffset = String(741.4 * (1 - ((focusSec % 60) / 60)));
+        }
+        const totalBreakMin = Math.round(Number(currentUser.activeBreakAccumMs || 0) / 60000);
+        if (zdPausedLine) {
+          const showBreaks = (currentUser.activeBreakCount || 0) > 0;
+          zdPausedLine.classList.toggle("hidden", !showBreaks);
+          if (showBreaks) zdPausedLine.textContent = `Breaks taken: ${currentUser.activeBreakCount} (${totalBreakMin}m paused)`;
+        }
+        if (clockSummaryLine) {
+          const showBreaks = (currentUser.activeBreakCount || 0) > 0;
+          clockSummaryLine.classList.toggle("hidden", !showBreaks);
+          if (showBreaks) clockSummaryLine.textContent = `Net Focus running · ${currentUser.activeBreakCount} break (${totalBreakMin}m paused)`;
+        }
+        byId("punchStatusTag").innerHTML = `<span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-emerald-400"></span> Live Focus</span>`;
+      }
     };
     updateLiveTick();
     timerInterval = setInterval(updateLiveTick, 1000);
   } else {
-    byId("punchStatusTag").textContent = "Standby";
     zeroDistractionOverlay.classList.add("hidden");
     syncWallpaperCanvasLayer(false);
     stopFocusSoundtrack();
-    byId("liveTimerDisplay").textContent = "00:00:00";
+    if (clockInBtnEl) clockInBtnEl.classList.remove("hidden");
+    if (activeBreakControls) {
+      activeBreakControls.classList.add("hidden");
+      activeBreakControls.classList.remove("flex");
+    }
+    if (standbyBreakRow) {
+      standbyBreakRow.classList.remove("hidden");
+      standbyBreakRow.classList.add("flex");
+    }
+    zdBreakPill?.classList.add("hidden");
+    zdPausedLine?.classList.add("hidden");
+    if (ring) ring.setAttribute("stroke", "var(--accent-main)");
+
+    if (standbyRestBreak) {
+      if (stopRestBtn) stopRestBtn.classList.remove("hidden");
+      const updateStandbyBreakTick = () => {
+        if (!standbyRestBreak) return;
+        const elapsed = Math.max(0, Math.floor((Date.now() - standbyRestBreak.startedAt) / 1000));
+        const rem = standbyRestBreak.durationSec - elapsed;
+        if (rem >= 0) {
+          byId("liveTimerDisplay").textContent = formatHMS(rem);
+          byId("punchStatusTag").innerHTML = `<span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-sky-400"></span> Rest Break</span>`;
+          if (clockSummaryLine) {
+            clockSummaryLine.classList.remove("hidden");
+            clockSummaryLine.textContent = `${standbyRestBreak.label} running · Click Start Deep Focus when ready`;
+          }
+        } else {
+          byId("liveTimerDisplay").textContent = `+${formatHMS(Math.abs(rem))}`;
+          byId("punchStatusTag").innerHTML = `<span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-amber-400"></span> Break Done</span>`;
+          if (clockSummaryLine) {
+            clockSummaryLine.classList.remove("hidden");
+            clockSummaryLine.textContent = `${standbyRestBreak.label} complete · Ready to Clock In!`;
+          }
+          if (!breakChimePlayed) {
+            breakChimePlayed = true;
+            playBreakFinishChime();
+          }
+        }
+      };
+      updateStandbyBreakTick();
+      timerInterval = setInterval(updateStandbyBreakTick, 1000);
+    } else {
+      if (stopRestBtn) stopRestBtn.classList.add("hidden");
+      clockSummaryLine?.classList.add("hidden");
+      byId("punchStatusTag").textContent = "Standby";
+      byId("liveTimerDisplay").textContent = "00:00:00";
+    }
   }
 
   renderDotRecommendations();
@@ -4397,12 +4578,116 @@ function renderDashboard() {
   renderMultiChartWebAnalytics();
 }
 
+function ensureBreakFields(user) {
+  if (!user) return;
+  if (user.activeBreakStart === undefined) user.activeBreakStart = null;
+  if (user.activeBreakTargetSec === undefined) user.activeBreakTargetSec = 0;
+  if (user.activeBreakAccumMs === undefined) user.activeBreakAccumMs = 0;
+  if (user.activeBreakCount === undefined) user.activeBreakCount = 0;
+  if (user.activeBreakReason === undefined) user.activeBreakReason = "";
+}
+
+function getLiveFocusElapsedSec(user, nowMs = Date.now()) {
+  if (!user?.activePunchStart) return 0;
+  const effectiveEnd = user.activeBreakStart ? user.activeBreakStart : nowMs;
+  const netMs = Math.max(0, effectiveEnd - user.activePunchStart - Number(user.activeBreakAccumMs || 0));
+  return Math.floor(netMs / 1000);
+}
+
+function playBreakFinishChime() {
+  try {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) return;
+    const ctx = new AudioCtx();
+    [523.25, 659.25, 783.99].forEach((freq, idx) => {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = "sine";
+      osc.frequency.value = freq;
+      const t0 = ctx.currentTime + idx * 0.14;
+      gain.gain.setValueAtTime(0.0001, t0);
+      gain.gain.exponentialRampToValueAtTime(0.08, t0 + 0.03);
+      gain.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.38);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(t0);
+      osc.stop(t0 + 0.4);
+    });
+  } catch {}
+}
+
+window.startSessionBreak = async (durationSec = 300, reasonLabel = "5m Refresh") => {
+  if (!currentUser?.activePunchStart || currentUser.activeBreakStart) return;
+  ensureBreakFields(currentUser);
+  breakChimePlayed = false;
+  currentUser.activeBreakStart = Date.now();
+  currentUser.activeBreakTargetSec = Math.max(0, Number(durationSec || 0));
+  currentUser.activeBreakCount = Number(currentUser.activeBreakCount || 0) + 1;
+  currentUser.activeBreakReason = reasonLabel || "Break";
+  renderDashboard();
+  await saveUserToCloud(currentUser);
+};
+
+window.resumeSessionFromBreak = async () => {
+  if (!currentUser?.activePunchStart || !currentUser.activeBreakStart) return;
+  ensureBreakFields(currentUser);
+  const pausedMs = Math.max(0, Date.now() - currentUser.activeBreakStart);
+  currentUser.activeBreakAccumMs = Number(currentUser.activeBreakAccumMs || 0) + pausedMs;
+  currentUser.activeBreakStart = null;
+  currentUser.activeBreakTargetSec = 0;
+  currentUser.activeBreakReason = "";
+  breakChimePlayed = false;
+  renderDashboard();
+  await saveUserToCloud(currentUser);
+};
+
+window.extendActiveBreak = async (extraSec = 120) => {
+  if (!currentUser?.activePunchStart || !currentUser.activeBreakStart) return;
+  currentUser.activeBreakTargetSec = Number(currentUser.activeBreakTargetSec || 0) + Number(extraSec || 120);
+  breakChimePlayed = false;
+  renderDashboard();
+  await saveUserToCloud(currentUser);
+};
+
+window.startRestBreak = (durationSec = 300, label = "5m Rest Break") => {
+  if (currentUser?.activePunchStart) {
+    startSessionBreak(durationSec, label);
+    return;
+  }
+  breakChimePlayed = false;
+  standbyRestBreak = { startedAt: Date.now(), durationSec: Math.max(60, Number(durationSec || 300)), label };
+  renderDashboard();
+};
+
+window.stopRestBreak = () => {
+  standbyRestBreak = null;
+  breakChimePlayed = false;
+  renderDashboard();
+};
+
+listen("zdTakeBreakToggleBtn", "click", () => {
+  const bar = byId("zdBreakPresetBar");
+  if (!bar) return;
+  const open = bar.classList.contains("hidden");
+  bar.classList.toggle("hidden", !open);
+  bar.classList.toggle("flex", open);
+});
+listen("zdResumeFocusBtn", "click", resumeSessionFromBreak);
+listen("zdAddBreakMinBtn", "click", () => extendActiveBreak(120));
+
 async function triggerClockIn(customSubject) {
   if (!currentUser || currentUser.activePunchStart) return;
+  standbyRestBreak = null;
+  breakChimePlayed = false;
   const defaultTitle = (EXAM_CONFIG[activeExamTrack] || EXAM_CONFIG.neet).zdDefault;
   currentUser.activePunchStart = Date.now();
   currentUser.activeSubject = customSubject || byId("sessionSubjectInput").value.trim() || defaultTitle;
   currentUser.activeStampText = formatClockInStamp(currentUser.activePunchStart, currentStampFormat);
+  currentUser.activeBreakStart = null;
+  currentUser.activeBreakTargetSec = 0;
+  currentUser.activeBreakAccumMs = 0;
+  currentUser.activeBreakCount = 0;
+  currentUser.activeBreakReason = "";
   try { document.documentElement.requestFullscreen?.().catch(() => {}); } catch {}
   renderDashboard();
   await saveUserToCloud(currentUser);
@@ -4410,22 +4695,36 @@ async function triggerClockIn(customSubject) {
 
 async function triggerClockOut() {
   if (!currentUser?.activePunchStart) return;
+  ensureBreakFields(currentUser);
   const defaultTitle = (EXAM_CONFIG[activeExamTrack] || EXAM_CONFIG.neet).zdDefault;
   const startedAt = currentUser.activePunchStart;
   const endedAt = Date.now();
+  const ongoingBreakMs = currentUser.activeBreakStart ? Math.max(0, endedAt - currentUser.activeBreakStart) : 0;
+  const totalBreakMs = Number(currentUser.activeBreakAccumMs || 0) + ongoingBreakMs;
+  const netFocusSec = Math.max(1, Math.floor(Math.max(1000, endedAt - startedAt - totalBreakMs) / 1000));
+  const totalBreakSec = Math.round(totalBreakMs / 1000);
 
   currentUser.sessions.unshift({
     date: toLocalYMD(new Date()),
     subject: currentUser.activeSubject || defaultTitle,
     startTime: currentUser.activeStampText || formatClockInStamp(startedAt, currentStampFormat),
     endTime: formatClockInStamp(endedAt, currentStampFormat),
-    durationSeconds: Math.max(1, Math.floor((endedAt - startedAt) / 1000)),
+    durationSeconds: netFocusSec,
+    breakSeconds: totalBreakSec,
+    breakCount: Number(currentUser.activeBreakCount || 0),
     entryType: "live",
     timestamp: endedAt
   });
   currentUser.activePunchStart = null;
   currentUser.activeSubject = "";
   currentUser.activeStampText = "";
+  currentUser.activeBreakStart = null;
+  currentUser.activeBreakTargetSec = 0;
+  currentUser.activeBreakAccumMs = 0;
+  currentUser.activeBreakCount = 0;
+  currentUser.activeBreakReason = "";
+  standbyRestBreak = null;
+  breakChimePlayed = false;
   byId("sessionSubjectInput").value = "";
 
   try { if (document.fullscreenElement) document.exitFullscreen?.().catch(() => {}); } catch {}
@@ -4478,18 +4777,25 @@ function renderTimesheetTable() {
     tbody.innerHTML = `<tr><td colspan="5" class="py-6 text-center text-zinc-500">No sessions yet.</td></tr>`;
     return;
   }
-  tbody.innerHTML = currentUser.sessions.slice(0, 25).map((s, idx) => `
+  tbody.innerHTML = currentUser.sessions.slice(0, 25).map((s, idx) => {
+    const brkSec = Number(s.breakSeconds || 0);
+    const brkBadge = brkSec >= 10
+      ? `<span class="ml-1.5 px-2 py-0.5 rounded text-[10px] bg-sky-500/15 text-sky-200 border border-sky-400/25">${Math.max(1, Math.round(brkSec / 60))}m brk</span>`
+      : "";
+    return `
     <tr class="hover:bg-white/5">
       <td class="py-2.5 sm:py-3 px-2.5 sm:px-4 font-semibold text-zinc-300 whitespace-nowrap">${escHtml(s.date)}</td>
       <td class="py-2.5 sm:py-3 px-2.5 sm:px-4 text-white">
         ${escHtml(s.subject)}
         ${s.reasonTag ? `<span class="ml-1.5 px-2 py-0.5 rounded text-[10px] bg-white/10 text-amber-200">${escHtml(s.reasonTag)}</span>` : ""}
+        ${brkBadge}
       </td>
       <td class="py-2.5 sm:py-3 px-2.5 sm:px-4 text-zinc-400 mono-nums text-[10px] hidden sm:table-cell">${s.entryType === "manual" ? "Manual Log" : escHtml(s.startTime)}</td>
       <td class="py-2.5 sm:py-3 px-2.5 sm:px-4 text-right mono-nums font-bold theme-gradient-text whitespace-nowrap">${Math.round((s.durationSeconds || 0) / 60)}m</td>
       <td class="py-2.5 sm:py-3 px-2.5 sm:px-4 text-right"><button onclick="deleteStudySession(${idx})" class="text-rose-400 px-2">✕</button></td>
     </tr>
-  `).join("");
+  `;
+  }).join("");
 }
 
 function exportCsv() {
