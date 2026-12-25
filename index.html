@@ -996,15 +996,15 @@
             <button type="button" onclick="slideToScreen(3)" id="dotIndicator3" class="h-1.5 w-2 rounded-full bg-zinc-700 transition-all duration-300"></button>
             <button type="button" onclick="slideToScreen(4)" id="dotIndicator4" class="h-1.5 w-2 rounded-full bg-zinc-700 transition-all duration-300"></button>
           </div>
-          <span id="activeScreenLabel" class="text-[9px] font-semibold text-zinc-400 mt-1 tracking-[0.15em] uppercase">Swipe ⇄ • 1/5 Overview &amp; Analytics</span>
+          <span id="activeScreenLabel" class="text-[9px] font-semibold text-zinc-400 mt-1 tracking-[0.15em] uppercase">1/5 Overview</span>
         </div>
 
         <div class="flex items-center gap-1 sm:gap-1.5 shrink-0">
           <a href="reels.html" class="clicky px-2.5 py-1.5 sm:py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-orange-500/20 to-pink-500/20 text-orange-200 border border-orange-400/30 inline-flex items-center gap-1.5" title="Open Biology Question Reels"><svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><polygon points="10 8 16 12 10 16 10 8"/></svg><span class="hidden md:inline">Reels</span></a>
           <button type="button" onclick="maybeLaunchTour(true)" class="clicky px-2.5 py-1.5 sm:py-2 rounded-xl text-xs font-bold bg-zinc-900 text-sky-200 border border-white/15 inline-flex items-center gap-1.5" title="Interactive Feature Presentation"><svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg><span class="hidden lg:inline">Tour</span></button>
           <button type="button" onclick="openAppInstallModal()" class="clicky px-2.5 py-1.5 sm:py-2 rounded-xl text-xs font-bold bg-zinc-900 text-amber-200 border border-white/15 inline-flex items-center gap-1.5" title="Install StudyPunch App"><svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg><span class="hidden lg:inline">App</span></button>
-          <button type="button" onclick="window.slideToScreen && window.slideToScreen(0); setTimeout(()=>document.getElementById('spMotionStudio')?.scrollIntoView({behavior:'smooth'}),120);" class="clicky px-2.5 py-1.5 sm:py-2 rounded-xl text-xs font-bold bg-zinc-900 text-amber-200 border border-amber-400/25 inline-flex items-center gap-1.5" title="Jump to Interactive Motion Lab"><span aria-hidden="true">✦</span><span class="hidden xl:inline">Motion</span></button>
-          <button type="button" onclick="window.spCycleThemeWipe && window.spCycleThemeWipe(this)" class="clicky px-2.5 py-1.5 sm:py-2 rounded-xl text-xs font-bold bg-zinc-900 text-zinc-100 border border-white/15 inline-flex items-center gap-1.5" title="Cycle Theme with Circular Wipe"><span aria-hidden="true">◐</span><span class="hidden xl:inline">Wipe</span></button>
+          <button type="button" onclick="window.slideToScreen && window.slideToScreen(0); setTimeout(()=>document.getElementById('spFocusHub')?.scrollIntoView({behavior:'smooth'}),120);" class="clicky px-2.5 py-1.5 sm:py-2 rounded-xl text-xs font-bold bg-zinc-900 text-amber-200 border border-amber-400/25 inline-flex items-center gap-1.5" title="Jump to Focus Hub"><span aria-hidden="true">◎</span><span class="hidden xl:inline">Hub</span></button>
+          <button type="button" onclick="window.spCycleThemeWipe && window.spCycleThemeWipe(this)" class="clicky px-2.5 py-1.5 sm:py-2 rounded-xl text-xs font-bold bg-zinc-900 text-cyan-200 border border-cyan-400/25 inline-flex items-center gap-1.5" title="Switch Theme Atmosphere"><span aria-hidden="true">◐</span><span class="hidden xl:inline">Atmosphere</span></button>
           <button type="button" id="openThemesBtn" class="clicky px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-xl text-xs font-bold bg-zinc-900 text-zinc-100 border border-white/15 inline-flex items-center gap-1.5" title="Open Themes Gallery"><svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg><span class="hidden sm:inline">Themes</span></button>
           <button type="button" id="openSettingsBtn" class="clicky px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-xl text-xs font-bold bg-zinc-900 text-white border border-white/15 inline-flex items-center gap-1.5"><svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span class="hidden sm:inline">Settings</span></button>
           <button id="openAuthBtn" type="button" class="clicky px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-xl text-xs font-extrabold theme-btn-primary">Sign In</button>
@@ -7196,11 +7196,11 @@ window.setPlannerViewMode(plannerViewMode);
 // --- Slide Navigation & Scroll Routing ---
 const viewport = byId("phoneSliderViewport");
 const SLIDE_TITLES = [
-  "Swipe ⇄ · 1/5 Overview & Analytics",
-  "Swipe ⇄ · 2/5 Syllabus & Retention",
-  "Swipe ⇄ · 3/5 3D Subject Mastery",
-  "Swipe ⇄ · 4/5 Weekly Study Planner",
-  "Swipe ⇄ · 5/5 Timed Question Practice"
+  "1/5 Overview",
+  "2/5 Syllabus",
+  "3/5 Mastery 3D",
+  "4/5 Planner",
+  "5/5 Practice"
 ];
 const navButtons = [
   byId("navDashboardBtn"),
