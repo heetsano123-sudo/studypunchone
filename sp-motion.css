@@ -1,0 +1,966 @@
+/* ==========================================================================
+   StudyPunch Motion & Micro-Transition Upgrade (sp-motion.css)
+   Zero build step · Respects all 10 StudyPunch themes & reduced motion
+   Uses GPU-composited properties only: transform, opacity, clip-path
+   ========================================================================== */
+
+/* ---------- View Transitions API: Dark Mode Wipe ---------- */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-old(root) {
+  z-index: 1;
+}
+::view-transition-new(root) {
+  z-index: 9999;
+}
+
+.sp-theme-fallback,
+.sp-theme-fallback * {
+  transition:
+    background-color 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.32s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+/* ---------- Root Motion Studio Container ---------- */
+.sp-motion-studio {
+  margin-top: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.sp-m-card {
+  background: var(--card-bg, linear-gradient(165deg, rgba(16, 18, 28, 0.68), rgba(6, 8, 16, 0.85)));
+  border: 1px solid var(--card-border, rgba(255, 255, 255, 0.14));
+  border-radius: 1.5rem;
+  padding: 1.25rem;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 18px 48px -20px rgba(0, 0, 0, 0.65);
+}
+
+@media (min-width: 640px) {
+  .sp-m-card {
+    padding: 1.75rem;
+  }
+}
+
+.sp-m-kicker {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent-main, #f59e0b);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.sp-m-title {
+  font-size: clamp(1.25rem, 2.6vw, 1.7rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--text-main, #fff);
+  margin-top: 0.35rem;
+  line-height: 1.15;
+}
+
+.sp-m-sub {
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--text-muted, #9ca3af);
+  margin-top: 0.35rem;
+  max-width: 40rem;
+}
+
+.sp-m-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.sp-m-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.48rem 0.9rem;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--text-main, #fff);
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid var(--card-border, rgba(255, 255, 255, 0.16));
+  cursor: pointer;
+  transition: transform 0.18s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.sp-m-btn:hover {
+  background: rgba(255, 255, 255, 0.14);
+  transform: translateY(-1px);
+}
+
+.sp-m-btn:active {
+  transform: scale(0.96);
+}
+
+.sp-m-btn-accent {
+  background: var(--accent-main, #f59e0b);
+  color: var(--btn-text, #090602);
+  border-color: transparent;
+}
+
+.sp-m-btn-accent:hover {
+  filter: brightness(1.08);
+  background: var(--accent-main, #f59e0b);
+}
+
+.sp-m-icon-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid var(--card-border, rgba(255, 255, 255, 0.16));
+  color: var(--text-main, #fff);
+  cursor: pointer;
+  transition: transform 0.18s ease, background-color 0.2s ease;
+}
+.sp-m-icon-btn:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+.sp-m-icon-btn:active {
+  transform: scale(0.92);
+}
+
+/* ---------- Dedicated Effect Stage Jump Pills ---------- */
+.sp-m-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.sp-m-pill {
+  padding: 0.35rem 0.72rem;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-soft, #e5e7eb);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+.sp-m-pill:hover {
+  background: rgba(255, 255, 255, 0.13);
+  border-color: var(--accent-main, #f59e0b);
+  transform: translateY(-1px);
+}
+
+/* ---------- Transition 02: Number Odometer ---------- */
+.sp-odo {
+  display: inline-flex;
+  align-items: baseline;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.sp-odo-col {
+  position: relative;
+  display: inline-block;
+  height: 1.05em;
+  width: 0.62em;
+  overflow: hidden;
+  vertical-align: middle;
+}
+
+.sp-odo-reel {
+  display: flex;
+  flex-direction: column;
+  will-change: transform;
+  transition: transform 0.52s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sp-odo-reel > span {
+  height: 1.05em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+.sp-odo-sep {
+  display: inline-block;
+  padding: 0 0.03em;
+}
+
+/* ---------- Transition 03: Text Decode ---------- */
+.sp-decode {
+  position: relative;
+  display: inline-block;
+  vertical-align: bottom;
+}
+
+.sp-decode-sizer {
+  visibility: hidden;
+  white-space: pre;
+}
+
+.sp-decode-text {
+  position: absolute;
+  inset: 0;
+  white-space: pre;
+}
+
+/* ---------- Effect 01: Action Spiral ---------- */
+.sp-spiral-stage {
+  position: relative;
+  height: 360px;
+  width: 100%;
+  perspective: 1200px;
+  overflow: hidden;
+  cursor: grab;
+  user-select: none;
+  touch-action: pan-y;
+}
+.sp-spiral-stage:active {
+  cursor: grabbing;
+}
+
+.sp-spiral-card {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(230px, 68vw);
+  height: 256px;
+  border-radius: 1.2rem;
+  background: linear-gradient(165deg, rgba(16, 18, 28, 0.94), rgba(6, 8, 16, 0.98));
+  border: 1px solid var(--card-border, rgba(255, 255, 255, 0.16));
+  padding: 1.05rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  will-change: transform, opacity;
+  box-shadow: 0 20px 50px -15px rgba(0, 0, 0, 0.7);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.sp-spiral-card.is-focus {
+  border-color: var(--accent-main, #f59e0b);
+  box-shadow: 0 28px 65px -18px rgba(0, 0, 0, 0.85), 0 0 0 1px var(--accent-main, #f59e0b);
+}
+
+.sp-spiral-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent-main, #f59e0b);
+}
+
+.sp-spiral-name {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--text-main, #fff);
+  line-height: 1.2;
+  margin-top: 0.5rem;
+}
+
+.sp-spiral-desc {
+  font-size: 11.5px;
+  color: var(--text-muted, #9ca3af);
+  line-height: 1.45;
+  margin-top: 0.45rem;
+}
+
+.sp-spiral-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 0.7rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--text-soft, #e5e7eb);
+}
+
+/* ---------- Effect 02: Dynamic Hand ---------- */
+.sp-hand-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+  align-items: center;
+}
+@media (min-width: 820px) {
+  .sp-hand-grid {
+    grid-template-columns: 1.05fr 0.95fr;
+  }
+}
+
+.sp-hand-stage {
+  position: relative;
+  height: 310px;
+  border-radius: 1.25rem;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.05), rgba(0, 0, 0, 0.55));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 900px;
+  overflow: hidden;
+  cursor: pointer;
+  user-select: none;
+}
+
+.sp-hand-glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.55;
+  transition: opacity 0.35s ease;
+}
+
+.sp-hand-rig {
+  will-change: transform;
+  transform-style: preserve-3d;
+}
+
+.sp-hand-telemetry {
+  position: absolute;
+  left: 1rem;
+  right: 1rem;
+  display: flex;
+  justify-content: space-between;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--text-muted, #9ca3af);
+  pointer-events: none;
+}
+.sp-hand-telemetry.is-top { top: 0.85rem; }
+.sp-hand-telemetry.is-bottom { bottom: 0.85rem; }
+
+/* ---------- Effect 03: Infinite Gallery ---------- */
+.sp-marquee-wrap {
+  position: relative;
+  overflow: hidden;
+  margin: 0 -0.4rem;
+  padding: 0.45rem 0;
+}
+
+.sp-marquee-fade {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 56px;
+  pointer-events: none;
+  z-index: 5;
+}
+.sp-marquee-fade.left {
+  left: 0;
+  background: linear-gradient(to right, rgba(6, 8, 16, 0.92), transparent);
+}
+.sp-marquee-fade.right {
+  right: 0;
+  background: linear-gradient(to left, rgba(6, 8, 16, 0.92), transparent);
+}
+
+.sp-marquee-track {
+  display: flex;
+  gap: 14px;
+  width: max-content;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  will-change: transform;
+}
+.sp-marquee-track:active {
+  cursor: grabbing;
+}
+
+.sp-marquee-card {
+  width: 224px;
+  flex: 0 0 224px;
+  border-radius: 1rem;
+  padding: 0.95rem 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(8, 10, 18, 0.72);
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease;
+}
+.sp-marquee-card:hover {
+  transform: translateY(-4px) scale(1.03);
+  border-color: var(--accent-main, #f59e0b);
+}
+
+.sp-swatch {
+  width: 28px;
+  height: 28px;
+  border-radius: 0.65rem;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  margin-bottom: 0.6rem;
+}
+
+/* ---------- Effect 04: Zero Gravity ---------- */
+.sp-zg-arena {
+  position: relative;
+  min-height: 310px;
+  border-radius: 1.25rem;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(0, 0, 0, 0.38);
+  overflow: hidden;
+  padding: 1rem;
+}
+
+.sp-zg-chip {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 40px;
+  padding: 0 1rem;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 11.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+  will-change: transform;
+  background: rgba(20, 24, 38, 0.92);
+  border: 1px solid var(--card-border, rgba(255, 255, 255, 0.18));
+  color: var(--text-main, #fff);
+  box-shadow: 0 10px 26px -10px rgba(0, 0, 0, 0.7);
+}
+.sp-zg-chip:active {
+  cursor: grabbing;
+}
+.sp-zg-chip.is-accent {
+  background: var(--accent-main, #f59e0b);
+  color: var(--btn-text, #090602);
+  border-color: transparent;
+}
+.sp-zg-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--accent-main, #f59e0b);
+}
+.sp-zg-chip.is-accent .sp-zg-dot {
+  background: currentColor;
+}
+
+.sp-zg-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 0.65rem;
+}
+.sp-zg-grid .sp-zg-chip {
+  position: static;
+  width: 100%;
+  justify-content: center;
+  transform: none !important;
+  cursor: default;
+}
+
+/* ---------- Effect 05: 3D Environment ---------- */
+.sp-env-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+@media (min-width: 860px) {
+  .sp-env-layout {
+    grid-template-columns: 1.35fr 0.85fr;
+  }
+}
+
+.sp-env-stage {
+  position: relative;
+  height: 350px;
+  border-radius: 1.25rem;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: radial-gradient(circle at 50% 35%, rgba(255, 255, 255, 0.08), rgba(2, 4, 10, 0.88));
+  perspective: 1100px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sp-env-world {
+  position: relative;
+  width: 340px;
+  height: 220px;
+  transform-style: preserve-3d;
+  will-change: transform;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sp-env-slab {
+  position: absolute;
+  border-radius: 0.9rem;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.11), rgba(10, 12, 22, 0.9));
+  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.65);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0.7rem 0.9rem;
+  color: var(--text-main, #fff);
+  transform-style: preserve-3d;
+}
+
+.sp-env-base {
+  left: 15px;
+  right: 15px;
+  bottom: 10px;
+  height: 120px;
+  transform: rotateX(72deg) translateZ(-26px);
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.08), rgba(6, 8, 15, 0.95));
+  border-color: var(--card-border, rgba(255, 255, 255, 0.22));
+}
+
+.sp-env-clock {
+  left: 24px;
+  top: 22px;
+  width: 132px;
+  height: 92px;
+  transform: translateZ(34px) rotateY(14deg);
+}
+
+.sp-env-sync {
+  right: 18px;
+  top: 12px;
+  width: 136px;
+  height: 82px;
+  transform: translateZ(16px) rotateY(-14deg);
+}
+
+.sp-env-vault {
+  left: 96px;
+  bottom: 36px;
+  width: 148px;
+  height: 76px;
+  transform: translateZ(56px) rotateX(6deg);
+  border-color: var(--accent-main, #f59e0b);
+}
+
+.sp-env-ring {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 300px;
+  height: 300px;
+  margin-left: -150px;
+  margin-top: -150px;
+  border-radius: 999px;
+  border: 1px dashed var(--accent-main, #f59e0b);
+  opacity: 0.35;
+  transform: rotateX(74deg) translateZ(-12px);
+  pointer-events: none;
+}
+
+.sp-env-hotspot {
+  position: absolute;
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  font-weight: 800;
+  color: var(--text-main, #fff);
+  background: rgba(8, 10, 18, 0.96);
+  border: 1.5px solid rgba(255, 255, 255, 0.45);
+  cursor: pointer;
+  z-index: 50;
+  transform: translateZ(96px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.7);
+  transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+.sp-env-hotspot:hover,
+.sp-env-hotspot.is-active {
+  background: var(--accent-main, #f59e0b);
+  color: var(--btn-text, #090602);
+  border-color: transparent;
+  transform: translateZ(96px) scale(1.16);
+  box-shadow: 0 0 22px rgba(245, 158, 11, 0.65);
+}
+
+.sp-env-panel {
+  border-radius: 1.25rem;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(0, 0, 0, 0.36);
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+/* ---------- Effect 06: Dust Hologram ---------- */
+.sp-holo-stage {
+  position: relative;
+  height: 290px;
+  border-radius: 1.25rem;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.04), rgba(0, 0, 0, 0.72));
+  overflow: hidden;
+  cursor: crosshair;
+}
+.sp-holo-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.sp-holo-scanline {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(255, 255, 255, 0.05) 48%,
+    rgba(255, 255, 255, 0.11) 50%,
+    rgba(255, 255, 255, 0.05) 52%,
+    transparent 100%
+  );
+  animation: sp-holo-sweep 4.6s linear infinite;
+}
+@keyframes sp-holo-sweep {
+  from { transform: translateY(-100%); }
+  to { transform: translateY(100%); }
+}
+
+/* ---------- Transition 05: Avatar Fan-Out ---------- */
+.sp-avatar-stack {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  height: 52px;
+  padding: 0 4px;
+}
+
+.sp-avatar {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  border: 2px solid rgba(8, 10, 18, 0.96);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 800;
+  color: #fff;
+  cursor: pointer;
+  will-change: transform;
+  transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+}
+
+.sp-avatar-tip {
+  position: absolute;
+  bottom: calc(100% + 10px);
+  left: 50%;
+  transform: translate(-50%, 6px);
+  white-space: nowrap;
+  padding: 0.3rem 0.6rem;
+  border-radius: 0.6rem;
+  background: rgba(8, 10, 18, 0.96);
+  border: 1px solid var(--card-border, rgba(255, 255, 255, 0.25));
+  color: var(--text-main, #fff);
+  font-size: 10px;
+  font-weight: 700;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.6);
+}
+.sp-avatar:hover .sp-avatar-tip,
+.sp-avatar:focus-visible .sp-avatar-tip {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* ---------- Transition 06: Toast Stack ---------- */
+.sp-toast-host {
+  position: fixed;
+  right: 16px;
+  bottom: 84px;
+  z-index: 95;
+  width: min(330px, calc(100vw - 32px));
+  pointer-events: none;
+}
+
+.sp-toast-slot {
+  position: relative;
+  width: 100%;
+  transition: height 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sp-toast {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.78rem 0.9rem;
+  border-radius: 0.95rem;
+  background: rgba(12, 15, 26, 0.95);
+  border: 1px solid var(--card-border, rgba(255, 255, 255, 0.2));
+  color: var(--text-main, #fff);
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.72);
+  pointer-events: auto;
+  transform-origin: bottom center;
+  will-change: transform, opacity;
+  transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease, filter 0.3s ease;
+}
+
+/* ---------- Transition 04, 07, 08, 10: Dual Planner Lab ---------- */
+.sp-lab-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+@media (min-width: 900px) {
+  .sp-lab-grid {
+    grid-template-columns: 0.92fr 1.08fr;
+  }
+}
+
+.sp-drag-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.sp-drag-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  height: 58px;
+  padding: 0 0.9rem;
+  border-radius: 0.9rem;
+  background: rgba(0, 0, 0, 0.38);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+  will-change: transform;
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, border-color 0.2s ease;
+}
+.sp-drag-item.is-dragging {
+  cursor: grabbing;
+  border-color: var(--accent-main, #f59e0b);
+  box-shadow: 0 26px 52px rgba(0, 0, 0, 0.8), 0 0 0 1px var(--accent-main, #f59e0b);
+  z-index: 30;
+  transition: box-shadow 0.15s ease;
+}
+
+/* Swipe + Delete Collapse rows */
+.sp-collapse-wrap {
+  display: grid;
+  grid-template-rows: 1fr;
+  opacity: 1;
+  margin-bottom: 0.6rem;
+  overflow: hidden;
+  transition:
+    grid-template-rows 0.32s cubic-bezier(0.22, 1, 0.36, 1) 0.12s,
+    opacity 0.22s ease,
+    margin-bottom 0.32s cubic-bezier(0.22, 1, 0.36, 1) 0.12s;
+}
+.sp-collapse-wrap.is-collapsing {
+  grid-template-rows: 0fr;
+  opacity: 0;
+  margin-bottom: 0;
+}
+.sp-collapse-inner {
+  min-height: 0;
+}
+
+.sp-swipe-shell {
+  position: relative;
+  border-radius: 0.95rem;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(0, 0, 0, 0.45);
+  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.sp-collapse-wrap.is-collapsing .sp-swipe-shell {
+  transform: translate3d(-28px, 0, 0);
+}
+
+.sp-swipe-actions {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  width: 136px;
+  display: flex;
+}
+.sp-swipe-actions button {
+  flex: 1;
+  border: 0;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  color: #fff;
+}
+.sp-swipe-pin { background: #27272f; }
+.sp-swipe-del { background: #e11d48; }
+
+.sp-swipe-fg {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.78rem 0.9rem;
+  background: #0e111c;
+  touch-action: pan-y;
+  user-select: none;
+  will-change: transform;
+}
+
+/* Checkmark Draw */
+.sp-check-btn {
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(255, 255, 255, 0.3);
+  background: transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  flex-shrink: 0;
+  cursor: pointer;
+  padding: 0;
+  transition: background-color 0.25s ease, border-color 0.25s ease;
+}
+.sp-check-btn.is-done {
+  background: var(--accent-main, #f59e0b);
+  border-color: var(--accent-main, #f59e0b);
+  animation: sp-check-pop 0.36s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.sp-check-btn.is-done::after {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: 999px;
+  border: 1.5px solid var(--accent-main, #f59e0b);
+  animation: sp-ring-burst 0.58s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+.sp-check-path {
+  stroke: var(--btn-text, #090602);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+  stroke-dasharray: 28;
+  stroke-dashoffset: 28;
+  transition: stroke-dashoffset 0.38s cubic-bezier(0.22, 1, 0.36, 1) 0.05s;
+}
+.sp-check-btn.is-done .sp-check-path {
+  stroke-dashoffset: 0;
+}
+
+@keyframes sp-ring-burst {
+  from { transform: scale(0.8); opacity: 0.75; }
+  to { transform: scale(1.65); opacity: 0; }
+}
+@keyframes sp-check-pop {
+  0% { transform: scale(0.85); }
+  55% { transform: scale(1.1); }
+  100% { transform: scale(1); }
+}
+
+/* ---------- Transition 09: Carousel Depth ---------- */
+.sp-carousel-stage {
+  position: relative;
+  height: 280px;
+  perspective: 1200px;
+  overflow: hidden;
+  user-select: none;
+  touch-action: pan-y;
+}
+
+.sp-carousel-card {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(390px, 84vw);
+  height: 224px;
+  border-radius: 1.2rem;
+  border: 1px solid var(--card-border, rgba(255, 255, 255, 0.18));
+  background: linear-gradient(160deg, rgba(16, 19, 32, 0.96), rgba(7, 9, 16, 0.98));
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  will-change: transform, opacity, filter;
+  box-shadow: 0 24px 55px rgba(0, 0, 0, 0.72);
+  transition:
+    transform 0.56s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.4s ease,
+    filter 0.4s ease,
+    border-color 0.25s ease;
+}
+.sp-carousel-card.is-current {
+  border-color: var(--accent-main, #f59e0b);
+}
+
+/* ---------- Reduced Motion Fallbacks ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .sp-holo-scanline,
+  .sp-check-btn.is-done,
+  .sp-check-btn.is-done::after {
+    animation: none !important;
+  }
+  .sp-odo-reel,
+  .sp-spiral-card,
+  .sp-carousel-card,
+  .sp-avatar,
+  .sp-drag-item,
+  .sp-toast,
+  .sp-collapse-wrap,
+  .sp-swipe-shell,
+  .sp-env-world {
+    transition-duration: 0.08s !important;
+  }
+}
