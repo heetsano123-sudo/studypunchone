@@ -249,6 +249,56 @@
       background-color: rgba(5, 7, 12, 0.44) !important;
     }
 
+    /* Native Dialog scroll containment & Today's Work Certificate */
+    dialog:modal {
+      overscroll-behavior: contain;
+    }
+    dialog::backdrop {
+      overflow: hidden;
+      overscroll-behavior: contain;
+      background: rgba(2, 3, 8, 0.84);
+      backdrop-filter: blur(10px);
+    }
+    #todayCertificateDialog {
+      margin: auto;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: var(--text-main, #f4f4f5);
+      max-width: min(96vw, 980px);
+      width: 100%;
+      max-height: 92dvh;
+      overflow-y: auto;
+      border-radius: 1.5rem;
+    }
+    .sp-cert-frame {
+      position: relative;
+      overflow: hidden;
+      border-radius: 1.5rem;
+      background: var(--bg, #08040e);
+      border: 1px solid var(--card-border, rgba(255,255,255,0.18));
+      box-shadow: 0 28px 90px rgba(0, 0, 0, 0.72), inset 0 0 0 1px rgba(255,255,255,0.06);
+    }
+    .sp-cert-scene-layer {
+      position: absolute;
+      inset: 0;
+      background-image: var(--scene-bg, none);
+      background-size: cover;
+      background-position: center;
+      opacity: 0.92;
+      pointer-events: none;
+    }
+    html[data-theme-style="classic"] .sp-cert-scene-layer {
+      background-image: radial-gradient(circle at 20% 20%, var(--glow-1, rgba(232,121,249,0.2)), transparent 55%),
+                        radial-gradient(circle at 80% 80%, var(--glow-2, rgba(168,85,247,0.16)), transparent 55%);
+    }
+    .sp-cert-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(165deg, rgba(6, 4, 14, 0.56) 0%, rgba(8, 5, 16, 0.38) 48%, rgba(5, 3, 12, 0.70) 100%);
+      pointer-events: none;
+    }
+
     /* Base layout & atmosphere */
     * {
       box-sizing: border-box;
@@ -542,6 +592,30 @@
     </div>
     <button id="skipIntroBtn" type="button" class="clicky fixed bottom-6 right-6 z-20 px-3.5 py-1.5 rounded-xl bg-white/10 border border-white/15 text-[10px] font-bold uppercase tracking-widest text-zinc-300">Skip ›</button>
   </div>
+
+  <!-- Today's Work Certificate Dialog -->
+  <dialog id="todayCertificateDialog" closedby="any" aria-labelledby="certModalTitle">
+    <div id="certPreviewCard" class="sp-cert-frame">
+      <div class="sp-cert-scene-layer" aria-hidden="true"></div>
+      <div class="sp-cert-scrim" aria-hidden="true"></div>
+      <div class="relative z-10 p-4 sm:p-6 lg:p-8 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-white/15 pb-3.5">
+          <div class="min-w-0">
+            <span class="text-[10px] font-extrabold uppercase tracking-[0.22em] theme-gradient-text">StudyPunch Daily Representative</span>
+            <h1 id="certModalTitle" class="font-serif-luxury text-lg sm:text-2xl font-bold text-white leading-tight">Today's Work Certificate</h1>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button type="button" id="certDownloadPngBtn" onclick="exportTodayCertificatePng()" class="clicky px-3.5 py-2 rounded-xl text-xs font-extrabold theme-btn-primary inline-flex items-center gap-1.5" autofocus>
+              <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span>Download PNG Image</span>
+            </button>
+            <button type="button" id="certCloseBtn" onclick="document.getElementById('todayCertificateDialog').close()" class="clicky w-9 h-9 rounded-xl bg-black/70 text-zinc-200 hover:text-white border border-white/20 text-sm font-bold inline-flex items-center justify-center" aria-label="Close certificate">✕</button>
+          </div>
+        </div>
+        <div id="certBodyContainer" class="space-y-5"></div>
+      </div>
+    </div>
+  </dialog>
 
   <!-- Standalone App Install Modal -->
   <div id="appInstallModal" class="hidden fixed inset-0 z-[165] bg-black/80 backdrop-blur-md flex items-center justify-center p-3 sm:p-4">
@@ -1005,6 +1079,7 @@
           <button type="button" onclick="openAppInstallModal()" class="clicky px-2.5 py-1.5 sm:py-2 rounded-xl text-xs font-bold bg-zinc-900 text-amber-200 border border-white/15 inline-flex items-center gap-1.5" title="Install StudyPunch App"><svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg><span class="hidden lg:inline">App</span></button>
           <button type="button" onclick="window.slideToScreen && window.slideToScreen(0); setTimeout(()=>document.getElementById('spFocusHub')?.scrollIntoView({behavior:'smooth'}),120);" class="clicky px-2.5 py-1.5 sm:py-2 rounded-xl text-xs font-bold bg-zinc-900 text-amber-200 border border-amber-400/25 inline-flex items-center gap-1.5" title="Jump to Focus Hub"><span aria-hidden="true">◎</span><span class="hidden xl:inline">Hub</span></button>
           <button type="button" onclick="window.spCycleThemeWipe && window.spCycleThemeWipe(this)" class="clicky px-2.5 py-1.5 sm:py-2 rounded-xl text-xs font-bold bg-zinc-900 text-cyan-200 border border-cyan-400/25 inline-flex items-center gap-1.5" title="Switch Theme Atmosphere"><span aria-hidden="true">◐</span><span class="hidden xl:inline">Atmosphere</span></button>
+          <button type="button" id="openCertificateBtn" onclick="openTodayCertificateModal()" class="clicky px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-xl text-xs font-bold bg-zinc-900 text-pink-200 border border-pink-400/30 inline-flex items-center gap-1.5" title="Create Today's Work Certificate"><svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg><span class="hidden lg:inline">Certificate</span></button>
           <button type="button" id="openThemesBtn" class="clicky px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-xl text-xs font-bold bg-zinc-900 text-zinc-100 border border-white/15 inline-flex items-center gap-1.5" title="Open Themes Gallery"><svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg><span class="hidden sm:inline">Themes</span></button>
           <button type="button" id="openSettingsBtn" class="clicky px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-xl text-xs font-bold bg-zinc-900 text-white border border-white/15 inline-flex items-center gap-1.5"><svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span class="hidden sm:inline">Settings</span></button>
           <button id="openAuthBtn" type="button" class="clicky px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-xl text-xs font-extrabold theme-btn-primary">Sign In</button>
@@ -1125,6 +1200,19 @@
               <p id="statSyllabusPct" class="mono-nums text-xl sm:text-2xl font-black theme-gradient-text mt-1">0%</p>
               <p id="statSyllabusCount" class="text-[10px] sm:text-[11px] text-zinc-300 font-medium mt-2">View 3D Graph →</p>
             </div>
+          </div>
+
+          <!-- Today's Work Certificate Banner -->
+          <div class="luxury-card p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3">
+            <div class="min-w-0">
+              <span class="text-[10px] font-extrabold uppercase tracking-[0.2em] theme-gradient-text">Theme-Matched Daily Representative</span>
+              <h3 class="font-serif-luxury text-base sm:text-lg font-bold text-white">Today's Work Certificate &amp; Study Graph</h3>
+              <p class="text-[11px] text-zinc-400">Visualizes what you've studied vs. what remains today on your active theme backdrop.</p>
+            </div>
+            <button type="button" id="dashCertificateBtn" onclick="openTodayCertificateModal()" class="clicky px-4 py-2.5 rounded-xl text-xs font-extrabold theme-btn-primary inline-flex items-center gap-2 shrink-0">
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
+              <span>Create Today's Work Certificate</span>
+            </button>
           </div>
 
           <!-- 365-Day Heatmap -->
@@ -8343,6 +8431,616 @@ listen("qdStopSaveBtn", "click", async () => {
 });
 
 updateQDrillUI();
+
+// --- Today's Work Certificate & Graphical Representative ---
+function certEsc(str) {
+  return String(str ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+function formatCertDur(totalSec) {
+  const sec = Math.max(0, Math.round(Number(totalSec || 0)));
+  const h = Math.floor(sec / 3600);
+  const m = Math.floor((sec % 3600) / 60);
+  if (h > 0) return `${h}h ${String(m).padStart(2, "0")}m`;
+  return `${m}m`;
+}
+
+window.computeTodayCertificateData = function () {
+  const now = new Date();
+  const isoDate = toLocalYMD(now);
+  const dateLabel = now.toLocaleDateString("en-IN", {
+    weekday: "short",
+    day: "2-digit",
+    month: "short",
+    year: "numeric"
+  });
+  const cfg = EXAM_CONFIG[activeExamTrack] || EXAM_CONFIG.neet;
+  const user = currentUser || createLocalGuestUser();
+  const studentName = user.authProvider === "guest" ? "StudyPunch Scholar" : (user.name || "StudyPunch Scholar");
+
+  const themeId = typeof activeWebTheme !== "undefined" ? activeWebTheme : "sakura";
+  const themeStyle = typeof activeThemeStyle !== "undefined" ? activeThemeStyle : "scenic";
+  const themeOpt = (typeof THEME_OPTIONS !== "undefined" ? THEME_OPTIONS : []).find(([id]) => id === themeId) || ["sakura", "#e879f9,#f472b6", "Sakura Katana", "Misty Blossoms & Steel Blade"];
+  const palette = (typeof THEME_CHART_PALETTE !== "undefined" && THEME_CHART_PALETTE[themeId]) || {
+    bar: "#e879f9", line: "#f472b6", lineFill: "rgba(232,121,249,.20)", rgb: "232,121,249", prism: "244,114,182"
+  };
+
+  // 1. Today's Focus Sessions
+  const sessions = Array.isArray(user.sessions) ? user.sessions : [];
+  const todaySessions = sessions.filter((s) => s.date === isoDate);
+  let todaySeconds = 0;
+  const thirdLabel = activeExamTrack === "jee" ? "Mathematics" : "Biology";
+  const thirdPattern = activeExamTrack === "jee"
+    ? /math|calc|integr|deriv|matrix|determ|probab|conic|vector|trigo|algebra|complex|binom|sequen|coord|limit|contin|circle|parab|ellip|hyperb|funct|relat|stat|plane/
+    : /bio|botan|zool|genet|cell|plant|human|ecolog/;
+  const subjSeconds = { Physics: 0, Chemistry: 0, [thirdLabel]: 0, General: 0 };
+
+  todaySessions.forEach((s) => {
+    const dur = Math.max(0, Number(s.durationSeconds || 0));
+    todaySeconds += dur;
+    const title = (s.subject || "").toLowerCase();
+    if (/phys|mech|therm|optic|electro|magnet|wave/.test(title)) subjSeconds.Physics += dur;
+    else if (/chem|goc|organic|inorg|physical|mole|kinetic|block/.test(title)) subjSeconds.Chemistry += dur;
+    else if (thirdPattern.test(title)) subjSeconds[thirdLabel] += dur;
+    else subjSeconds.General += dur;
+  });
+
+  const targetHours = Math.max(1, Number(user.targetHours || 6));
+  const targetSeconds = targetHours * 3600;
+  const goalPct = Math.min(100, Math.round((todaySeconds / targetSeconds) * 100));
+  const remainingSeconds = Math.max(0, targetSeconds - todaySeconds);
+
+  const coreSubjects = ["Physics", "Chemistry", thirdLabel];
+  if (subjSeconds.General > 0) coreSubjects.push("General");
+  const subjectBreakdown = coreSubjects.map((name) => {
+    const sec = subjSeconds[name] || 0;
+    const pct = todaySeconds > 0 ? Math.round((sec / todaySeconds) * 100) : 0;
+    return { name, seconds: sec, pct, studied: sec > 0 };
+  });
+
+  // 2. Today's Planner Tasks (weeklySprint)
+  const sprint = Array.isArray(user.weeklySprint) ? user.weeklySprint : [];
+  const todayDayKey = typeof getTodayDayKey === "function" ? getTodayDayKey() : "Mon";
+  const todayTasks = sprint.filter((t) => (t.date ? t.date === isoDate : t.day === todayDayKey));
+  const plannerDone = [];
+  const plannerPending = [];
+  todayTasks.forEach((t) => {
+    const state = typeof getSprintTaskState === "function" ? getSprintTaskState(t) : (t.done ? "confirmed" : "pending");
+    if (state === "confirmed") plannerDone.push({ title: t.title || "Completed Task" });
+    else plannerPending.push({ title: t.title || "Pending Task" });
+  });
+
+  // 3. Syllabus Mastery (Studied vs Unstudied chapters/nodes)
+  const checkedMap = user.syllabusChecked || {};
+  const syllabusList = typeof getActiveSyllabus === "function" ? getActiveSyllabus() : [];
+  let syllabusCheckedCount = 0;
+  let syllabusTotal = 0;
+  const syllabusSubjects = syllabusList.map((subj) => {
+    let total = 0;
+    let checked = 0;
+    (subj.units || []).forEach((unit) => {
+      (unit.chapters || []).forEach((ch) => {
+        const len = (ch.subtopics || []).length;
+        total += len;
+        for (let i = 0; i < len; i++) {
+          if (checkedMap[`${ch.id}_${i}`]) checked++;
+        }
+      });
+    });
+    syllabusTotal += total;
+    syllabusCheckedCount += checked;
+    const pct = total > 0 ? Math.round((checked / total) * 100) : 0;
+    return { name: subj.subject || subj.name || "Subject", checked, total, remaining: Math.max(0, total - checked), pct };
+  });
+  const syllabusPct = syllabusTotal > 0 ? Math.round((syllabusCheckedCount / syllabusTotal) * 100) : 0;
+
+  const streakInfo = typeof computeUserStreakAndShield === "function" ? computeUserStreakAndShield(user) : { streak: 0 };
+
+  return {
+    dateLabel,
+    isoDate,
+    studentName,
+    examLabel: cfg.short || "NEET",
+    themeId,
+    themeName: themeOpt[2],
+    themeSubtitle: themeOpt[3],
+    themeStyle,
+    palette,
+    todaySeconds,
+    targetSeconds,
+    targetHours,
+    goalPct,
+    remainingSeconds,
+    sessionCount: todaySessions.length,
+    streak: streakInfo.streak || 0,
+    subjectBreakdown,
+    plannerDone,
+    plannerPending,
+    syllabusTotal,
+    syllabusCheckedCount,
+    syllabusPct,
+    syllabusSubjects
+  };
+};
+
+function renderCertificateModal(data) {
+  const container = byId("certBodyContainer");
+  if (!container) return;
+  const { palette } = data;
+  const ringRadius = 46;
+  const ringCirc = +(2 * Math.PI * ringRadius).toFixed(2);
+  const ringOffset = +(ringCirc * (1 - data.goalPct / 100)).toFixed(2);
+
+  const totalTasks = data.plannerDone.length + data.plannerPending.length;
+  const taskPct = totalTasks > 0 ? Math.round((data.plannerDone.length / totalTasks) * 100) : 0;
+
+  const subjectBarsHtml = data.subjectBreakdown.map((s) => `
+    <div class="space-y-1">
+      <div class="flex items-center justify-between text-[11px]">
+        <span class="font-bold text-white inline-flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full" style="background:${s.studied ? palette.bar : "rgba(255,255,255,0.22)"}"></span>
+          ${certEsc(s.name)}
+        </span>
+        <span class="mono-nums font-semibold ${s.studied ? "text-zinc-200" : "text-zinc-400"}">
+          ${s.studied ? `${formatCertDur(s.seconds)} (${s.pct}%)` : "Not studied today"}
+        </span>
+      </div>
+      <div class="w-full h-2 rounded-full bg-black/60 border border-white/10 overflow-hidden">
+        <div class="h-full rounded-full transition-all duration-500" style="width:${s.studied ? Math.max(6, s.pct) : 0}%;background:linear-gradient(90deg,${palette.bar},${palette.line})"></div>
+      </div>
+    </div>
+  `).join("");
+
+  const donePillsHtml = data.plannerDone.length
+    ? data.plannerDone.slice(0, 6).map((t) => `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[10px] font-semibold bg-emerald-500/15 text-emerald-200 border border-emerald-400/30 max-w-full truncate">✓ ${certEsc(t.title)}</span>`).join("")
+    : `<span class="text-[11px] text-zinc-400 italic">No planner tasks completed yet today.</span>`;
+
+  const pendingPillsHtml = data.plannerPending.length
+    ? data.plannerPending.slice(0, 6).map((t) => `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[10px] font-semibold bg-rose-500/15 text-rose-200 border border-rose-400/30 max-w-full truncate">○ ${certEsc(t.title)}</span>`).join("")
+    : `<span class="text-[11px] text-zinc-400 italic">${totalTasks > 0 ? "All planned tasks for today are done!" : "No pending tasks scheduled for today."}</span>`;
+
+  const syllabusBarsHtml = data.syllabusSubjects.map((s) => `
+    <div class="space-y-1">
+      <div class="flex items-center justify-between text-[11px]">
+        <span class="font-bold text-white">${certEsc(s.name)}</span>
+        <span class="mono-nums text-zinc-300"><strong class="text-white">${s.checked}</strong> studied · <span class="text-zinc-400">${s.remaining} left</span> (${s.pct}%)</span>
+      </div>
+      <div class="w-full h-2 rounded-full bg-black/60 border border-white/10 overflow-hidden flex">
+        <div class="h-full transition-all duration-500" style="width:${s.pct}%;background:linear-gradient(90deg,${palette.bar},${palette.line})"></div>
+      </div>
+    </div>
+  `).join("");
+
+  container.innerHTML = `
+    <!-- Certificate Header Banner -->
+    <div class="rounded-2xl bg-black/45 backdrop-blur-md border border-white/15 p-4 sm:p-5 flex flex-wrap items-center justify-between gap-4">
+      <div class="space-y-1 min-w-0">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-[0.18em] bg-white/10 text-white border border-white/20">${certEsc(data.examLabel)} Track</span>
+          <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-white/10 text-zinc-200 border border-white/15">${certEsc(data.themeName)} Theme</span>
+          <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/15 text-amber-200 border border-amber-400/30">🔥 ${data.streak}d Streak</span>
+        </div>
+        <h2 class="font-serif-luxury text-xl sm:text-2xl font-bold text-white truncate">${certEsc(data.studentName)}</h2>
+        <p class="text-xs text-zinc-300 mono-nums">Issued ${certEsc(data.dateLabel)} · ${data.sessionCount} focus session${data.sessionCount === 1 ? "" : "s"} logged today</p>
+      </div>
+      <svg class="w-16 h-16 shrink-0" viewBox="0 0 80 80" aria-hidden="true">
+        <defs>
+          <linearGradient id="certSealGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="${palette.bar}"/>
+            <stop offset="100%" stop-color="${palette.line}"/>
+          </linearGradient>
+        </defs>
+        <circle cx="40" cy="40" r="34" fill="rgba(0,0,0,0.55)" stroke="url(#certSealGrad)" stroke-width="2.5" stroke-dasharray="5 3"/>
+        <circle cx="40" cy="40" r="26" fill="none" stroke="url(#certSealGrad)" stroke-width="1.5"/>
+        <text x="40" y="37" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="800" font-family="Inter, sans-serif">${data.goalPct}%</text>
+        <text x="40" y="49" text-anchor="middle" fill="${palette.bar}" font-size="7" font-weight="700" letter-spacing="1.2">VERIFIED</text>
+      </svg>
+    </div>
+
+    <!-- Graphical Models Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <!-- Model 1: Daily Focus Goal Ring -->
+      <div class="rounded-2xl bg-black/50 backdrop-blur-md border border-white/15 p-4 flex items-center gap-4">
+        <div class="relative w-28 h-28 shrink-0 flex items-center justify-center">
+          <svg class="w-28 h-28 -rotate-90" viewBox="0 0 112 112" aria-hidden="true">
+            <circle cx="56" cy="56" r="${ringRadius}" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="10"/>
+            <circle cx="56" cy="56" r="${ringRadius}" fill="none" stroke="${palette.bar}" stroke-width="10" stroke-linecap="round"
+              stroke-dasharray="${ringCirc}" stroke-dashoffset="${ringOffset}"/>
+          </svg>
+          <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
+            <span class="mono-nums text-lg font-black text-white">${data.goalPct}%</span>
+            <span class="text-[9px] uppercase tracking-wider text-zinc-400">Daily Goal</span>
+          </div>
+        </div>
+        <div class="min-w-0 space-y-1.5">
+          <p class="text-[10px] font-extrabold uppercase tracking-[0.18em] theme-gradient-text">1. Daily Focus Output</p>
+          <p class="mono-nums text-xl font-black text-white">${formatCertDur(data.todaySeconds)} <span class="text-xs font-semibold text-zinc-400">/ ${data.targetHours}h</span></p>
+          <p class="text-[11px] text-zinc-300">
+            ${data.remainingSeconds > 0
+              ? `<span class="text-rose-300 font-semibold">${formatCertDur(data.remainingSeconds)} remaining</span> to hit today's target.`
+              : `<span class="text-emerald-300 font-semibold">Daily focus target achieved!</span>`}
+          </p>
+        </div>
+      </div>
+
+      <!-- Model 2: Today's Subject Breakdown -->
+      <div class="rounded-2xl bg-black/50 backdrop-blur-md border border-white/15 p-4 space-y-2.5">
+        <div class="flex items-center justify-between">
+          <p class="text-[10px] font-extrabold uppercase tracking-[0.18em] theme-gradient-text">2. Studied vs. Unstudied Subjects Today</p>
+          <span class="text-[10px] text-zinc-400 mono-nums">${data.subjectBreakdown.filter((s) => s.studied).length}/${data.subjectBreakdown.length} active</span>
+        </div>
+        <div class="space-y-2">${subjectBarsHtml}</div>
+      </div>
+
+      <!-- Model 3: Today's Planner Tasks -->
+      <div class="rounded-2xl bg-black/50 backdrop-blur-md border border-white/15 p-4 space-y-3">
+        <div class="flex items-center justify-between">
+          <p class="text-[10px] font-extrabold uppercase tracking-[0.18em] theme-gradient-text">3. Today's Planned Work</p>
+          <span class="mono-nums text-[11px] font-bold text-white">${data.plannerDone.length} done · ${data.plannerPending.length} left (${taskPct}%)</span>
+        </div>
+        <div class="w-full h-2 rounded-full bg-black/60 border border-white/10 overflow-hidden">
+          <div class="h-full rounded-full" style="width:${taskPct}%;background:linear-gradient(90deg,#34d399,${palette.bar})"></div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+          <div class="space-y-1.5">
+            <p class="text-[10px] font-bold uppercase tracking-wider text-emerald-300">Studied / Completed</p>
+            <div class="flex flex-wrap gap-1.5">${donePillsHtml}</div>
+          </div>
+          <div class="space-y-1.5">
+            <p class="text-[10px] font-bold uppercase tracking-wider text-rose-300">Not Studied Yet</p>
+            <div class="flex flex-wrap gap-1.5">${pendingPillsHtml}</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Model 4: Syllabus Mastery Bars -->
+      <div class="rounded-2xl bg-black/50 backdrop-blur-md border border-white/15 p-4 space-y-2.5">
+        <div class="flex items-center justify-between">
+          <p class="text-[10px] font-extrabold uppercase tracking-[0.18em] theme-gradient-text">4. Syllabus Mastery (Studied vs. Left)</p>
+          <span class="mono-nums text-[11px] font-bold text-white">${data.syllabusCheckedCount}/${data.syllabusTotal} (${data.syllabusPct}%)</span>
+        </div>
+        <div class="space-y-2">${syllabusBarsHtml}</div>
+      </div>
+    </div>
+  `;
+}
+
+window.openTodayCertificateModal = function () {
+  const dlg = byId("todayCertificateDialog");
+  if (!dlg) return;
+  const data = computeTodayCertificateData();
+  renderCertificateModal(data);
+  if (!dlg.open) dlg.showModal();
+};
+
+// Safari / fallback for closedby="any" light dismiss
+(function initCertDialogDismiss() {
+  const dlg = byId("todayCertificateDialog");
+  if (!dlg || "closedBy" in HTMLDialogElement.prototype) return;
+  const outside = (e) => {
+    const r = dlg.getBoundingClientRect();
+    return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+  };
+  let pressedOutside = false;
+  dlg.addEventListener("pointerdown", (e) => { pressedOutside = outside(e); });
+  dlg.addEventListener("pointerup", (e) => { if (pressedOutside && outside(e)) dlg.close(); });
+})();
+
+function loadThemeSceneImage() {
+  return new Promise((resolve) => {
+    if (typeof activeThemeStyle !== "undefined" && activeThemeStyle === "classic") {
+      resolve(null);
+      return;
+    }
+    const raw = getComputedStyle(document.documentElement).getPropertyValue("--scene-bg").trim();
+    if (!raw || raw === "none") {
+      resolve(null);
+      return;
+    }
+    let dataUri = raw;
+    if (/^url\(/i.test(dataUri) && dataUri.endsWith(")")) {
+      dataUri = dataUri.slice(4, -1).trim();
+      if ((dataUri.startsWith('"') && dataUri.endsWith('"')) || (dataUri.startsWith("'") && dataUri.endsWith("'"))) {
+        dataUri = dataUri.slice(1, -1);
+      }
+    }
+    if (!/^data:image\/svg\+xml/i.test(dataUri)) {
+      resolve(null);
+      return;
+    }
+    try {
+      const commaIdx = dataUri.indexOf(",");
+      if (commaIdx === -1) { resolve(null); return; }
+      const meta = dataUri.slice(0, commaIdx);
+      let svgText = dataUri.slice(commaIdx + 1);
+      if (/;base64/i.test(meta)) {
+        svgText = atob(svgText);
+      } else {
+        svgText = decodeURIComponent(svgText);
+      }
+      const svgTagEnd = svgText.indexOf(">");
+      if (svgTagEnd !== -1 && !/\bwidth\s*=/.test(svgText.slice(0, svgTagEnd))) {
+        svgText = svgText.replace(/<svg\b/, '<svg width="1440" height="900"');
+      }
+      const blob = new Blob([svgText], { type: "image/svg+xml;charset=utf-8" });
+      const blobUrl = URL.createObjectURL(blob);
+      const img = new Image();
+      img.onload = () => { URL.revokeObjectURL(blobUrl); resolve(img); };
+      img.onerror = () => { URL.revokeObjectURL(blobUrl); resolve(null); };
+      img.src = blobUrl;
+    } catch {
+      resolve(null);
+    }
+  });
+}
+
+function drawCertRoundRect(ctx, x, y, w, h, r) {
+  ctx.beginPath();
+  ctx.roundRect(x, y, w, h, r);
+}
+
+function clipCertText(ctx, text, maxWidth) {
+  let s = String(text || "");
+  if (ctx.measureText(s).width <= maxWidth) return s;
+  while (s.length > 1 && ctx.measureText(s + "…").width > maxWidth) {
+    s = s.slice(0, -1);
+  }
+  return s + "…";
+}
+
+window.exportTodayCertificatePng = async function () {
+  const btn = byId("certDownloadPngBtn");
+  const origHtml = btn ? btn.innerHTML : "";
+  if (btn) btn.textContent = "Generating PNG…";
+
+  try {
+    const data = computeTodayCertificateData();
+    const W = 1600;
+    const H = 1000;
+    const canvas = document.createElement("canvas");
+    canvas.width = W;
+    canvas.height = H;
+    const ctx = canvas.getContext("2d");
+
+    // 1. Base background + Theme Scene Artwork (e.g., Sakura Katana SVG)
+    const rootStyle = getComputedStyle(document.documentElement);
+    const bgCol = rootStyle.getPropertyValue("--bg").trim() || "#08040e";
+    ctx.fillStyle = bgCol;
+    ctx.fillRect(0, 0, W, H);
+
+    const sceneImg = await loadThemeSceneImage();
+    if (sceneImg) {
+      const scale = Math.max(W / (sceneImg.width || 1440), H / (sceneImg.height || 900));
+      const dw = (sceneImg.width || 1440) * scale;
+      const dh = (sceneImg.height || 900) * scale;
+      ctx.drawImage(sceneImg, (W - dw) / 2, (H - dh) / 2, dw, dh);
+    } else {
+      const g1 = ctx.createRadialGradient(320, 220, 20, 320, 220, 620);
+      g1.addColorStop(0, `rgba(${data.palette.rgb}, 0.28)`);
+      g1.addColorStop(1, "transparent");
+      ctx.fillStyle = g1;
+      ctx.fillRect(0, 0, W, H);
+    }
+
+    // Readability scrim
+    const scrim = ctx.createLinearGradient(0, 0, W, H);
+    scrim.addColorStop(0, "rgba(6, 4, 14, 0.52)");
+    scrim.addColorStop(0.5, "rgba(8, 5, 16, 0.34)");
+    scrim.addColorStop(1, "rgba(5, 3, 12, 0.66)");
+    ctx.fillStyle = scrim;
+    ctx.fillRect(0, 0, W, H);
+
+    // 2. Ornate Certificate Frame
+    const frameGrad = ctx.createLinearGradient(40, 40, W - 40, H - 40);
+    frameGrad.addColorStop(0, data.palette.bar);
+    frameGrad.addColorStop(1, data.palette.line);
+    ctx.strokeStyle = frameGrad;
+    ctx.lineWidth = 3;
+    drawCertRoundRect(ctx, 32, 32, W - 64, H - 64, 28);
+    ctx.stroke();
+
+    ctx.strokeStyle = "rgba(255,255,255,0.16)";
+    ctx.lineWidth = 1;
+    drawCertRoundRect(ctx, 46, 46, W - 92, H - 92, 20);
+    ctx.stroke();
+
+    // 3. Header Section
+    ctx.fillStyle = data.palette.bar;
+    ctx.font = "800 16px Inter, system-ui, sans-serif";
+    ctx.fillText(`STUDYPUNCH · ${data.examLabel} WORKSPACE · ${data.themeName.toUpperCase()} EDITION`, 84, 102);
+
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "700 48px 'Playfair Display', Georgia, serif";
+    ctx.fillText("Certificate of Today's Work", 84, 160);
+
+    ctx.fillStyle = "#e4e4e7";
+    ctx.font = "600 22px Inter, system-ui, sans-serif";
+    ctx.fillText(clipCertText(ctx, `${data.studentName}  •  ${data.dateLabel}  •  🔥 ${data.streak}d Streak`, 1100), 84, 204);
+
+    // Verified Seal on top-right
+    ctx.save();
+    ctx.translate(W - 150, 145);
+    ctx.beginPath();
+    ctx.arc(0, 0, 56, 0, Math.PI * 2);
+    ctx.fillStyle = "rgba(0,0,0,0.58)";
+    ctx.fill();
+    ctx.setLineDash([7, 4]);
+    ctx.strokeStyle = frameGrad;
+    ctx.lineWidth = 3;
+    ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "800 26px Inter, sans-serif";
+    ctx.textAlign = "center";
+    ctx.fillText(`${data.goalPct}%`, 0, 4);
+    ctx.fillStyle = data.palette.bar;
+    ctx.font = "700 11px Inter, sans-serif";
+    ctx.fillText("DAILY GOAL", 0, 24);
+    ctx.restore();
+
+    // Helper to draw translucent panel
+    const drawPanel = (x, y, w, h, title) => {
+      ctx.fillStyle = "rgba(8, 5, 16, 0.62)";
+      drawCertRoundRect(ctx, x, y, w, h, 20);
+      ctx.fill();
+      ctx.strokeStyle = "rgba(255,255,255,0.16)";
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+      ctx.fillStyle = data.palette.bar;
+      ctx.font = "800 15px Inter, sans-serif";
+      ctx.fillText(title, x + 28, y + 38);
+    };
+
+    // Panel 1: Daily Focus Ring (top-left)
+    drawPanel(84, 246, 696, 310, "1. DAILY FOCUS OUTPUT");
+    const cx = 210, cy = 415, r = 82;
+    ctx.beginPath();
+    ctx.arc(cx, cy, r, 0, Math.PI * 2);
+    ctx.strokeStyle = "rgba(255,255,255,0.14)";
+    ctx.lineWidth = 16;
+    ctx.stroke();
+
+    if (data.goalPct > 0) {
+      ctx.beginPath();
+      ctx.arc(cx, cy, r, -Math.PI / 2, -Math.PI / 2 + (Math.PI * 2 * data.goalPct) / 100);
+      ctx.strokeStyle = frameGrad;
+      ctx.lineCap = "round";
+      ctx.lineWidth = 16;
+      ctx.stroke();
+      ctx.lineCap = "butt";
+    }
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "800 34px Inter, sans-serif";
+    ctx.textAlign = "center";
+    ctx.fillText(`${data.goalPct}%`, cx, cy + 10);
+    ctx.textAlign = "left";
+
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "800 38px Inter, sans-serif";
+    ctx.fillText(formatCertDur(data.todaySeconds), 340, 392);
+    ctx.fillStyle = "#a1a1aa";
+    ctx.font = "600 20px Inter, sans-serif";
+    ctx.fillText(`Target: ${data.targetHours}h/day  •  ${data.sessionCount} session${data.sessionCount === 1 ? "" : "s"}`, 340, 428);
+    ctx.fillStyle = data.remainingSeconds > 0 ? "#fda4af" : "#6ee7b7";
+    ctx.font = "600 18px Inter, sans-serif";
+    ctx.fillText(
+      data.remainingSeconds > 0 ? `${formatCertDur(data.remainingSeconds)} remaining today` : "Daily target achieved!",
+      340,
+      462
+    );
+
+    // Panel 2: Subject Breakdown Today (top-right)
+    drawPanel(820, 246, 696, 310, "2. STUDIED VS. UNSTUDIED SUBJECTS TODAY");
+    data.subjectBreakdown.forEach((s, idx) => {
+      const sy = 310 + idx * 58;
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "700 18px Inter, sans-serif";
+      ctx.fillText(s.name, 848, sy);
+      ctx.fillStyle = s.studied ? "#e4e4e7" : "#a1a1aa";
+      ctx.font = "600 16px Inter, sans-serif";
+      ctx.textAlign = "right";
+      ctx.fillText(s.studied ? `${formatCertDur(s.seconds)} (${s.pct}%)` : "Not studied today", 1484, sy);
+      ctx.textAlign = "left";
+
+      ctx.fillStyle = "rgba(255,255,255,0.12)";
+      drawCertRoundRect(ctx, 848, sy + 12, 636, 12, 6);
+      ctx.fill();
+      if (s.studied) {
+        ctx.fillStyle = frameGrad;
+        drawCertRoundRect(ctx, 848, sy + 12, Math.max(24, (636 * s.pct) / 100), 12, 6);
+        ctx.fill();
+      }
+    });
+
+    // Panel 3: Today's Planned Work (bottom-left)
+    drawPanel(84, 588, 696, 316, "3. TODAY'S PLANNED WORK (DONE VS. REMAINING)");
+    const totalTasks = data.plannerDone.length + data.plannerPending.length;
+    const taskPct = totalTasks > 0 ? Math.round((data.plannerDone.length / totalTasks) * 100) : 0;
+    ctx.fillStyle = "#e4e4e7";
+    ctx.font = "700 18px Inter, sans-serif";
+    ctx.fillText(`${data.plannerDone.length} Studied / Done   •   ${data.plannerPending.length} Not Studied Yet (${taskPct}%)`, 112, 658);
+
+    ctx.fillStyle = "rgba(255,255,255,0.12)";
+    drawCertRoundRect(ctx, 112, 672, 640, 12, 6);
+    ctx.fill();
+    if (taskPct > 0) {
+      ctx.fillStyle = "#34d399";
+      drawCertRoundRect(ctx, 112, 672, Math.max(16, (640 * taskPct) / 100), 12, 6);
+      ctx.fill();
+    }
+
+    ctx.fillStyle = "#6ee7b7";
+    ctx.font = "700 15px Inter, sans-serif";
+    ctx.fillText("COMPLETED:", 112, 720);
+    (data.plannerDone.length ? data.plannerDone.slice(0, 4) : [{ title: "None yet today" }]).forEach((t, i) => {
+      ctx.fillStyle = "#e4e4e7";
+      ctx.font = "500 16px Inter, sans-serif";
+      ctx.fillText(clipCertText(ctx, `✓ ${t.title}`, 295), 112, 750 + i * 32);
+    });
+
+    ctx.fillStyle = "#fda4af";
+    ctx.font = "700 15px Inter, sans-serif";
+    ctx.fillText("REMAINING:", 442, 720);
+    (data.plannerPending.length ? data.plannerPending.slice(0, 4) : [{ title: totalTasks ? "All done!" : "None scheduled" }]).forEach((t, i) => {
+      ctx.fillStyle = "#e4e4e7";
+      ctx.font = "500 16px Inter, sans-serif";
+      ctx.fillText(clipCertText(ctx, `○ ${t.title}`, 295), 442, 750 + i * 32);
+    });
+
+    // Panel 4: Syllabus Mastery (bottom-right)
+    drawPanel(820, 588, 696, 316, "4. SYLLABUS MASTERY (STUDIED VS. LEFT)");
+    ctx.fillStyle = "#e4e4e7";
+    ctx.font = "700 18px Inter, sans-serif";
+    ctx.fillText(`${data.syllabusCheckedCount} of ${data.syllabusTotal} Topics Mastered (${data.syllabusPct}%)`, 848, 658);
+
+    data.syllabusSubjects.forEach((s, idx) => {
+      const sy = 716 + idx * 62;
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "700 18px Inter, sans-serif";
+      ctx.fillText(s.name, 848, sy);
+      ctx.fillStyle = "#d4d4d8";
+      ctx.font = "600 16px Inter, sans-serif";
+      ctx.textAlign = "right";
+      ctx.fillText(`${s.checked} studied · ${s.remaining} left (${s.pct}%)`, 1484, sy);
+      ctx.textAlign = "left";
+
+      ctx.fillStyle = "rgba(255,255,255,0.12)";
+      drawCertRoundRect(ctx, 848, sy + 12, 636, 12, 6);
+      ctx.fill();
+      if (s.pct > 0) {
+        ctx.fillStyle = frameGrad;
+        drawCertRoundRect(ctx, 848, sy + 12, Math.max(16, (636 * s.pct) / 100), 12, 6);
+        ctx.fill();
+      }
+    });
+
+    // Footer watermark
+    ctx.fillStyle = "rgba(255,255,255,0.55)";
+    ctx.font = "600 14px Inter, sans-serif";
+    ctx.fillText("Generated by StudyPunch · Daily Work Representative", 84, H - 56);
+
+    const url = canvas.toDataURL("image/png");
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `StudyPunch-Certificate-${data.isoDate}.png`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+
+    if (btn) {
+      btn.textContent = "✓ Saved PNG!";
+      setTimeout(() => { btn.innerHTML = origHtml; }, 2000);
+    }
+  } catch (err) {
+    console.error("Certificate PNG export error:", err);
+    if (btn) btn.innerHTML = origHtml;
+  }
+};
 
 // --- Start Directly in Workspace (Optional Login) ---
 try {
